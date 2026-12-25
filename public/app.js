@@ -20,23 +20,40 @@ async function push() {
   busy = true; try { await cloud.set(S); } catch (e) {} busy = false;
 }
 /* ---------- local server: progress file and Claude marking ---------- */
+// on a phone or a web host there is no local server: the app works alone and keeps progress in the browser
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 const api = async (path, method = "GET", body, signal) => {
+  if (!LOCAL) throw Object.assign(new Error("No server"), { code: "no_server" });
   const r = await fetch("/api/" + path, { method, signal, headers: body ? { "Content-Type": "application/json" } : {}, body: body && JSON.stringify(body) });
   const j = await r.json(); if (!r.ok) throw Object.assign(new Error(j.message || "failed"), { code: j.code }); return j;
 };
 const claude = (kind, prompt, signal) => api("claude", "POST", { kind, prompt }, signal);
-const AIERR = { no_key: "Claude is not set up yet. Add your Anthropic API key to the .env file, restart the app, and try again.", rate_limited: "Claude is busy or you have reached your limit. Wait a minute, then try again.", no_credit: "Your Anthropic account needs credit. Add some in the Claude Console, then try again." };
+const AIERR = { no_server: "Claude works only when you run the app on your computer. Everything else works here.", no_key: "Claude is not set up yet. Add your Anthropic API key to the .env file, restart the app, and try again.", rate_limited: "Claude is busy or you have reached your limit. Wait a minute, then try again.", no_credit: "Your Anthropic account needs credit. Add some in the Claude Console, then try again." };
 const aiError = (e, other) => AIERR[e?.code] || other;
-(async () => {
-  try {
-    const { saved } = await api("progress");
-    if (saved) {
-      const c = saved, [old, nu] = c.t > S.t ? [S, c] : [c, S];
+function merge(c) {
+      const [old, nu] = c.t > S.t ? [S, c] : [c, S];
       const srs = { ...old.srs }; for (const w in nu.srs) if (!srs[w] || nu.srs[w].t >= srs[w].t) srs[w] = nu.srs[w];
       S = { ...fresh, ...old, ...nu, srs, best: { ...old.best, ...nu.best }, drafts: { ...old.drafts, ...nu.drafts }, seen: { ...old.seen, ...nu.seen }, xp: { ...old.xp } };
       for (const d in nu.xp) S.xp[d] = Math.max(S.xp[d] || 0, nu.xp[d]);
-      if (!L && (!main.contains(document.activeElement) || document.activeElement === main)) show(false);
-    }
+}
+function backup() {
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(S)], { type: "application/json" }));
+  a.download = `exam-hall-progress-${today()}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1e4);
+}
+async function restore(file) {
+  const m = $("#copy-msg");
+  try {
+    const c = JSON.parse(await file.text()), map = x => x && typeof x === "object" && !Array.isArray(x);
+    if (!map(c) || typeof c.t !== "number" || !map(c.srs)) throw 0;
+    for (const k in fresh) if (map(fresh[k]) && !map(c[k])) c[k] = {};
+    if (!Array.isArray(c.hist)) c.hist = []; if (!LANGS[c.lang]) c.lang = S.lang;
+    merge(c); S.ready = true; save(); show(false); $("#copy-msg").textContent = "Progress loaded.";
+  } catch (e) { m.textContent = "This is not an Exam Hall progress file."; }
+}
+(async () => {
+  try {
+    const { saved } = await api("progress");
+    if (saved) { merge(saved); if (!L && (!main.contains(document.activeElement) || document.activeElement === main)) show(false); }
     cloud = { set: s => api("progress", "PUT", s) }; if (S.t) save();
   } catch (e) {}
 })();
@@ -203,7 +220,7 @@ const VIEWS = {
 <div class="cols"><div class="card"><h2>Daily quests</h2>${questHTML()}</div><div class="card"><h2>XP this week</h2><div class="wk" role="img" aria-label="${wk.map(w => w.join(" ")).join(", ")}">${wk.map(([d, v]) => `<div><div class="col">${v ? `<span>${v}</span><i style="height:${Math.max(6, Math.round(v / top * 82))}%"></i>` : `<i class="z"></i>`}</div>${d}</div>`).join("")}</div></div></div>
 <div class="card"><h2>Badges</h2><div class="ach">${badges().map(b => `<div class="${b.lv ? "" : "off"} ${b.u}"><span class="badge">${ic(b.icon, 38)}</span><div class="in"><h3>${b.name}</h3><span class="small soft">${b.lv === b.of ? "Complete" : b.text}</span>${b.lv === b.of ? "" : `<span class="row small soft" style="gap:8px;flex-wrap:nowrap">${meter(b.v, b.n, "s gold", b.name)}${Math.min(b.v, b.n)}/${b.n}</span>`}</div></div>`).join("")}</div></div>
 <div class="cols"><div class="card"><h2>Study plan</h2><div id="plan" class="stackv">${plan()}</div></div><div class="card"><h2>More to explore</h2><div class="stackv" style="gap:12px">${[["coach", "Coach", "Writing and speaking tasks"], ["skills", "Skills", "Four step-by-step methods"], ["exams", "Exams", "Compare seven exams and scores"]].map(([k, t, d]) => `<a class="tile" href="#${k}">${ic(k, 40)}<div><h3>${t}</h3><span class="small soft">${d}</span></div></a>`).join("")}</div></div></div>
-<div class="card"><h2>Settings</h2><div class="set"><label class="field">Translate to<select data-set="lang" id="set-lang">${options(Object.entries(LANGS), S.lang)}</select></label><label class="field">Exam<select data-set="exam" id="set-exam">${options(EXAMS.map(e => [e.id, e.name]), S.exam)}</select></label><label class="field">Exam date<input data-set="date" id="set-date" type="date" value="${esc(S.date)}"></label><label class="field">Target level<select data-set="target" id="set-target">${options(LEVELS.map(l => [l, l]), S.target)}</select></label><label class="field">Daily goal<select data-set="goal" id="set-goal">${options(GOALS.map(([v, t]) => [v, `${v} XP, ${t}`]), S.goal)}</select></label></div><div class="row"><button type="button" data-th></button><button type="button" data-sound>${S.sound ? "Turn sounds off" : "Turn sounds on"}</button></div></div>`);
+<div class="card"><h2>Settings</h2><div class="set"><label class="field">Translate to<select data-set="lang" id="set-lang">${options(Object.entries(LANGS), S.lang)}</select></label><label class="field">Exam<select data-set="exam" id="set-exam">${options(EXAMS.map(e => [e.id, e.name]), S.exam)}</select></label><label class="field">Exam date<input data-set="date" id="set-date" type="date" value="${esc(S.date)}"></label><label class="field">Target level<select data-set="target" id="set-target">${options(LEVELS.map(l => [l, l]), S.target)}</select></label><label class="field">Daily goal<select data-set="goal" id="set-goal">${options(GOALS.map(([v, t]) => [v, `${v} XP, ${t}`]), S.goal)}</select></label></div><div class="row"><button type="button" data-th></button><button type="button" data-sound>${S.sound ? "Turn sounds off" : "Turn sounds on"}</button></div><h3>Move your progress</h3><p class="small soft">Save a file here, send it to your other device, and load it there. Both sets of progress are combined.</p><div class="row"><button type="button" data-backup>Save progress file</button><label class="btn" for="copy-in">Load progress file</label><input class="sr" type="file" id="copy-in" accept=".json,application/json"><span id="copy-msg" role="status"></span></div></div>`);
   },
   exams() {
     return hero("u1", "Choose the right exam", "First read your scholarship's rules: which exams it accepts, and the score you need in each skill.", "grad") +
@@ -671,6 +688,7 @@ document.addEventListener("click", e => {
   if (d.pair) return tapPair(b);
   if (d.ob) { ob += +d.ob; if (ob >= OB.length) { S.ready = true; save(); if (location.hash && location.hash !== "#home") { location.hash = "home"; return; } } return show(); }
   if (d.pickset) { S[d.pickset] = d.pickset === "goal" ? +d.v : d.v; save(); chime("tap"); document.querySelectorAll("[data-pickset]").forEach(x => x.setAttribute("aria-pressed", x === b)); return; }
+  if ("backup" in d) return backup();
   if ("sound" in d) { S.sound = !S.sound; save(); b.textContent = S.sound ? "Turn sounds off" : "Turn sounds on"; return chime("ok"); }
   if (d.learned) {
     const w = d.learned.startsWith("coach-"); if (w && wc($("#draft").value) < 15) { $("#feedback").innerHTML = `<h2>Feedback</h2><p>Write at least 15 words first.</p>`; return; }
@@ -710,6 +728,7 @@ document.addEventListener("input", e => {
 });
 document.addEventListener("change", e => {
   const t = e.target, d = t.dataset;
+  if (t.id === "copy-in") { if (t.files[0]) restore(t.files[0]); return; }
   if (d.set) { S[d.set] = d.set === "goal" ? +t.value : t.value; save(); if (S.ready) { show(false); document.getElementById(t.id)?.focus(); } }
   else if (d.own) { S.mock.bands[d.own] = t.value === "" ? null : +t.value; save(); show(false); $("#own-" + d.own)?.focus(); }
   else if (t.id === "typing") { S.mock.typing = t.checked; save(); $("#sp-min").textContent = t.checked ? 30 : 14; }
@@ -724,4 +743,5 @@ $("#side").innerHTML = NAV.map(([k, t]) => `<a href="#${k}">${ic(k, 34)}${t}</a>
 $("#tabs").innerHTML = NAV.filter(([k]) => ["home", "words", "grammar", "practice", "me"].includes(k)).map(([k, t]) => `<a href="#${k}">${ic(k, 31)}${t}</a>`).join("");
 document.querySelectorAll(".brand").forEach(b => { b.innerHTML = fenn("hi", 44).replace('viewBox="0 0 200 200"', 'viewBox="4 4 192 146"') + (b.classList.contains("small") ? "" : "examhall"); });
 show(false);
+if (!LOCAL && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 }

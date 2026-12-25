@@ -21,6 +21,16 @@ npm start
 
 Then open http://localhost:3000. Chrome or Edge is best, because dictation does not work in every browser.
 
+## Use it on your phone, without the computer
+
+Put the `public` folder on any static web host with https, such as Cloudflare Pages. This repository can stay private.
+
+- Connect the repository, leave the build command empty, and set the build output directory to `public`.
+- Open the address on your phone and choose "Add to Home Screen". After the first visit it also opens offline.
+- Anyone who has the address can open the course, but your progress stays on your phone.
+- Claude marking works only on your computer, so never put an API key on the web host.
+- To combine progress from two devices, use "Move your progress" in the Me tab. Devices do not sync by themselves.
+
 ## Turn on Claude marking (optional)
 
 Everything else works without it. Marking, and translating words outside the course list, use the Claude API, which is paid separately from a Claude subscription.
@@ -51,6 +61,7 @@ To use a key instead, create one in the [Claude Console](https://platform.claude
 | `public/lesson.js` | The path, and how each lesson is built |
 | `public/art.js` | Fenn the fox and all icons, drawn for this app |
 | `public/fonts/` | Nunito, Baloo Bhaijaan 2 and Noto Sans, under the Open Font License |
+| `public/sw.js`, `public/app.webmanifest` | Offline use and installing on a phone |
 | `public/app.js`, `public/app.css` | The app and its design |
 
 `npm test` checks the content and the server.

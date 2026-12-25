@@ -43,3 +43,9 @@ test("the server saves progress, serves files and stays private", async t => {
   assert.equal(await raw("/.env"), 404);
   assert.equal(await raw("/", "evil.example"), 403);
 });
+
+test("the phone copy lists every file the app needs", async () => {
+  const { readFile, readdir } = await import("node:fs/promises"), dir = new URL("../public/", import.meta.url);
+  const sw = await readFile(new URL("sw.js", dir), "utf8");
+  for (const f of [...await readdir(dir), ...(await readdir(new URL("fonts/", dir))).map(f => "fonts/" + f)]) if (/\.(js|css|woff2)$/.test(f) && f !== "sw.js") if (!sw.includes(`"${f}"`)) throw new Error(f + " is missing in sw.js");
+});
