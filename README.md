@@ -1,1 +1,53 @@
-# exam-hall
+# Exam Hall English
+
+A personal course for English proficiency exams: IELTS, TOEFL iBT, PTE Academic, Duolingo, Cambridge C1 Advanced, Oxford Test of English Advanced and TOEIC.
+
+- 500 words with pronunciation, examples and translations in Arabic, French, Spanish and Turkish, with flashcards and quizzes
+- 14 grammar units, 4 skill guides and 10 practice sets with explained answers
+- A full timed IELTS-style mock exam with band estimates
+- Writing and speaking marked by Claude (optional)
+- Light and dark mode
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 22.9 or newer.
+
+```bash
+npm install
+npm start
+```
+
+Then open http://localhost:3000. Chrome or Edge is best, because dictation does not work in every browser.
+
+## Turn on Claude marking (optional)
+
+Everything else works without it. Marking, and translating words outside the course list, use the Claude API, which is paid separately from a Claude subscription.
+
+```bash
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+```
+
+To use a key instead, create one in the [Claude Console](https://platform.claude.com), copy `.env.example` to `.env`, put the key in it, and restart the app.
+
+## Your data
+
+- Progress is saved in `data/progress.json` on your computer. To move to another computer, copy that file.
+- `.env` and `data/` are never uploaded to GitHub.
+- The server accepts connections from this computer only. It has no login, so do not put it on the public internet.
+- Dictation uses your browser's speech service. Chrome sends the sound to Google to turn it into text.
+- Answers you ask Claude to mark are sent to Anthropic. The default model, Claude Opus 5.6, needs 30-day data retention.
+
+## Files
+
+| Path | What it holds |
+| --- | --- |
+| `server.js` | Local server: files, progress, Claude |
+| `public/vocab.js` | Words, one per line |
+| `public/lessons.js` | Exams, grammar and skills |
+| `public/practice.js` | Practice sets, writing and speaking tasks |
+| `public/mock.js` | The mock exam |
+| `public/app.js`, `public/app.css` | The app and its design |
+
+`npm test` checks the content and the server.
+
+This is an independent study course, not connected with any exam board. All practice material is original, and score estimates are approximate.

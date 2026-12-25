@@ -1,0 +1,17 @@
+{
+  "name": "exam-hall-english",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal English exam course with a timed IELTS-style mock exam",
+  "type": "module",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}

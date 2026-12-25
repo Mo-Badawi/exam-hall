@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Exam Hall English</title>
+<meta name="description" content="A personal English exam course: 500 translated words, grammar, skills, practice sets and a timed IELTS-style mock exam.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;600&display=swap">
+<link rel="stylesheet" href="app.css">
+<script>try{const t=localStorage.getItem("examhall-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header>
+  <a class="brand" data-s="home" href="#home"><svg viewBox="0 0 44 20" width="44" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="8" cy="10" rx="6" ry="8"/><ellipse cx="36" cy="10" rx="6" ry="8"/></g><ellipse cx="22" cy="10" rx="7" ry="9" fill="currentColor"/></svg>Exam Hall</a>
+  <div class="tools">
+    <label for="lang">Translate to</label><select id="lang"></select>
+    <button id="theme" type="button" class="quiet">Dark mode</button>
+  </div>
+</header>
+<nav aria-label="Main" class="scroll"><a data-s="home" href="#home">Today</a><a data-s="exams" href="#exams">Exams</a><a data-s="words" href="#words">Words</a><a data-s="grammar" href="#grammar">Grammar</a><a data-s="skills" href="#skills">Skills</a><a data-s="practice" href="#practice">Practice</a><a data-s="coach" href="#coach">Coach</a></nav>
+<main id="main" tabindex="-1"><section class="band"><h1>Exam Hall</h1><p>Loading your course…</p></section></main>
+<footer class="band"><p>Exam Hall is an independent study course. It is not connected with or approved by Cambridge, Oxford, ETS, IELTS, Pearson or Duolingo. All practice material here is original. Exam details were compiled in December 2026 from published guides, and score equivalents are approximate, so confirm requirements with the exam board and your scholarship office.</p></footer>
+<aside id="pop" role="dialog" aria-label="Word translation" hidden></aside>
+<script src="vocab.js"></script>
+<script src="lessons.js"></script>
+<script src="practice.js"></script>
+<script src="mock.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
