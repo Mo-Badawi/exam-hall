@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url)), PUBLIC = path.join(ROOT, "public");
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2" };
 const text = { type: "string" }, num = { type: "number" };
 const obj = p => ({ type: "object", properties: p, required: Object.keys(p), additionalProperties: false });
 const list = items => ({ type: "array", items });
@@ -64,7 +64,7 @@ export function createApp({ dataDir = path.join(ROOT, "data"), ask = askClaude }
       const f = path.join(PUBLIC, url === "/" ? "index.html" : url), type = TYPES[path.extname(f)];
       if (req.method !== "GET" || !type || !f.startsWith(PUBLIC + path.sep)) throw fail(404, "not_found", "Not found");
       const data = await readFile(f).catch(() => { throw fail(404, "not_found", "Not found"); });
-      res.writeHead(200, { "Content-Type": type + "; charset=utf-8", "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" }); res.end(data);
+      res.writeHead(200, { "Content-Type": type, "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" }); res.end(data);
     } catch (e) {
       if (!e.status) console.error(e);
       json(e.status || 500, { code: e.code || "failed", message: e.status ? e.message : "Something went wrong" });

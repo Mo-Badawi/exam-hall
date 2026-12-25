@@ -2,11 +2,13 @@
 
 A personal course for English proficiency exams: IELTS, TOEFL iBT, PTE Academic, Duolingo, Cambridge C1 Advanced, Oxford Test of English Advanced and TOEIC.
 
+- A learning path of 13 units: short lessons with instant feedback, sounds and explanations
+- XP, day streak, daily goal, quests and badges, with Fenn the fox as your guide
 - 500 words with pronunciation, examples and translations in Arabic, French, Spanish and Turkish, with flashcards and quizzes
 - 14 grammar units, 4 skill guides and 10 practice sets with explained answers
 - A full timed IELTS-style mock exam with band estimates
 - Writing and speaking marked by Claude (optional)
-- Light and dark mode
+- Light and dark mode, on computers and phones. The course itself needs no internet
 
 ## Run it
 
@@ -46,6 +48,9 @@ To use a key instead, create one in the [Claude Console](https://platform.claude
 | `public/lessons.js` | Exams, grammar and skills |
 | `public/practice.js` | Practice sets, writing and speaking tasks |
 | `public/mock.js` | The mock exam |
+| `public/lesson.js` | The path, and how each lesson is built |
+| `public/art.js` | Fenn the fox and all icons, drawn for this app |
+| `public/fonts/` | Nunito, Baloo Bhaijaan 2 and Noto Sans, under the Open Font License |
 | `public/app.js`, `public/app.css` | The app and its design |
 
 `npm test` checks the content and the server.
