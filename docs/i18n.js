@@ -725,6 +725,18 @@ It plays once. Read the questions first, then press Play.|يُشغَّل مرة 
 One short passage, 6 questions.|نصّ قصير، 6 أسئلة.|Un court texte, 6 questions.|Un texto corto, 6 preguntas.|Kısa bir metin, 6 soru.
 {n}/{n} correct|{n}/{n} صحيحة|{n}/{n} bonnes réponses|{n}/{n} correctas|{n}/{n} doğru
 IELTS mini mock|اختبار IELTS المصغّر|Mini-examen IELTS|Minisimulacro IELTS|IELTS mini deneme
+Last result: score {n}|آخر نتيجة: {n}|Dernier résultat : {n}|Último resultado: {n}|Son sonuç: {n}
+10-minute mini mocks|اختبارات مصغّرة من 10 دقائق|Mini-examens de 10 minutes|Minisimulacros de 10 minutos|10 dakikalık mini denemeler
+TOEFL reading, listening and sentences|قراءة واستماع وتركيب جمل TOEFL|Lecture, écoute et phrases TOEFL|Lectura, escucha y frases de TOEFL|TOEFL okuma, dinleme ve cümleler
+Reading, listening and sentence building, with exam questions and a real clock.|قراءة واستماع وتركيب جمل، بأسئلة اختبار وتوقيت حقيقي.|Lecture, écoute et construction de phrases, avec des questions d'examen et un vrai chrono.|Lectura, escucha y construcción de frases, con preguntas de examen y reloj real.|Okuma, dinleme ve cümle kurma; sınav soruları ve gerçek süreyle.
+Reading takes 5 minutes, Listening 3 and Writing 2. Mistakes go to your notebook. For a full score, take a full mock exam.|القراءة 5 دقائق والاستماع 3 والكتابة 2. تُضاف الأخطاء إلى دفترك. للحصول على درجة كاملة، أدِّ اختبارًا كاملًا.|La lecture dure 5 minutes, l'écoute 3 et l'écriture 2. Les erreurs vont dans ton carnet. Pour obtenir un score complet, fais un examen blanc complet.|La lectura dura 5 minutos, la escucha 3 y la escritura 2. Los errores van a tu cuaderno. Para una puntuación completa, haz un simulacro completo.|Okuma 5, dinleme 3, yazma 2 dakika sürer. Hatalar defterine eklenir. Tam puan için tam deneme sınavına gir.
+Missing letters, a short notice and a short passage.|حروف ناقصة وإعلان قصير ونصّ قصير.|Des lettres manquantes, une courte annonce et un court texte.|Letras que faltan, un aviso breve y un texto corto.|Eksik harfler, kısa bir duyuru ve kısa bir metin.
+You can move back and forward.|يمكنك التنقّل للأمام والخلف.|Tu peux avancer et revenir en arrière.|Puedes avanzar y retroceder.|İleri ve geri gidebilirsin.
+Four short replies and one conversation.|أربعة ردود قصيرة ومحادثة واحدة.|Quatre courtes réponses et une conversation.|Cuatro respuestas breves y una conversación.|Dört kısa yanıt ve bir konuşma.
+TOEFL mini mock|اختبار TOEFL المصغّر|Mini-examen TOEFL|Minisimulacro TOEFL|TOEFL mini deneme
+Build a sentence|ركّب جملة|Construis une phrase|Construye una frase|Cümle kur
+You are learning to guide visitors around a museum.|أنت تتعلم إرشاد الزوار في متحف.|Tu apprends à guider les visiteurs dans un musée.|Estás aprendiendo a guiar a los visitantes de un museo.|Bir müzede ziyaretçilere rehberlik etmeyi öğreniyorsun.
+You are learning to help passengers at an airport.|أنت تتعلم مساعدة المسافرين في مطار.|Tu apprends à aider les passagers dans un aéroport.|Estás aprendiendo a ayudar a los pasajeros en un aeropuerto.|Bir havaalanında yolculara yardım etmeyi öğreniyorsun.
 `;
 const UI_SKIP = "[data-choice],[data-pair],.sent,.passage,.newword .w,.ipa,.wlist,.tw,.tpl,.raw,.q legend,.q .opt,.nsteps,.pair,.why,.say p,.chart,script,style,svg,body[data-exam] main";
 const UI_BACK = new WeakMap();

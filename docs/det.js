@@ -82,7 +82,7 @@ const DET = { id: "det", name: "Duolingo English Test", hash: "mock-det", u: "u5
   { id: "ss", sec: "speaking", title: "Speaking sample", talk: true, how: ["1 question. You have 30 seconds to prepare and up to 3 minutes to speak.", "Speak for at least 1 minute. In the real test, universities can watch this answer."],
     blocks: [{ secs: 180, prep: 30, items: [{ k: "speak", title: "Speaking sample", q: "Describe a person who has had a strong influence on your education. Explain what this person did and how it changed you." }] }] }]
 };
-const FULL = { toefl: TOEFL, det: DET };
+const FULL = { toefl: TOEFL, toefl2: TOEFL2, toefl3: TOEFL3, ...TOEFL_MINIS, det: DET };
 for (const x of Object.values(FULL)) for (const p of x.parts) for (const [r, bs] of p.alt ? Object.entries(p.alt) : [["", p.blocks]]) bs.forEach((b, i) => { b.items = b.items.map((it, j) => ({ ...it, id: `${p.id}${r[0] || ""}-${i}-${j}` })); });
 
 /* ---------- marking, without page code, so that the tests can check it ---------- */

@@ -21,7 +21,7 @@ function bank() {
       add(`${testKey(v)}-${s}-${n++}`, ...tagOf(q, s === "listening"), M.mini ? "IELTS mini mock" : "IELTS mock exam", plain(q, q.k === "mc" ? "Choose the best answer" : g.t, p.lines ? { lines: p.lines } : { text: p.text.map((t, i) => p.letters ? "ABCDEFG"[i] + ". " + t : t) }, g.opts));
   }
   for (const [ex, f] of Object.entries(FULL)) for (const p of f.parts) for (const bs of p.alt ? Object.values(p.alt) : [p.blocks]) for (const it of bs.flatMap(b => b.items)) {
-    const src = ex === "det" ? "Duolingo mock exam" : "TOEFL mock exam", put = (i, tag, href, step) => add(`${ex}-${it.id}-${i}`, tag, href, src, step);
+    const src = f.id === "det" ? "Duolingo mock exam" : f.mini ? "TOEFL mini mock" : "TOEFL mock exam", put = (i, tag, href, step) => add(`${ex}-${it.id}-${i}`, tag, href, src, step);
     if (it.qs) it.qs.forEach((q, i) => put(i, ...tagOf(q, !!it.lines), plain(q, "Choose the best answer", it.lines ? { lines: it.lines } : it.text && { text: it.text })));
     else if (it.k === "ctw") blanks(it.t).forEach((good, i) => { const head = [...it.t.matchAll(/([A-Za-z]*)\[/g)][i][1]; put(i, "Missing letters", "#skill-reading", () => ({ k: "type", ask: "Write the complete word", q: oneGap(it.t, /\[([^\]]+)\]/g, "/", i), ok: good.flatMap(g => [head + g, g]), a: head + good[0], e: "" })); });
     else if (it.k === "drop") choices(it.t).forEach((o, i) => put(i, "Word choice", "#words", rnd => ({ k: "pick", ask: "Choose the best word", q: oneGap(it.t, /\{([^}]+)\}/g, "|", i), a: o[0], o: mixed(o, rnd), e: "" })));
@@ -91,7 +91,7 @@ function planDay(f) {
   const since = f.mock.last ? daysTo(f.mock.last, f.now) : 999, done = !nodes.length;
   if (f.mock.on || since >= 7 && (at === 2 || at === 3 && left > 3) || !ph && done && since >= 14 || at < 2 && ph && done && since >= 7) tasks.push({ h: f.mock.href, k: "mock", x: 1, m: 30 });
   // a mini mock once a week, before the weekly full exams begin
-  if (f.mini && !tasks.some(t => t.k === "mock") && (f.mini.on || ph && at === 1 && (!f.mini.last || daysTo(f.mini.last, f.now) >= 7))) tasks.push({ h: "#mini", k: "mini", x: 1, m: 10 });
+  if (f.mini && !tasks.some(t => t.k === "mock") && (f.mini.on || ph && at === 1 && (!f.mini.last || daysTo(f.mini.last, f.now) >= 7))) tasks.push({ h: f.mini.href || "#mini", k: "mini", x: 1, m: 10 });
   // the last phase is for review, with one unfinished lesson or two unit reviews a day at most
   const late = at === 3; if (!late || !done) {
     const max = Math.min(Math.max(budget, need), budget * 1.5), words = late && left < 3 ? [] : lessons.slice(); if (late && left < 3) other = other.filter(k => k.startsWith("review-")); let turn = Math.abs(daysTo("2026-01-01", f.now)) % 2, added = 0;
