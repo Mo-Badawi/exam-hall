@@ -56,3 +56,48 @@ test("every interface text has its four translations", () => {
   assert.equal(Object.keys(UI_LANGS).length, 5); assert.equal(new Set(lines.map(l => l[0])).size, lines.length);
   for (const l of lines) { assert.equal(l.length, 5, l[0]); for (const t of l) { assert.ok(t.trim(), l[0]); assert.equal(slots(t), slots(l[0]), l[0]); } }
 });
+
+/* ---------- the TOEFL iBT and Duolingo-style mock exams ---------- */
+const ex = new Function(["vocab", "lessons", "practice", "mock", "toefl", "det", "lesson"].map(n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8")).join("\n") +
+  ";return {FULL,SCENES,sceneSVG,blanks,choices,chipsOf,sentencesOf,scoreItem,levelOf,stagedLevel,detScore,sameText,closeness,READING,LISTENING,MOCK,VOCAB,others,alike}")();
+const routesOf = p => p.alt ? Object.values(p.alt) : [p.blocks], itemsOf = bs => bs.flatMap(b => b.items);
+const everyItem = Object.values(ex.FULL).flatMap(f => f.parts.flatMap(p => routesOf(p).flatMap(itemsOf)));
+
+test("the new mock exams have the right parts and lengths", () => {
+  const points = (id, sec, r) => ex.FULL[id].parts.filter(p => p.sec === sec).flatMap(p => itemsOf(p.alt ? p.alt[r] : p.blocks)).reduce((n, i) => n + (i.k === "write" || i.k === "speak" ? 1 : ex.scoreItem(i, null)[1]), 0);
+  for (const r of ["hard", "easy"]) assert.deepEqual(["reading", "listening", "writing", "speaking"].map(s => points("toefl", s, r)), [50, 47, 12, 11]);
+  assert.deepEqual(ex.FULL.det.parts.map(p => p.id), ["rs", "fb", "rc", "ir", "lt", "il", "wp", "iw", "sp", "is", "ws", "ss"]);
+  for (const f of Object.values(ex.FULL)) for (const p of f.parts) { assert.ok(p.how.length && p.title && f.secs.includes(p.sec)); for (const bs of routesOf(p)) for (const b of bs) assert.ok(b.secs > 0 && b.items.length); }
+  for (const f of Object.values(ex.FULL)) for (const p of f.parts) for (const bs of routesOf(p)) { const ids = itemsOf(bs).map(i => i.id); assert.equal(new Set(ids).size, ids.length); }
+});
+
+test("every task in the new mock exams can be answered", () => {
+  for (const it of everyItem) {
+    for (const q of it.qs || []) { if (q.k === "mc") { assert.equal(q.o.length, 4, q.q); assert.equal(new Set(q.o).size, 4, q.q); } else assert.ok(q.a.length); assert.ok(q.e, q.q); }
+    if (it.k === "ctw") assert.ok(ex.blanks(it.t).length && !/[\[\]]/.test(it.t.replace(/[A-Za-z]*\[[a-z/]+\]/g, "")), it.t);
+    if (it.k === "drop") for (const o of ex.choices(it.t)) assert.equal(new Set(o).size, 4, o[0]);
+    if (it.k === "spot") assert.ok(it.text.flatMap(ex.sentencesOf).includes(it.a), it.a);
+    if (it.k === "build") for (const a of it.a) { const c = ex.chipsOf(it), used = []; for (const w of a.filter(x => !/^[.?!]$/.test(x))) { const i = c.findIndex((x, n) => x === w && !used.includes(n)); assert.ok(i >= 0, w); used.push(i); } assert.deepEqual(ex.scoreItem(it, used), [1, 1]); }
+    if (it.k === "type" || it.k === "repeat") assert.deepEqual(ex.scoreItem(it, it.lines[0][1]), [1, 1]);
+    if (it.scene) assert.match(ex.sceneSVG(it.scene), /^<svg/);
+    if (it.k === "write") assert.ok(it.model.split(/\s+/).length >= it.words * .9, it.q);
+  }
+});
+
+test("the longest option is not a clue to the answer", () => {
+  for (const [id, f] of Object.entries(ex.FULL)) {
+    const qs = f.parts.flatMap(p => routesOf(p).flatMap(itemsOf)).flatMap(i => i.qs || []).filter(q => q.k === "mc");
+    assert.ok(qs.filter(q => q.o[0].length > Math.max(...q.o.slice(1).map(o => o.length))).length / qs.length <= .4, id);
+  }
+});
+
+test("scores run from the lowest to the highest", () => {
+  assert.equal(ex.detScore(ex.levelOf(0)), 10); assert.equal(ex.detScore(ex.levelOf(1)), 160);
+  assert.equal(ex.stagedLevel(1, "hard"), 6); assert.equal(ex.stagedLevel(1, "easy"), 4); assert.equal(ex.stagedLevel(0, "easy"), 1);
+  for (const f of [ex.levelOf, p => ex.stagedLevel(p, "hard"), p => ex.stagedLevel(p, "easy")]) for (let p = 0; p < 1; p += .01) assert.ok(f(p + .01) >= f(p) - 1e-9);
+  assert.equal(ex.closeness("She forgot her umbrella.", "she forgot her umbrella"), 1); assert.equal(ex.closeness("She forgot her umbrella.", ""), 0);
+});
+
+test("wrong answers never mean the same as the right one", () => {
+  for (const v of ex.VOCAB) for (const l of ["ar", "fr", "es", "tr"]) { const o = ex.others(v, l, Math.random); assert.equal(o.length, 3); assert.ok(!o.some(x => ex.alike(v, x)), v.w); }
+});

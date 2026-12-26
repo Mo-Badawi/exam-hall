@@ -486,7 +486,7 @@ insight|noun|ˈɪnsaɪt|C1|a clear understanding of something|The book offers in
 #Strong adjectives for essays
 beneficial|adjective|ˌbenɪˈfɪʃəl|B2|having a good effect|Regular exercise is beneficial to everyone.|مفيد|bénéfique|beneficioso|yararlı
 adequate|adjective|ˈædɪkwət|B2|enough, or good enough|Many schools lack adequate equipment.|كافٍ، ملائم|suffisant, adéquat|adecuado, suficiente|yeterli
-substantial|adjective|səbˈstænʃəl|C1|large in amount or importance|The project needs substantial funding.|كبير، جوهري|considérable|considerable, sustancial|önemli ölçüde, büyük
+substantial|adjective|səbˈstænʃəl|C1|large in amount or importance|The project needs substantial funding.|كبير، جوهري|considérable|considerable, sustancial|önemli, büyük
 profound|adjective|prəˈfaʊnd|C1|very great or deep|Printing had a profound effect on Europe.|عميق|profond|profundo|derin, köklü
 vital|adjective|ˈvaɪtəl|B2|necessary and extremely important|Water is vital for life.|حيوي، ضروري|vital, essentiel|vital, esencial|hayati
 prevalent|adjective|ˈprevələnt|C1|common in a place or at a time|The disease is prevalent in hot countries.|سائد، منتشر|répandu|frecuente, extendido|yaygın

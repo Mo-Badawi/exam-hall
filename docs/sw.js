@@ -1,6 +1,6 @@
 // Keeps a copy of the app on the phone, so that it opens without internet. Online, the newest version always wins.
-const NAME = "examhall-2";
-const FILES = ["./", "app.css", "vocab.js", "lessons.js", "practice.js", "mock.js", "lesson.js", "i18n.js", "art.js", "app.js", "icon.svg", "icon-180.png", "icon-192.png", "app.webmanifest",
+const NAME = "examhall-3";
+const FILES = ["./", "app.css", "vocab.js", "lessons.js", "practice.js", "mock.js", "toefl.js", "det.js", "lesson.js", "i18n.js", "art.js", "app.js", "icon.svg", "icon-180.png", "icon-192.png", "app.webmanifest",
   "fonts/nunito-latin-wght-normal.woff2", "fonts/nunito-latin-ext-wght-normal.woff2", "fonts/baloo-bhaijaan-2-arabic-wght-normal.woff2",
   "fonts/noto-sans-latin-500-normal.woff2", "fonts/noto-sans-latin-ext-500-normal.woff2", "fonts/noto-sans-greek-500-normal.woff2"];
 self.addEventListener("install", e => e.waitUntil(caches.open(NAME).then(c => c.addAll(FILES.map(f => new Request(f, { cache: "reload" })))).then(() => self.skipWaiting())));

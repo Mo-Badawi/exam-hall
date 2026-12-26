@@ -108,7 +108,7 @@ orchard|بستان|verger|huerto de frutales|meyve bahçesi`)},
 groups:[{t:"Choose the correct answer.", qs:[
 mc("What surprised Tom about earlier studies?",["They rarely asked students for reasons","They disagreed with each other","They were very old","They used small samples"],"'What surprised me was how few of them asked students why.'"),
 mc("Which method have the students decided to use?",["Interviews","A questionnaire","Observation","Reading diaries"],"They changed their minds about the questionnaire."),
-mc("Why does Maya reject the idea of asking friends?",["They would be too similar to each other","They would not be honest","They would be too busy","They would want money"],"'All from our own department, so they'd have similar habits.'"),
+mc("Why does Maya reject the idea of asking friends?",["They would be too similar to each other","They would not be honest","They would be too busy","They would probably ask for money"],"'All from our own department, so they'd have similar habits.'"),
 mc("What is wrong with a notice in the library?",["Only people who already read would see it","It is not allowed","It would cost too much","Too many people would answer"],"Tom realises: 'People who already read.'"),
 mc("Where will they probably look for participants?",["In the canteen","In the library","In their department","Online"],"The tutor calls the canteen 'much better'."),
 mc("How does Tom feel about shorter interviews?",["Relieved","Disappointed","Doubtful","Annoyed"],"'That's a relief, to be honest.'")]},

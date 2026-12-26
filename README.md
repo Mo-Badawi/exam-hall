@@ -4,7 +4,7 @@
 
 # Exam Hall English
 
-A free, friendly course for English proficiency exams, with a learning path of short lessons, translated vocabulary and a full timed mock exam.
+A free, friendly course for English proficiency exams, with a learning path of short lessons, translated vocabulary and three full timed mock exams.
 
 **[Open the app](https://mo-badawi.github.io/exam-hall/)**
 
@@ -18,7 +18,10 @@ A free, friendly course for English proficiency exams, with a learning path of s
 - **Vocabulary:** 500 exam words with pronunciation, examples and translations in Arabic, French, Spanish and Turkish, plus flashcards with spaced review
 - **Grammar and skills:** 14 grammar units and 4 step-by-step guides for reading, listening, writing and speaking
 - **Practice:** 10 sets for reading, listening and use of English, with explained answers
-- **Mock exam:** a full IELTS-style test with real timing and band estimates
+- **Three full mock exams**, with real timing, an explanation for every answer and estimated scores:
+  - IELTS Academic
+  - TOEFL iBT in the 2026 format, where your first modules decide how hard the second ones are
+  - Duolingo English Test style, with 13 question types
 - **Exam guide:** IELTS, TOEFL iBT, PTE Academic, Duolingo English Test, Cambridge C1 Advanced, Oxford Test of English Advanced and TOEIC
 - **Motivation:** XP, day streak, daily goal, quests and badges
 - **Your profile:** name, goal, and a photo or one of six Fenn characters and colours
@@ -33,6 +36,8 @@ A free, friendly course for English proficiency exams, with a learning path of s
 | Your profile | Your settings |
 | :---: | :---: |
 | <img src=".github/images/phone-profile.png" width="240" alt="Profile with a name, goal, streak and quests"> | <img src=".github/images/phone-settings.png" width="240" alt="Settings for language, appearance and sound"> |
+
+<img src=".github/images/mock-exam.png" width="820" alt="A reading task in the TOEFL iBT mock exam, with its clock">
 
 ## Use it on a phone
 
@@ -74,7 +79,8 @@ The app is plain HTML, CSS and JavaScript, with no build step.
 | Path | What it holds |
 | --- | --- |
 | `docs/` | The app. GitHub Actions tests it and publishes it to GitHub Pages after every push to `main` |
-| `docs/vocab.js`, `lessons.js`, `practice.js`, `mock.js` | Course content |
+| `docs/vocab.js`, `lessons.js`, `practice.js` | Course content |
+| `docs/mock.js`, `toefl.js`, `det.js` | The three mock exams |
 | `docs/lesson.js` | The path, and how each lesson is built |
 | `docs/app.js`, `app.css`, `art.js` | The app, its design, and its original artwork |
 | `docs/i18n.js` | The app language: one line per text, `English\|Arabic\|French\|Spanish\|Turkish` |

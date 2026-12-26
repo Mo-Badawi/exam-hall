@@ -394,6 +394,9 @@ Move your progress|انقل تقدّمك|Transférer ta progression|Mover tu pro
 Save a file here, send it to your other device, and load it there. Both sets of progress are combined.|احفظ ملفًا هنا، أرسله إلى جهازك الآخر، وحمّله هناك. يُدمج تقدّم الجهازين.|Enregistre un fichier ici, envoie-le à ton autre appareil et charge-le là-bas. Les deux progressions sont réunies.|Guarda un archivo aquí, envíalo a tu otro dispositivo y cárgalo allí. Se combinan ambos progresos.|Burada bir dosya kaydet, diğer cihazına gönder ve orada yükle. İki ilerleme birleştirilir.
 Save progress file|احفظ ملف التقدّم|Enregistrer le fichier|Guardar archivo|İlerleme dosyasını kaydet
 Load progress file|حمّل ملف التقدّم|Charger un fichier|Cargar archivo|İlerleme dosyası yükle
+This browser is not saving your progress. Free some space or leave private mode.|هذا المتصفّح لا يحفظ تقدّمك. حرّر بعض المساحة أو اخرج من وضع التصفّح الخاص.|Ce navigateur n'enregistre pas ta progression. Libère de l'espace ou quitte la navigation privée.|Este navegador no guarda tu progreso. Libera espacio o sal del modo privado.|Bu tarayıcı ilerlemeni kaydetmiyor. Biraz yer aç ya da gizli moddan çık.
+Your progress|تقدّمك|Ta progression|Tu progreso|İlerlemen
+Text|النص|Texte|Texto|Metin
 Progress loaded.|تم تحميل التقدّم.|Progression chargée.|Progreso cargado.|İlerleme yüklendi.
 This is not an Exam Hall progress file.|هذا ليس ملف تقدّم من Exam Hall.|Ce n'est pas un fichier de progression Exam Hall.|Este no es un archivo de progreso de Exam Hall.|Bu bir Exam Hall ilerleme dosyası değil.
 Reset progress|إعادة ضبط التقدّم|Réinitialiser la progression|Restablecer el progreso|İlerlemeyi sıfırla
@@ -524,15 +527,141 @@ This reaches {x}, the target level you chose.|هذا يحقّق {x}، المست
 Your target, {x}, starts at about band {x}. You need {x} more.|هدفك {x} يبدأ من نحو {x}. تحتاج إلى {x} إضافية.|Ton objectif, {x}, commence vers {x}. Il te manque {x}.|Tu meta, {x}, empieza hacia la banda {x}. Te falta {x}.|Hedefin {x}, yaklaşık {x} puandan başlar. {x} puan daha gerekiyor.
 Keep working|واصل العمل|Continuer à travailler|Seguir trabajando|Çalışmaya devam et
 Go back|رجوع|Retour|Volver|Geri dön
+Full mock exams|اختبارات تجريبية كاملة|Examens blancs complets|Simulacros completos|Tam deneme sınavları
+Real timing, an estimated score, and an explanation for every answer.|توقيت حقيقي ودرجة تقديرية وشرح لكل إجابة.|Temps réel, score estimé et explication pour chaque réponse.|Tiempo real, una nota estimada y una explicación para cada respuesta.|Gerçek süre, tahmini puan ve her yanıt için açıklama.
+Full TOEFL iBT mock exam|اختبار TOEFL iBT تجريبي كامل|Examen blanc TOEFL iBT complet|Simulacro completo de TOEFL iBT|Tam TOEFL iBT deneme sınavı
+Full Duolingo English Test mock exam|اختبار Duolingo English Test تجريبي كامل|Examen blanc Duolingo English Test complet|Simulacro completo de Duolingo English Test|Tam Duolingo English Test deneme sınavı
+About 2 h 45 min|نحو ساعتين و45 دقيقة|Environ 2 h 45|Unas 2 h 45 min|Yaklaşık 2 sa 45 dk
+About 1 h 30 min|نحو ساعة و30 دقيقة|Environ 1 h 30|Una hora y media|Yaklaşık 1 sa 30 dk
+1 h to 1 h 20 min|من ساعة إلى ساعة و20 دقيقة|De 1 h à 1 h 20|De 1 h a 1 h 20 min|1 sa ile 1 sa 20 dk arası
+120 items in the 2026 format, with real timing. Your first modules decide how hard the second ones are.|120 سؤالًا بنظام 2026 وبتوقيت حقيقي. نتيجتك في الجزء الأول تحدد صعوبة الجزء الثاني.|120 questions au format 2026, en temps réel. Tes premiers modules décident de la difficulté des suivants.|120 preguntas con el formato de 2026 y tiempo real. Tus primeros módulos deciden la dificultad de los segundos.|2026 formatında, gerçek süreyle 120 soru. İlk modüllerdeki sonucun ikincilerin zorluğunu belirler.
+All 13 question types, each with its own clock. The real test adapts to you. This one mixes easier and harder questions.|كل أنواع الأسئلة الثلاثة عشر، ولكل منها وقته. الاختبار الحقيقي يتكيّف مع مستواك، أما هذا فيمزج أسئلة سهلة وصعبة.|Les 13 types de questions, chacun avec son chrono. Le vrai test s'adapte à toi. Celui-ci mélange questions faciles et difficiles.|Los 13 tipos de preguntas, cada uno con su reloj. El examen real se adapta a ti. Este mezcla preguntas fáciles y difíciles.|Her biri kendi süresiyle 13 soru türünün tamamı. Gerçek sınav sana uyum sağlar. Bu sınav kolay ve zor soruları karıştırır.
+1 h to 1 h 20 min. You can rest or leave between parts, and your place is kept.|من ساعة إلى ساعة و20 دقيقة. يمكنك أن تستريح أو تخرج بين الأجزاء، ويُحفظ مكانك.|De 1 h à 1 h 20. Tu peux te reposer ou partir entre les parties : ta place est gardée.|De 1 h a 1 h 20 min. Puedes descansar o salir entre las partes, y se guarda tu lugar.|1 sa ile 1 sa 20 dk arası. Bölümler arasında dinlenebilir veya çıkabilirsin; yerin saklanır.
+About 1 h 30 min. You can rest or leave between parts, and your place is kept.|نحو ساعة و30 دقيقة. يمكنك أن تستريح أو تخرج بين الأجزاء، ويُحفظ مكانك.|Environ 1 h 30. Tu peux te reposer ou partir entre les parties : ta place est gardée.|Una hora y media. Puedes descansar o salir entre las partes, y se guarda tu lugar.|Yaklaşık 1 sa 30 dk. Bölümler arasında dinlenebilir veya çıkabilirsin; yerin saklanır.
+Speaking works best in Chrome or Edge with a microphone. You can also type.|تعمل المحادثة بأفضل شكل على Chrome أو Edge مع ميكروفون. ويمكنك الكتابة أيضًا.|L'oral marche mieux dans Chrome ou Edge avec un micro. Tu peux aussi écrire.|La parte oral funciona mejor en Chrome o Edge con micrófono. También puedes escribir.|Konuşma, mikrofonla Chrome veya Edge'de en iyi çalışır. Yazabilirsin de.
+Afterwards you get estimated scores and an explanation for every answer.|بعد ذلك تحصل على درجات تقديرية وشرح لكل إجابة.|Ensuite, tu reçois des scores estimés et une explication pour chaque réponse.|Después recibes notas estimadas y una explicación para cada respuesta.|Sonunda tahmini puanlar ve her yanıt için bir açıklama alırsın.
+This is an original practice test, not an official one. The format follows published guides from 2026 and can change.|هذا اختبار تدريبي أصلي وليس رسميًا. يتبع النظامُ أدلة منشورة عام 2026 وقد يتغير.|C'est un test d'entraînement original, pas un test officiel. Le format suit des guides publiés en 2026 et peut changer.|Es una prueba de práctica original, no oficial. El formato sigue guías publicadas en 2026 y puede cambiar.|Bu özgün bir alıştırma sınavıdır, resmî değildir. Format 2026'da yayımlanan rehberlere dayanır ve değişebilir.
+Part {n} of {n}|الجزء {n} من {n}|Partie {n} sur {n}|Parte {n} de {n}|Bölüm {n} / {n}
+Start this part|ابدأ هذا الجزء|Commencer cette partie|Empezar esta parte|Bu bölüme başla
+Skip the reading section|تخطَّ قسم القراءة|Passer la section lecture|Saltar la sección de lectura|Okuma bölümünü atla
+Skip the listening section|تخطَّ قسم الاستماع|Passer la section écoute|Saltar la sección de escucha|Dinleme bölümünü atla
+Skip the writing section|تخطَّ قسم الكتابة|Passer la section écrit|Saltar la sección de escritura|Yazma bölümünü atla
+Skip the speaking section|تخطَّ قسم المحادثة|Passer la section oral|Saltar la sección oral|Konuşma bölümünü atla
+I will type my answers, with three times the time|سأكتب إجاباتي، مع ثلاثة أضعاف الوقت|J'écrirai mes réponses, avec trois fois plus de temps|Escribiré mis respuestas, con el triple de tiempo|Yanıtlarımı yazacağım, üç kat süreyle
+If you speak, your browser may ask to use the microphone. Allow it before you start.|إذا كنت ستتحدث فقد يطلب المتصفح استخدام الميكروفون. اسمح به قبل أن تبدأ.|Si tu parles, ton navigateur peut demander le micro. Autorise-le avant de commencer.|Si hablas, el navegador puede pedir usar el micrófono. Permítelo antes de empezar.|Konuşacaksan tarayıcın mikrofon izni isteyebilir. Başlamadan önce izin ver.
+Skip this section?|هل تتخطى هذا القسم؟|Passer cette section ?|¿Saltar esta sección?|Bu bölüm atlansın mı?
+It will have no score, so there will be no overall score. You cannot come back to it.|لن تكون له درجة، ولذلك لن تظهر درجة كلية. ولا يمكنك الرجوع إليه.|Elle n'aura pas de score, donc pas de score global. Tu ne pourras pas y revenir.|No tendrá nota, así que no habrá nota global. No podrás volver a ella.|Puanı olmaz, bu yüzden genel puan da çıkmaz. Bu bölüme geri dönemezsin.
+Skip section|تخطَّ القسم|Passer|Saltar sección|Bölümü atla
+Finish this part?|هل تنهي هذا الجزء؟|Terminer cette partie ?|¿Terminar esta parte?|Bu bölüm bitirilsin mi?
+Questions without an answer count as wrong. You can rest before the next part.|الأسئلة من دون إجابة تُحسب خطأ. يمكنك أن تستريح قبل الجزء التالي.|Les questions sans réponse comptent comme fausses. Tu peux te reposer avant la partie suivante.|Las preguntas sin respuesta cuentan como errores. Puedes descansar antes de la siguiente parte.|Yanıtsız sorular yanlış sayılır. Sonraki bölümden önce dinlenebilirsin.
+Finish this part|أنهِ هذا الجزء|Terminer cette partie|Terminar esta parte|Bu bölümü bitir
+Save and close?|هل تحفظ وتغلق؟|Enregistrer et fermer ?|¿Guardar y cerrar?|Kaydedip kapatılsın mı?
+Your scores are kept in your history. Your answers and feedback will be deleted.|تبقى درجاتك في سجلك، وتُحذف إجاباتك والملاحظات.|Tes scores restent dans ton historique. Tes réponses et les commentaires seront supprimés.|Tus notas quedan en tu historial. Tus respuestas y los comentarios se borrarán.|Puanların geçmişinde kalır. Yanıtların ve geri bildirim silinir.
+Save and close|احفظ وأغلق|Enregistrer et fermer|Guardar y cerrar|Kaydet ve kapat
+Cancel this mock exam?|هل تلغي هذا الاختبار؟|Annuler cet examen blanc ?|¿Cancelar este simulacro?|Bu deneme iptal edilsin mi?
+Your answers in this mock exam will be lost.|ستفقد إجاباتك في هذا الاختبار.|Tes réponses dans cet examen blanc seront perdues.|Perderás tus respuestas de este simulacro.|Bu denemedeki yanıtların silinir.
+Cancel the exam|ألغِ الاختبار|Annuler l'examen|Cancelar el simulacro|Sınavı iptal et
+estimated overall score, out of {n}|الدرجة الكلية التقديرية من {n}|score global estimé, sur {n}|nota global estimada, sobre {n}|tahmini genel puan, en fazla {n}
+Your target, {x}, starts at about {n}. You need {n} more.|هدفك {x} يبدأ من نحو {n}. تحتاج إلى {n} إضافية.|Ton objectif, {x}, commence vers {n}. Il te manque {n}.|Tu objetivo, {x}, empieza en unos {n}. Te faltan {n}.|Hedefin {x} yaklaşık {n} puandan başlar. {n} puan daha gerekiyor.
+Your overall score appears when all four sections have a score. Still missing: {x}.|تظهر درجتك الكلية عندما تحصل الأقسام الأربعة على درجة. المتبقي: {x}.|Ton score global apparaît quand les quatre sections ont un score. Il manque : {x}.|Tu nota global aparece cuando las cuatro secciones tienen nota. Falta: {x}.|Genel puanın, dört bölümün de puanı olunca görünür. Eksik: {x}.
+{n} of {n} points|{n} من {n} نقطة|{n} points sur {n}|{n} de {n} puntos|{n} / {n} puan
+Estimated score|درجة تقديرية|Score estimé|Nota estimada|Tahmini puan
+Combined scores|الدرجات المجمّعة|Scores combinés|Notas combinadas|Birleşik puanlar
+Literacy|القراءة والكتابة|Littératie|Lectoescritura|Okuryazarlık
+Comprehension|الفهم|Compréhension|Comprensión|Anlama
+Conversation|التحاور|Conversation|Conversación|Karşılıklı konuşma
+Production|الإنتاج اللغوي|Production|Producción|Üretim
+Or set the score yourself|أو حدّد الدرجة بنفسك|Ou choisis toi-même le score|O pon tú la nota|Ya da puanı kendin belirle
+Your sentences were marked automatically and also count.|صُحّحت جملك تلقائيًا وتُحسب أيضًا.|Tes phrases ont été corrigées automatiquement et comptent aussi.|Tus frases se corrigieron automáticamente y también cuentan.|Cümlelerin otomatik değerlendirildi ve onlar da sayılır.
+Your repeated sentences were marked automatically and also count.|صُحّحت الجمل التي كررتها تلقائيًا وتُحسب أيضًا.|Tes phrases répétées ont été corrigées automatiquement et comptent aussi.|Las frases que repetiste se corrigieron automáticamente y también cuentan.|Tekrarladığın cümleler otomatik değerlendirildi ve onlar da sayılır.
+This is an AI estimate, not an official score.|هذا تقدير من الذكاء الاصطناعي وليس درجة رسمية.|C'est une estimation de l'IA, pas un score officiel.|Es una estimación de la IA, no una nota oficial.|Bu bir yapay zekâ tahminidir, resmî puan değildir.
+This is an AI estimate, not an official score. Pronunciation cannot be judged from text, so it is not included.|هذا تقدير من الذكاء الاصطناعي وليس درجة رسمية. لا يمكن الحكم على النطق من النص، لذلك لا يدخل في التقدير.|C'est une estimation de l'IA, pas un score officiel. La prononciation ne peut pas être jugée à partir d'un texte, elle n'est donc pas incluse.|Es una estimación de la IA, no una nota oficial. La pronunciación no se puede juzgar por el texto, así que no se incluye.|Bu bir yapay zekâ tahminidir, resmî puan değildir. Telaffuz metinden değerlendirilemez, bu yüzden dahil değildir.
+You skipped this section.|لقد تخطيت هذا القسم.|Tu as passé cette section.|Saltaste esta sección.|Bu bölümü atladın.
+Scores are approximate, because the official tests use their own statistics. This is an original practice test, not an official one.|الدرجات تقريبية لأن الاختبارات الرسمية تستخدم إحصاءاتها الخاصة. هذا اختبار تدريبي أصلي وليس رسميًا.|Les scores sont approximatifs, car les tests officiels utilisent leurs propres statistiques. C'est un test d'entraînement original, pas un test officiel.|Las notas son aproximadas, porque los exámenes oficiales usan sus propias estadísticas. Es una prueba de práctica original, no oficial.|Puanlar yaklaşıktır, çünkü resmî sınavlar kendi istatistiklerini kullanır. Bu özgün bir alıştırma sınavıdır, resmî değildir.
+There is not enough text to mark. If you spoke without dictation, set the score yourself.|لا يوجد نص كافٍ للتصحيح. إن تحدثت من دون إملاء فحدّد الدرجة بنفسك.|Il n'y a pas assez de texte à corriger. Si tu as parlé sans dictée, choisis toi-même le score.|No hay suficiente texto para corregir. Si hablaste sin dictado, pon tú la nota.|Değerlendirmek için yeterli metin yok. Dikte olmadan konuştuysan puanı kendin belirle.
+{x} Your answers are saved, and you can also set the score yourself.|{x} إجاباتك محفوظة، ويمكنك أيضًا تحديد الدرجة بنفسك.|{x} Tes réponses sont enregistrées, et tu peux aussi choisir toi-même le score.|{x} Tus respuestas están guardadas, y también puedes poner tú la nota.|{x} Yanıtların kayıtlı; puanı kendin de belirleyebilirsin.
+Your answer, {n} word|إجابتك، {n} كلمة|Ta réponse, {n} mot|Tu respuesta, {n} palabra|Yanıtın, {n} kelime
+A real word|كلمة حقيقية|Un vrai mot|Una palabra real|Gerçek bir kelime
+Not a real word|ليست كلمة حقيقية|Pas un vrai mot|No es una palabra real|Gerçek bir kelime değil
+Reading, module 1|القراءة، الجزء 1|Lecture, module 1|Lectura, módulo 1|Okuma, modül 1
+Reading, module 2|القراءة، الجزء 2|Lecture, module 2|Lectura, módulo 2|Okuma, modül 2
+Listening, module 1|الاستماع، الجزء 1|Écoute, module 1|Escucha, módulo 1|Dinleme, modül 1
+Listening, module 2|الاستماع، الجزء 2|Écoute, module 2|Escucha, módulo 2|Dinleme, modül 2
+Writing, build a sentence|الكتابة، كوّن جملة|Écrit, construire une phrase|Escritura, construir una frase|Yazma, cümle kurma
+Writing, write an email|الكتابة، اكتب رسالة إلكترونية|Écrit, rédiger un e-mail|Escritura, escribir un correo|Yazma, e-posta yazma
+Writing, academic discussion|الكتابة، نقاش أكاديمي|Écrit, discussion académique|Escritura, debate académico|Yazma, akademik tartışma
+Speaking, listen and repeat|المحادثة، استمع وكرّر|Oral, écouter et répéter|Oral, escuchar y repetir|Konuşma, dinle ve tekrarla
+Speaking, take an interview|المحادثة، أجرِ مقابلة|Oral, passer un entretien|Oral, hacer una entrevista|Konuşma, mülakat
+Read and select|اقرأ واختر|Lire et sélectionner|Leer y elegir|Oku ve seç
+Fill in the blanks|املأ الفراغات|Compléter les blancs|Completar los huecos|Boşlukları doldur
+Read and complete|اقرأ وأكمل|Lire et compléter|Leer y completar|Oku ve tamamla
+Interactive reading|قراءة تفاعلية|Lecture interactive|Lectura interactiva|Etkileşimli okuma
+Listen and type|استمع واكتب|Écouter et écrire|Escuchar y escribir|Dinle ve yaz
+Interactive listening|استماع تفاعلي|Écoute interactive|Escucha interactiva|Etkileşimli dinleme
+Write about the photo|اكتب عن الصورة|Écrire sur l'image|Escribir sobre la imagen|Görsel hakkında yaz
+Interactive writing|كتابة تفاعلية|Écriture interactive|Escritura interactiva|Etkileşimli yazma
+Speak about a photo and a text|تحدّث عن صورة ونص|Parler d'une image et d'un texte|Hablar de una imagen y un texto|Görsel ve metin hakkında konuş
+Interactive speaking|محادثة تفاعلية|Oral interactif|Conversación interactiva|Etkileşimli konuşma
+Writing sample|نموذج كتابي|Échantillon écrit|Muestra escrita|Yazı örneği
+Speaking sample|نموذج شفهي|Échantillon oral|Muestra oral|Konuşma örneği
+25 questions in 15 minutes. You can move back and forward.|25 سؤالًا في 15 دقيقة. يمكنك الرجوع والتقدم.|25 questions en 15 minutes. Tu peux revenir en arrière et avancer.|25 preguntas en 15 minutos. Puedes ir atrás y adelante.|15 dakikada 25 soru. İleri geri gidebilirsin.
+Fill in the missing letters, read short everyday texts, then two academic passages.|أكمل الحروف الناقصة، واقرأ نصوصًا يومية قصيرة، ثم نصين أكاديميين.|Complète les lettres manquantes, lis de courts textes du quotidien, puis deux textes académiques.|Completa las letras que faltan, lee textos cotidianos cortos y luego dos textos académicos.|Eksik harfleri tamamla, kısa günlük metinleri, sonra iki akademik metni oku.
+Do well here and module 2 will be harder, but the highest scores become possible.|إن أحسنت هنا فسيكون الجزء 2 أصعب، لكن أعلى الدرجات تصبح ممكنة.|Si tu réussis ici, le module 2 sera plus difficile, mais les meilleurs scores deviennent possibles.|Si te va bien aquí, el módulo 2 será más difícil, pero podrás llegar a las notas más altas.|Burada başarılı olursan modül 2 daha zor olur ama en yüksek puanlar mümkün hâle gelir.
+This module was chosen from your result in module 1.|اختير هذا الجزء بناءً على نتيجتك في الجزء 1.|Ce module a été choisi selon ton résultat au module 1.|Este módulo se eligió según tu resultado en el módulo 1.|Bu modül, modül 1 sonucuna göre seçildi.
+24 questions in 15 minutes.|24 سؤالًا في 15 دقيقة.|24 questions en 15 minutes.|24 preguntas en 15 minutos.|15 dakikada 24 soru.
+23 questions in 14 minutes.|23 سؤالًا في 14 دقيقة.|23 questions en 14 minutes.|23 preguntas en 14 minutos.|14 dakikada 23 soru.
+Each recording starts by itself and plays once. The questions appear when it ends.|يبدأ كل تسجيل وحده ويُشغَّل مرة واحدة. تظهر الأسئلة عند انتهائه.|Chaque enregistrement démarre tout seul et passe une fois. Les questions apparaissent à la fin.|Cada grabación empieza sola y suena una vez. Las preguntas aparecen al terminar.|Her kayıt kendiliğinden başlar ve bir kez çalar. Sorular bitince görünür.
+Each recording starts by itself and plays once.|يبدأ كل تسجيل وحده ويُشغَّل مرة واحدة.|Chaque enregistrement démarre tout seul et passe une fois.|Cada grabación empieza sola y suena una vez.|Her kayıt kendiliğinden başlar ve bir kez çalar.
+You cannot go back to an earlier question.|لا يمكنك الرجوع إلى سؤال سابق.|Tu ne peux pas revenir à une question précédente.|No puedes volver a una pregunta anterior.|Önceki soruya dönemezsin.
+Ten sentences in 6 minutes.|عشر جمل في 6 دقائق.|Dix phrases en 6 minutes.|Diez frases en 6 minutos.|6 dakikada on cümle.
+Tap the words in the right order to complete the reply. Sometimes one word is not needed.|اضغط الكلمات بالترتيب الصحيح لإكمال الرد. أحيانًا توجد كلمة زائدة.|Touche les mots dans le bon ordre pour compléter la réponse. Parfois, un mot est en trop.|Toca las palabras en el orden correcto para completar la respuesta. A veces sobra una palabra.|Yanıtı tamamlamak için kelimelere doğru sırayla dokun. Bazen bir kelime fazladır.
+7 minutes. Answer all three points.|7 دقائق. أجب عن النقاط الثلاث كلها.|7 minutes. Réponds aux trois points.|7 minutos. Responde a los tres puntos.|7 dakika. Üç maddenin hepsini yanıtla.
+Start and end the email politely, and match the tone to the reader.|ابدأ الرسالة وأنهها بأدب، واجعل الأسلوب مناسبًا للقارئ.|Commence et termine l'e-mail poliment, et adapte le ton au lecteur.|Empieza y termina el correo con cortesía, y adapta el tono al lector.|E-postaya kibarca başla ve bitir, üslubu okuyana göre ayarla.
+10 minutes. Write at least 100 words.|10 دقائق. اكتب 100 كلمة على الأقل.|10 minutes. Écris au moins 100 mots.|10 minutos. Escribe al menos 100 palabras.|10 dakika. En az 100 kelime yaz.
+Give your own opinion and add something new to the discussion.|اكتب رأيك وأضف شيئًا جديدًا إلى النقاش.|Donne ton avis et ajoute quelque chose de nouveau à la discussion.|Da tu opinión y añade algo nuevo al debate.|Kendi görüşünü yaz ve tartışmaya yeni bir şey ekle.
+Seven sentences. Each plays once, and then you have a few seconds to repeat it.|سبع جمل. تُشغَّل كل جملة مرة واحدة، ثم لديك بضع ثوانٍ لتكرارها.|Sept phrases. Chacune passe une fois, puis tu as quelques secondes pour la répéter.|Siete frases. Cada una suena una vez y luego tienes unos segundos para repetirla.|Yedi cümle. Her biri bir kez çalar, sonra tekrarlamak için birkaç saniyen olur.
+You are learning to welcome visitors to a sports centre.|أنت تتعلم استقبال زوار مركز رياضي.|Tu apprends à accueillir les visiteurs d'un centre sportif.|Estás aprendiendo a recibir a los visitantes de un polideportivo.|Bir spor merkezinde ziyaretçileri karşılamayı öğreniyorsun.
+Four questions from an interviewer, 45 seconds each. There is no time to prepare.|أربعة أسئلة من محاور، 45 ثانية لكل منها. لا وقت للتحضير.|Quatre questions d'un interlocuteur, 45 secondes chacune. Pas de temps de préparation.|Cuatro preguntas de un entrevistador, 45 segundos cada una. No hay tiempo de preparación.|Görüşmeciden dört soru, her biri 45 saniye. Hazırlık süresi yok.
+Give a reason and an example in every answer.|اذكر سببًا ومثالًا في كل إجابة.|Donne une raison et un exemple dans chaque réponse.|Da una razón y un ejemplo en cada respuesta.|Her yanıtta bir neden ve bir örnek ver.
+18 words, 5 seconds each.|18 كلمة، 5 ثوانٍ لكل منها.|18 mots, 5 secondes chacun.|18 palabras, 5 segundos cada una.|18 kelime, her biri 5 saniye.
+Decide whether each word is a real English word. The next word comes at once.|قرّر هل الكلمة إنجليزية حقيقية. تظهر الكلمة التالية فورًا.|Décide si chaque mot est un vrai mot anglais. Le mot suivant arrive aussitôt.|Decide si cada palabra existe en inglés. La siguiente aparece enseguida.|Her kelimenin gerçek bir İngilizce kelime olup olmadığına karar ver. Sonraki kelime hemen gelir.
+9 sentences, 20 seconds each.|9 جمل، 20 ثانية لكل منها.|9 phrases, 20 secondes chacune.|9 frases, 20 segundos cada una.|9 cümle, her biri 20 saniye.
+Complete the unfinished word in each sentence.|أكمل الكلمة الناقصة في كل جملة.|Complète le mot inachevé dans chaque phrase.|Completa la palabra sin terminar de cada frase.|Her cümledeki yarım kelimeyi tamamla.
+3 texts, 3 minutes each.|3 نصوص، 3 دقائق لكل منها.|3 textes, 3 minutes chacun.|3 textos, 3 minutos cada uno.|3 metin, her biri 3 dakika.
+Fill in the missing letters. The first and last sentences are complete, so read them first.|أكمل الحروف الناقصة. الجملتان الأولى والأخيرة كاملتان، فاقرأهما أولًا.|Complète les lettres manquantes. La première et la dernière phrase sont complètes : lis-les d'abord.|Completa las letras que faltan. La primera y la última frase están completas, así que léelas primero.|Eksik harfleri tamamla. İlk ve son cümle tamdır, önce onları oku.
+2 texts with 6 questions each: 7 minutes for the first and 8 for the second.|نصان مع 6 أسئلة لكل منهما: 7 دقائق للأول و8 للثاني.|2 textes avec 6 questions chacun : 7 minutes pour le premier et 8 pour le second.|2 textos con 6 preguntas cada uno: 7 minutos para el primero y 8 para el segundo.|Her birinde 6 soru olan 2 metin: ilki için 7, ikincisi için 8 dakika.
+Choose words, complete the passage, find a sentence, and choose the main idea and a title.|اختر كلمات، وأكمل النص، وجد جملة، ثم اختر الفكرة الرئيسة وعنوانًا.|Choisis des mots, complète le texte, trouve une phrase, puis choisis l'idée principale et un titre.|Elige palabras, completa el texto, encuentra una frase y elige la idea principal y un título.|Kelimeleri seç, metni tamamla, bir cümle bul, ana fikri ve başlığı seç.
+You cannot go back.|لا يمكنك الرجوع.|Tu ne peux pas revenir en arrière.|No puedes volver atrás.|Geri dönemezsin.
+7 sentences, 1 minute each.|7 جمل، دقيقة لكل منها.|7 phrases, 1 minute chacune.|7 frases, 1 minuto cada una.|7 cümle, her biri 1 dakika.
+You can play each sentence three times. Type exactly what you hear.|يمكنك تشغيل كل جملة ثلاث مرات. اكتب ما تسمعه تمامًا.|Tu peux écouter chaque phrase trois fois. Écris exactement ce que tu entends.|Puedes escuchar cada frase tres veces. Escribe exactamente lo que oyes.|Her cümleyi üç kez dinleyebilirsin. Duyduğunu aynen yaz.
+2 conversations. You have 6 and a half minutes for each, and then 75 seconds to write a summary.|محادثتان. لديك 6 دقائق ونصف لكل منهما، ثم 75 ثانية لكتابة ملخص.|2 conversations. Tu as 6 minutes et demie pour chacune, puis 75 secondes pour écrire un résumé.|2 conversaciones. Tienes 6 minutos y medio para cada una y luego 75 segundos para escribir un resumen.|2 konuşma. Her biri için 6 buçuk dakikan, sonra özet yazmak için 75 saniyen var.
+Complete sentences about the situation, choose the best reply at each turn, and then summarise the conversation.|أكمل جملًا عن الموقف، واختر أفضل رد في كل مرة، ثم لخّص المحادثة.|Complète des phrases sur la situation, choisis la meilleure réponse à chaque tour, puis résume la conversation.|Completa frases sobre la situación, elige la mejor respuesta en cada turno y luego resume la conversación.|Durumla ilgili cümleleri tamamla, her sırada en iyi yanıtı seç, sonra konuşmayı özetle.
+3 pictures, 1 minute each.|3 صور، دقيقة لكل منها.|3 images, 1 minute chacune.|3 imágenes, 1 minuto cada una.|3 görsel, her biri 1 dakika.
+Write one or more sentences that describe the picture: who, where, what is happening, and one guess.|اكتب جملة أو أكثر تصف الصورة: مَن، وأين، وماذا يحدث، مع تخمين واحد.|Écris une ou plusieurs phrases qui décrivent l'image : qui, où, ce qui se passe, et une supposition.|Escribe una o más frases que describan la imagen: quién, dónde, qué pasa y una suposición.|Görseli anlatan bir veya daha fazla cümle yaz: kim, nerede, ne oluyor ve bir tahmin.
+One topic in two steps: 5 minutes, and then 3 minutes for a follow-up question.|موضوع واحد في خطوتين: 5 دقائق، ثم 3 دقائق لسؤال متابعة.|Un sujet en deux étapes : 5 minutes, puis 3 minutes pour une question de suivi.|Un tema en dos pasos: 5 minutos y luego 3 minutos para una pregunta de seguimiento.|İki adımda tek konu: 5 dakika, sonra devam sorusu için 3 dakika.
+Develop your ideas with reasons and examples.|وسّع أفكارك بأسباب وأمثلة.|Développe tes idées avec des raisons et des exemples.|Desarrolla tus ideas con razones y ejemplos.|Fikirlerini nedenler ve örneklerle geliştir.
+2 tasks. You have 20 seconds to prepare and up to 90 seconds to speak.|مهمتان. لديك 20 ثانية للتحضير وحتى 90 ثانية للتحدث.|2 tâches. Tu as 20 secondes pour te préparer et jusqu'à 90 secondes pour parler.|2 tareas. Tienes 20 segundos para prepararte y hasta 90 para hablar.|2 görev. Hazırlanmak için 20 saniyen, konuşmak için en fazla 90 saniyen var.
+Speak for at least 30 seconds.|تحدّث 30 ثانية على الأقل.|Parle au moins 30 secondes.|Habla al menos 30 segundos.|En az 30 saniye konuş.
+A conversation with 6 questions, 35 seconds for each answer.|محادثة من 6 أسئلة، 35 ثانية لكل إجابة.|Une conversation de 6 questions, 35 secondes par réponse.|Una conversación con 6 preguntas, 35 segundos para cada respuesta.|6 soruluk bir konuşma, her yanıt için 35 saniye.
+Each question plays once. There is no time to prepare.|يُشغَّل كل سؤال مرة واحدة. لا وقت للتحضير.|Chaque question passe une fois. Pas de temps de préparation.|Cada pregunta suena una vez. No hay tiempo de preparación.|Her soru bir kez çalar. Hazırlık süresi yok.
+1 question. You have 30 seconds to prepare and 5 minutes to write.|سؤال واحد. لديك 30 ثانية للتحضير و5 دقائق للكتابة.|1 question. Tu as 30 secondes pour te préparer et 5 minutes pour écrire.|1 pregunta. Tienes 30 segundos para prepararte y 5 minutos para escribir.|1 soru. Hazırlanmak için 30 saniyen, yazmak için 5 dakikan var.
+In the real test, universities can read this answer.|في الاختبار الحقيقي تستطيع الجامعات قراءة هذه الإجابة.|Dans le vrai test, les universités peuvent lire cette réponse.|En el examen real, las universidades pueden leer esta respuesta.|Gerçek sınavda üniversiteler bu yanıtı okuyabilir.
+1 question. You have 30 seconds to prepare and up to 3 minutes to speak.|سؤال واحد. لديك 30 ثانية للتحضير وحتى 3 دقائق للتحدث.|1 question. Tu as 30 secondes pour te préparer et jusqu'à 3 minutes pour parler.|1 pregunta. Tienes 30 segundos para prepararte y hasta 3 minutos para hablar.|1 soru. Hazırlanmak için 30 saniyen, konuşmak için en fazla 3 dakikan var.
+Speak for at least 1 minute. In the real test, universities can watch this answer.|تحدّث دقيقة واحدة على الأقل. في الاختبار الحقيقي تستطيع الجامعات مشاهدة هذه الإجابة.|Parle au moins 1 minute. Dans le vrai test, les universités peuvent voir cette réponse.|Habla al menos 1 minuto. En el examen real, las universidades pueden ver esta respuesta.|En az 1 dakika konuş. Gerçek sınavda üniversiteler bu yanıtı izleyebilir.
+Skipped|تم التخطي|Passée|Saltada|Atlandı
+Review your answers|راجع إجاباتك|Revois tes réponses|Repasa tus respuestas|Yanıtlarını gözden geçir
+Overall|الكلية|Global|Global|Genel
+Date|التاريخ|Date|Fecha|Tarih
+Your earlier results|نتائجك السابقة|Tes résultats précédents|Tus resultados anteriores|Önceki sonuçların
 `;
-const UI_SKIP = "[data-choice],[data-pair],.sent,.passage,.newword .w,.ipa,.wlist,.tw,.tpl,.raw,.q legend,.opt,.nsteps,.pair,.why,.say p,.chart,script,style,svg,body[data-exam] main";
+const UI_SKIP = "[data-choice],[data-pair],.sent,.passage,.newword .w,.ipa,.wlist,.tw,.tpl,.raw,.q legend,.q .opt,.nsteps,.pair,.why,.say p,.chart,script,style,svg,body[data-exam] main";
 const UI_BACK = new WeakMap();
 let uiLang = "en", uiMap = new Map(), uiPatterns = [], uiWatch = null;
 function uiLoad(lang) {
   const col = ["ar", "fr", "es", "tr"].indexOf(lang) + 1, map = new Map(), pats = [];
   for (const line of UI_TEXT.trim().split("\n")) {
     const c = line.split("|"); if (!/\{[nx]\}/.test(c[0])) { map.set(c[0], c[col]); continue; }
-    pats.push([new RegExp("^" + c[0].replace(/[.*+?^$()[\]\\]/g, "\\$&").replace(/\{n\}/g, "(\\d+)").replace(/\{x\}/g, "(.+)") + "$"), c[col], c[0].match(/\{[nx]\}/g)]);
+    pats.push([new RegExp("^" + c[0].replace(/[.*+?^$()[\]\\]/g, "\\$&").replace(/\{n\}/g, "(\\d+(?:\\.\\d+)?)").replace(/\{x\}/g, "(.+)") + "$"), c[col], c[0].match(/\{[nx]\}/g)]);
   }
   return [map, pats];
 }

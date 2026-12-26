@@ -7,23 +7,31 @@ const PATH = (() => {
   const b = [...SPEAKING.flatMap((s, i) => ["coach-" + s.id, ...(WRITING[i] ? ["coach-" + WRITING[i].id] : [])]), "practice-u4", "mock"];
   return UNIT_NAMES.map((name, i) => ({ name, nodes: ["words-" + 2 * i, "grammar-" + GRAMMAR[i].id, a[i], 2 * i + 1 < TOPICS.length ? "words-" + (2 * i + 1) : "grammar-" + GRAMMAR[13].id, b[i], "review-" + i] }));
 })();
-function nodeInfo(key) {
+function nodeInfo(key, exam) {
   const i = key.indexOf("-"), k = i < 0 ? key : key.slice(0, i), id = key.slice(i + 1);
   if (k === "words") return { icon: "cards", type: "Words", title: TOPICS[id], href: "#lesson-w-" + id, more: "#words-" + id };
   if (k === "grammar") { const g = GRAMMAR.find(g => g.id === id); return { icon: "puzzle", type: "Grammar", title: g.title, href: "#lesson-g-" + id, more: "#grammar-" + id }; }
   if (k === "skill") { const s = SKILLS.find(s => s.id === id); return { icon: "aim", type: "Skill guide", title: s.name, href: "#skill-" + id }; }
   if (k === "coach") { const w = WRITING.find(x => x.id === id), x = w || SPEAKING.find(x => x.id === id); return { icon: w ? "pencil" : "mic", type: w ? "Writing" : "Speaking", title: x.exam, href: "#coach-" + id }; }
   if (k === "review") return { icon: "trophy", type: "Unit review", title: "Show what you know", href: "#lesson-r-" + id };
-  if (k === "mock") return { icon: "star", type: "Final exam", title: "Full IELTS mock exam", href: "#mock" };
+  if (k === "mock") return { icon: "star", type: "Final exam", ...({ toefl: { title: "Full TOEFL iBT mock exam", href: "#mock-toefl" }, det: { title: "Full Duolingo English Test mock exam", href: "#mock-det" } }[exam] || { title: "Full IELTS mock exam", href: "#mock" }) };
   const r = READING.find(x => x.id === id), l = LISTENING.find(x => x.id === id), x = r || l || USE.find(x => x.id === id);
   return { icon: r ? "open" : l ? "phones" : "star", type: r ? "Reading" : l ? "Listening" : "Use of English", title: x.title, href: r || l ? "#practice-" + id : "#lesson-u-" + id };
 }
 
 /* ---------- lessons ---------- */
 const mixed = (a, rnd = Math.random) => { const r = a.slice(); for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; } return r; };
-// three wrong answers, of the same word class where possible, never with the same translation or spelling
+// words that mean nearly the same never appear together as answers: either they share a translation, or they are listed here
+const CLOSE = "however,nevertheless|therefore,consequently,as a result,in conclusion|furthermore,moreover,in addition|crucial,vital|prevalent,widespread|significant,substantial|soar,increase|plummet,decline|empathy,sympathy|cope with,deal with|mitigate,alleviate|starvation,famine|offence,violation|reliable,credible|advocate,argue|outcome,consequence|trend,tendency|although,despite|resilient,determined|profit,revenue|astonished,overwhelmed|detrimental,devastating|slight,gradual|steady,gradual|adequate,comprehensive".split("|").map(g => g.split(","));
+const sensesOf = new Map();
+function senses(v) {
+  if (!sensesOf.has(v)) sensesOf.set(v, new Set(["ar", "fr", "es", "tr"].flatMap(l => v[l].replace(/\([^)]*\)/g, "").replace(/[\u064b-\u0652]/g, "").split(/[,،;؛]/).map(t => l + t.trim().toLowerCase()))));
+  return sensesOf.get(v);
+}
+const alike = (a, b) => a !== b && (CLOSE.some(g => g.includes(a.w) && g.includes(b.w)) || [...senses(a)].some(t => senses(b).has(t)));
+// three wrong answers, of the same word class where possible, never with the same meaning or spelling
 function others(v, lang, rnd) {
-  const seen = new Set([v.w]), said = new Set([v[lang]]), out = [], ok = x => !seen.has(x.w) && !said.has(x[lang]);
+  const seen = new Set([v.w]), said = new Set([v[lang]]), out = [], ok = x => !seen.has(x.w) && !said.has(x[lang]) && !alike(v, x);
   for (const x of [...mixed(VOCAB.filter(x => x.topic === v.topic), rnd), ...mixed(VOCAB, rnd)].sort((x, y) => (y.pos === v.pos) - (x.pos === v.pos))) if (out.length < 3 && ok(x)) { out.push(x); seen.add(x.w); said.add(x[lang]); }
   return out;
 }
@@ -33,12 +41,12 @@ const STEP = {
   word: (v, l, r) => ({ k: "pick", ask: "Choose the English word", v, word: v[l], wl: l, a: v.w, o: mixed([v, ...others(v, l, r)].map(x => x.w), r), e: v.ex }),
   listen: (v, l, r) => ({ k: "pick", listen: true, ask: "Tap what you hear", v, say: v.w, a: v.w, o: mixed([v, ...others(v, l, r)].map(x => x.w), r), e: v[l], el: l }),
   gap: (v, l, r) => ({ k: "pick", ask: "Complete the sentence", v, q: v.ex.replace(new RegExp("\\b" + v.w + "\\b", "i"), "______"), hint: v[l], a: v.w, o: mixed([v, ...others(v, l, r)].map(x => x.w), r), e: v.def }),
-  type: (v, l) => ({ k: "type", ask: "Write this in English", v, word: v[l], wl: l, ok: [v.w], a: v.w, start: v.w[0], e: v.ex }),
+  type: (v, l) => ({ k: "type", ask: "Write this in English", v, word: v[l], wl: l, ok: [v.w, ...VOCAB.filter(x => x.w[0] === v.w[0] && alike(v, x)).map(x => x.w)], a: v.w, start: v.w[0], e: v.ex }),
   match: (vs, l, r) => ({ k: "match", ask: "Tap the matching pairs", pairs: vs.map(v => [v.w, v[l]]), left: mixed(vs.map(v => v.w), r), right: mixed(vs.map(v => v[l]), r), tl: l })
 };
 const inExample = v => new RegExp("\\b" + v.w + "\\b", "i").test(v.ex);
 const drill = (v, i, l, r) => i % 4 === 0 ? STEP.type(v, l) : i % 4 === 1 ? STEP.listen(v, l, r) : i % 4 === 2 && inExample(v) ? STEP.gap(v, l, r) : STEP.word(v, l, r);
-const pairable = (vs, l) => vs.filter((v, i) => vs.findIndex(x => x[l] === v[l]) === i);
+const pairable = vs => vs.filter((v, i) => !vs.slice(0, i).some(x => alike(x, v)));
 
 // fresh words are taught first; when a topic is finished, the weakest words come back
 function wordLesson(words, lang, isNew, rnd = Math.random) {
@@ -48,11 +56,11 @@ function wordLesson(words, lang, isNew, rnd = Math.random) {
     steps.push(STEP.meaning(v, lang, rnd));
     if (i % 2) steps.push(STEP.word(words[i - 1], lang, rnd));
   });
-  const m = pairable(words, lang); if (m.length > 2) steps.push(STEP.match(m.slice(0, 5), lang, rnd));
+  const m = pairable(words); if (m.length > 2) steps.push(STEP.match(m.slice(0, 5), lang, rnd));
   const at = Math.floor(rnd() * 4); mixed(words, rnd).forEach((v, i) => steps.push(drill(v, i + at, lang, rnd)));
   return steps;
 }
-const reviewLesson = (words, lang, rnd = Math.random) => { const w = mixed(words, rnd).slice(0, 10), m = pairable(w, lang).slice(0, 5), s = w.map((v, i) => i % 5 === 4 ? STEP.meaning(v, lang, rnd) : drill(v, i, lang, rnd)); s.splice(5, 0, STEP.match(m, lang, rnd)); return s; };
+const reviewLesson = (words, lang, rnd = Math.random) => { const w = mixed(words, rnd).slice(0, 10), m = pairable(w).slice(0, 5), s = w.map((v, i) => i % 5 === 4 ? STEP.meaning(v, lang, rnd) : drill(v, i, lang, rnd)); s.splice(5, 0, STEP.match(m, lang, rnd)); return s; };
 const fromQuiz = (q, ask, rnd = Math.random) => q.k === "gap" ? { k: "type", ask, q: q.q, ok: q.a, a: q.a[0], e: q.e } : { k: "pick", ask, q: q.q, a: q.o[0], o: mixed(q.o, rnd), e: q.e };
 function grammarLesson(g, rnd = Math.random) {
   return [{ k: "rule", g }, ...g.qs.map(([q, o, e]) => fromQuiz({ k: "mc", q, o, e }, "Choose the best answer", rnd)).toSpliced(1, 0, { k: "pick", ask: "Which sentence is correct?", a: g.right, o: mixed([g.right, g.wrong], rnd), e: g.rule[0] })];
