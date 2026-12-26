@@ -1,16 +1,37 @@
+<div align="center">
+
+<img src="docs/icon.svg" width="96" alt="Fenn the fox">
+
 # Exam Hall English
 
-A personal course for English proficiency exams: IELTS, TOEFL iBT, PTE Academic, Duolingo, Cambridge C1 Advanced, Oxford Test of English Advanced and TOEIC.
+A free, friendly course for English proficiency exams, with a learning path of short lessons, translated vocabulary and a full timed mock exam.
 
-- A learning path of 13 units: short lessons with instant feedback, sounds and explanations
-- XP, day streak, daily goal, quests and badges, with Fenn the fox as your guide
-- 500 words with pronunciation, examples and translations in Arabic, French, Spanish and Turkish, with flashcards and quizzes
-- 14 grammar units, 4 skill guides and 10 practice sets with explained answers
-- A full timed IELTS-style mock exam with band estimates
-- Writing and speaking marked by Claude (optional)
-- Light and dark mode, on computers and phones. The course itself needs no internet
+**[Open the app](https://mo-badawi.github.io/exam-hall/)**
 
-## Run it
+<img src=".github/images/path.png" width="820" alt="The learning path, with a streak, daily quests and an exam countdown">
+
+</div>
+
+## Features
+
+- **Learning path:** 13 units and 78 steps, with one question at a time and an explanation after every answer
+- **Vocabulary:** 500 exam words with pronunciation, examples and translations in Arabic, French, Spanish and Turkish, plus flashcards with spaced review
+- **Grammar and skills:** 14 grammar units and 4 step-by-step guides for reading, listening, writing and speaking
+- **Practice:** 10 sets for reading, listening and use of English, with explained answers
+- **Mock exam:** a full IELTS-style test with real timing and band estimates
+- **Exam guide:** IELTS, TOEFL iBT, PTE Academic, Duolingo English Test, Cambridge C1 Advanced, Oxford Test of English Advanced and TOEIC
+- **Motivation:** XP, day streak, daily goal, quests and badges
+- **Works everywhere:** phone and computer, light and dark mode, and offline after the first visit
+
+| Learn | Practise | Remember |
+| :---: | :---: | :---: |
+| <img src=".github/images/phone-path.png" width="240" alt="Learning path on a phone"> | <img src=".github/images/phone-lesson.png" width="240" alt="A lesson question with its explanation"> | <img src=".github/images/phone-words.png" width="240" alt="Word list in dark mode"> |
+
+## Use it on a phone
+
+Open the [app](https://mo-badawi.github.io/exam-hall/) and choose **Add to Home Screen** in the browser menu. Progress stays on that device. To combine two devices, use **Move your progress** in the Me tab.
+
+## Run it on a computer
 
 You need [Node.js](https://nodejs.org) 22.9 or newer.
 
@@ -19,17 +40,7 @@ npm install
 npm start
 ```
 
-Then open http://localhost:3000. Chrome or Edge is best, because dictation does not work in every browser.
-
-## Use it on your phone, without the computer
-
-Put the `public` folder on any static web host with https, such as Cloudflare Pages. This repository can stay private.
-
-- Connect the repository, leave the build command empty, and set the build output directory to `public`.
-- Open the address on your phone and choose "Add to Home Screen". After the first visit it also opens offline.
-- Anyone who has the address can open the course, but your progress stays on your phone.
-- Claude marking works only on your computer, so never put an API key on the web host.
-- To combine progress from two devices, use "Move your progress" in the Me tab. Devices do not sync by themselves.
+Then open http://localhost:3000. This version also saves progress to a file and can use Claude for marking. Chrome or Edge is best, because dictation does not work in every browser.
 
 ## Turn on Claude marking (optional)
 
@@ -41,29 +52,30 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 To use a key instead, create one in the [Claude Console](https://platform.claude.com), copy `.env.example` to `.env`, put the key in it, and restart the app.
 
-## Your data
+## Privacy
 
-- Progress is saved in `data/progress.json` on your computer. To move to another computer, copy that file.
-- `.env` and `data/` are never uploaded to GitHub.
-- The server accepts connections from this computer only. It has no login, so do not put it on the public internet.
-- Dictation uses your browser's speech service. Chrome sends the sound to Google to turn it into text.
+- There are no accounts, ads or tracking. The web version keeps progress in your browser only.
+- The computer version saves progress in `data/progress.json`. `.env` and `data/` are never uploaded to GitHub.
+- The local server accepts connections from its own computer only. It has no login, so do not put it on the public internet.
+- Dictation uses the browser's speech service. Chrome sends the sound to Google to turn it into text.
 - Answers you ask Claude to mark are sent to Anthropic. The default model, Claude Opus 5.6, needs 30-day data retention.
 
-## Files
+## Project structure
+
+The app is plain HTML, CSS and JavaScript, with no build step.
 
 | Path | What it holds |
 | --- | --- |
-| `server.js` | Local server: files, progress, Claude |
-| `public/vocab.js` | Words, one per line |
-| `public/lessons.js` | Exams, grammar and skills |
-| `public/practice.js` | Practice sets, writing and speaking tasks |
-| `public/mock.js` | The mock exam |
-| `public/lesson.js` | The path, and how each lesson is built |
-| `public/art.js` | Fenn the fox and all icons, drawn for this app |
-| `public/fonts/` | Nunito, Baloo Bhaijaan 2 and Noto Sans, under the Open Font License |
-| `public/sw.js`, `public/app.webmanifest` | Offline use and installing on a phone |
-| `public/app.js`, `public/app.css` | The app and its design |
+| `docs/` | The app, published with GitHub Pages |
+| `docs/vocab.js`, `lessons.js`, `practice.js`, `mock.js` | Course content |
+| `docs/lesson.js` | The path, and how each lesson is built |
+| `docs/app.js`, `app.css`, `art.js` | The app, its design, and its original artwork |
+| `docs/sw.js`, `app.webmanifest` | Offline use and installing on a phone |
+| `server.js` | Optional local server: progress file and Claude marking |
+| `test/` | Checks for the content, lessons and server. Run them with `npm test` |
 
-`npm test` checks the content and the server.
+## Credits and disclaimer
 
-This is an independent study course, not connected with any exam board. All practice material is original, and score estimates are approximate.
+Fonts: Nunito, Baloo Bhaijaan 2 and Noto Sans, under the [SIL Open Font License](docs/fonts/LICENSES.txt).
+
+This is an independent study course. It is not connected with or approved by any exam board or by Duolingo. All practice material is original, and score estimates are approximate.

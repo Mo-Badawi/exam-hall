@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { createApp } from "../server.js";
 
-const src = ["vocab", "lessons", "practice", "mock"].map(n => readFileSync(new URL(`../public/${n}.js`, import.meta.url), "utf8")).join("\n");
+const src = ["vocab", "lessons", "practice", "mock"].map(n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8")).join("\n");
 const { VOCAB, TOPICS, MOCK } = new Function(src + ";return {VOCAB,TOPICS,MOCK}")();
 
 test("every word is complete and unique", () => {
@@ -45,7 +45,7 @@ test("the server saves progress, serves files and stays private", async t => {
 });
 
 test("the phone copy lists every file the app needs", async () => {
-  const { readFile, readdir } = await import("node:fs/promises"), dir = new URL("../public/", import.meta.url);
+  const { readFile, readdir } = await import("node:fs/promises"), dir = new URL("../docs/", import.meta.url);
   const sw = await readFile(new URL("sw.js", dir), "utf8");
   for (const f of [...await readdir(dir), ...(await readdir(new URL("fonts/", dir))).map(f => "fonts/" + f)]) if (/\.(js|css|woff2)$/.test(f) && f !== "sw.js") if (!sw.includes(`"${f}"`)) throw new Error(f + " is missing in sw.js");
 });

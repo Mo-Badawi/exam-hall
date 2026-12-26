@@ -6,7 +6,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import Anthropic from "@anthropic-ai/sdk";
 
-const ROOT = path.dirname(fileURLToPath(import.meta.url)), PUBLIC = path.join(ROOT, "public");
+const ROOT = path.dirname(fileURLToPath(import.meta.url)), SITE = path.join(ROOT, "docs");
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png", ".webmanifest": "application/manifest+json" };
 const text = { type: "string" }, num = { type: "number" };
 const obj = p => ({ type: "object", properties: p, required: Object.keys(p), additionalProperties: false });
@@ -61,8 +61,8 @@ export function createApp({ dataDir = path.join(ROOT, "data"), ask = askClaude }
       if (route === "GET /api/progress") return json(200, { saved: await load() });
       if (route === "PUT /api/progress") { const d = await body(req, 5e6); if (!d || typeof d !== "object" || typeof d.t !== "number") throw fail(400, "bad_request", "Bad progress"); await store(d); return json(200, { ok: true }); }
       if (route === "POST /api/claude") return json(200, await ask(await body(req, 5e5)));
-      const f = path.join(PUBLIC, url === "/" ? "index.html" : url), type = TYPES[path.extname(f)];
-      if (req.method !== "GET" || !type || !f.startsWith(PUBLIC + path.sep)) throw fail(404, "not_found", "Not found");
+      const f = path.join(SITE, url === "/" ? "index.html" : url), type = TYPES[path.extname(f)];
+      if (req.method !== "GET" || !type || !f.startsWith(SITE + path.sep)) throw fail(404, "not_found", "Not found");
       const data = await readFile(f).catch(() => { throw fail(404, "not_found", "Not found"); });
       res.writeHead(200, { "Content-Type": type, "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" }); res.end(data);
     } catch (e) {

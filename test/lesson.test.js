@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
-const src = ["vocab", "lessons", "practice", "mock", "lesson"].map(n => readFileSync(new URL(`../public/${n}.js`, import.meta.url), "utf8")).join("\n");
+const src = ["vocab", "lessons", "practice", "mock", "lesson"].map(n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8")).join("\n");
 const L = new Function(src + ";return {VOCAB,TOPICS,GRAMMAR,USE,READING,LISTENING,WRITING,SPEAKING,SKILLS,LANGS,LEVELTEST,PATH,nodeInfo,wordLesson,reviewLesson,grammarLesson,useLesson,levelLesson,levelFrom,streaks}")();
 
 function check(steps, name) {
