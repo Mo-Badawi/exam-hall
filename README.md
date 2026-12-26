@@ -66,7 +66,7 @@ The app is plain HTML, CSS and JavaScript, with no build step.
 
 | Path | What it holds |
 | --- | --- |
-| `docs/` | The app, published with GitHub Pages |
+| `docs/` | The app. GitHub Actions tests it and publishes it to GitHub Pages after every push to `main` |
 | `docs/vocab.js`, `lessons.js`, `practice.js`, `mock.js` | Course content |
 | `docs/lesson.js` | The path, and how each lesson is built |
 | `docs/app.js`, `app.css`, `art.js` | The app, its design, and its original artwork |
