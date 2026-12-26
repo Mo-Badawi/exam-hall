@@ -143,14 +143,14 @@ function badges() {
 // today's plan is made once a day, and again when the exam, its date or the daily goal changes
 function planOf() {
   const now = today(), p = S.plan; if (p && p.d === now && p.exam === S.exam && p.date === S.date && p.goal === S.goal) return p;
-  const mini = { ielts: [S.mini, "#mini", Object.keys(MINIS)], toefl: [xTests("toefl", true).some(k => S.x[k]), "#mini-toefl", xTests("toefl", true)] };
+  const mini = { ielts: [S.mini, "#mini", Object.keys(MINIS)], toefl: [xTests("toefl", true).some(k => S.x[k]), "#mini-toefl", xTests("toefl", true)], det: [xTests("det", true).some(k => S.x[k]), "#mini-det", xTests("det", true)] };
   const from = p && p.date === S.date && p.from <= now ? p.from : now, id = FULL[S.exam] ? S.exam : "ielts", h = xHist(id), sets = [...READING, ...LISTENING, ...USE].filter(x => (S.best[x.id] ?? x.qs.length) < x.qs.length).sort((a, b) => S.best[a.id] / a.qs.length - S.best[b.id] / b.qs.length);
   return S.plan = { d: now, exam: S.exam, date: S.date, goal: S.goal, from, ...planDay({ now, date: S.date >= now ? S.date : "", from, goal: S.goal, progress, due: due().length, miss: missDue().length, weak: weakest(h[h.length - 1]), mini: mini[id] && { on: !!mini[id][0], href: mini[id][1], last: mini[id][2].map(k => S.minis[k]?.d).filter(Boolean).sort().pop() }, mock: { href: mockHash(id), on: !!(id === "ielts" ? S.mock : xTests(id, false).some(k => S.x[k])), last: h[h.length - 1]?.d }, again: sets[0] && "practice-" + sets[0].id }) };
 }
 const taskDone = t => (dayS().did?.[t.h] || 0) >= t.x || t.k === "due" && !due().length || t.k === "miss" && !missDue().length;
 // called when something on the plan is finished; the whole plan pays once a day
 function didIt(h, quiet) { const d = dayS(); (d.did ||= {})[h] = (d.did[h] || 0) + 1; if (S.plan?.d === today() && S.plan.tasks.length && !d.paid.plan && S.plan.tasks.every(taskDone)) { d.paid.plan = 1; addXP(20, quiet); } }
-const MINISUB = { "#mini": "IELTS listening and reading", "#mini-toefl": "TOEFL reading, listening and sentences" };
+const MINISUB = { "#mini": "IELTS listening and reading", "#mini-toefl": "TOEFL reading, listening and sentences", "#mini-det": "Duolingo reading and listening" };
 function planCard() {
   const p = planOf(), left = S.date ? daysTo(today(), S.date) : 0, now = p.tasks.find(t => !taskDone(t)), mins = p.tasks.filter(t => !taskDone(t)).reduce((n, t) => n + t.m, 0);
   if (S.date === today()) return `<section class="card today">${fenn("cheer", 96)}<div><h2>Your exam is today!</h2><p>Eat well, arrive early and trust your work.</p></div></section>`;
@@ -312,7 +312,7 @@ ${S.date && S.date >= today() ? "" : `<div class="card"><h2>When is your exam?</
     const T = (t, d, a, u, icon) => `<div class="pagehead"><h2>${t}</h2><p class="soft">${d}</p></div><div class="tiles">${a.map(x => `<a class="tile ${u}" href="${nodeInfo("practice-" + x.id).href}"><span class="badge">${ic(icon, 30)}</span><div><h3>${x.title}</h3>${S.best[x.id] != null ? `<span class="pill g">Best: ${S.best[x.id]}/${x.qs.length}</span>` : `<span class="pill">${x.lv}</span>`}</div></a>`).join("")}</div>`;
     const mocks = [["ielts", "Full IELTS mock exam", "About 2 h 45 min", S.mock], ...["toefl", "det"].map(id => [id, FULL[id].title, FULL[id].time, xTests(id, false).some(k => S.x[k])])].sort((a, b) => (b[0] === S.exam) - (a[0] === S.exam));
     return hero("u2", "Full mock exams", "Real timing, an estimated score, and an explanation for every answer.", "grad") +
-      band(`<div class="tiles">${mocks.map(([id, t, time, on]) => `<a class="tile u2" href="${mockHash(id)}"><span class="badge">${ic("exams", 34)}</span><div><h3>${t}</h3><span class="small soft">${time}</span>${on ? `<span class="pill g">Continue your exam</span>` : ""}</div></a>`).join("")}</div><h2>10-minute mini mocks</h2><div class="tiles">${Object.entries(MINISUB).sort((a, b) => b[0].endsWith(S.exam) - a[0].endsWith(S.exam)).map(([h, t]) => `<a class="tile u1" href="${h}"><span class="badge">${ic("clock", 32)}</span><div><h3>${t}</h3>${(h === "#mini" ? S.mini : xTests("toefl", true).some(k => S.x[k])) ? `<span class="pill g">Continue your exam</span>` : ""}</div></a>`).join("")}</div>`) + band(`<a class="tile u3" href="#mistakes"><span class="badge">${ic("aim", 30)}</span><div><h3>Mistakes notebook</h3><span class="small soft">${missDue().length ? `${plural(missDue().length, "mistake")} ready to fix` : "Every wrong answer comes back until you know it"}</span></div></a>`) + band(T("Reading", "Tap any word in a text to translate it.", READING, "u1", "open") + T("Listening", "Play the recording, answer, then read the script.", LISTENING, "u3", "phones") + T("Use of English", "Cambridge-style tasks that sharpen every exam.", USE, "u5", "star"));
+      band(`<div class="tiles">${mocks.map(([id, t, time, on]) => `<a class="tile u2" href="${mockHash(id)}"><span class="badge">${ic("exams", 34)}</span><div><h3>${t}</h3><span class="small soft">${time}</span>${on ? `<span class="pill g">Continue your exam</span>` : ""}</div></a>`).join("")}</div><h2>10-minute mini mocks</h2><div class="tiles">${Object.entries(MINISUB).sort((a, b) => b[0].endsWith(S.exam) - a[0].endsWith(S.exam)).map(([h, t]) => `<a class="tile u1" href="${h}"><span class="badge">${ic("clock", 32)}</span><div><h3>${t}</h3>${(h === "#mini" ? S.mini : xTests(h.slice(6), true).some(k => S.x[k])) ? `<span class="pill g">Continue your exam</span>` : ""}</div></a>`).join("")}</div>`) + band(`<a class="tile u3" href="#mistakes"><span class="badge">${ic("aim", 30)}</span><div><h3>Mistakes notebook</h3><span class="small soft">${missDue().length ? `${plural(missDue().length, "mistake")} ready to fix` : "Every wrong answer comes back until you know it"}</span></div></a>`) + band(T("Reading", "Tap any word in a text to translate it.", READING, "u1", "open") + T("Listening", "Play the recording, answer, then read the script.", LISTENING, "u3", "phones") + T("Use of English", "Cambridge-style tasks that sharpen every exam.", USE, "u5", "star"));
   },
   set(id) {
     const r = READING.find(x => x.id === id), l = LISTENING.find(x => x.id === id) || LISTENING[0], head = t => band(`${crumb("#practice", "All practice")}<h1>${t}</h1>`);
@@ -405,9 +405,9 @@ function clean(c) {
   const map = x => x && typeof x === "object" && !Array.isArray(x), one = (k, list) => { if (!list.includes(c[k])) c[k] = fresh[k]; };
   if (!map(c) || typeof c.t !== "number" || !map(c.srs)) throw 0;
   for (const k in fresh) { if (map(fresh[k]) && !map(c[k])) c[k] = {}; if (typeof fresh[k] === "boolean") c[k] = c[k] === undefined ? fresh[k] : !!c[k]; if (typeof fresh[k] === "string") c[k] = typeof c[k] === "string" ? c[k] : fresh[k]; }
-  c.hist = (Array.isArray(c.hist) ? c.hist : []).filter(h => map(h) && /^\d{4}-\d\d-\d\d/.test(h.d)).map(h => ({ ...(h.ex === "toefl" || h.ex === "det" ? { ex: h.ex } : {}), d: h.d.slice(0, 10), ...((h.ex ? xTests(h.ex, false).some(k => (FULL[k].test || 1) === h.v && h.ex === "toefl") : FULLS.includes(String(h.v))) ? { v: +h.v } : {}), ...Object.fromEntries([...SECS, "overall"].map(k => [k, Number.isFinite(h[k]) ? h[k] : null])) }));
+  c.hist = (Array.isArray(c.hist) ? c.hist : []).filter(h => map(h) && /^\d{4}-\d\d-\d\d/.test(h.d)).map(h => ({ ...(h.ex === "toefl" || h.ex === "det" ? { ex: h.ex } : {}), d: h.d.slice(0, 10), ...((h.ex ? xTests(h.ex, false).some(k => (FULL[k].test || 1) === h.v) : FULLS.includes(String(h.v))) ? { v: +h.v } : {}), ...Object.fromEntries([...SECS, "overall"].map(k => [k, Number.isFinite(h[k]) ? h[k] : null])) }));
   c.mock = mockOK(c.mock) && !MINIS[c.mock.v] ? c.mock : null; c.mini = mockOK(c.mini) && MINIS[c.mini.v] && c.mini.stage < 3 && !c.mini.part ? c.mini : null;
-  c.minis = Object.fromEntries(Object.entries(c.minis).filter(([k, r]) => (Object.hasOwn(MINIS, k) || Object.hasOwn(TOEFL_MINIS, k)) && map(r) && whole(r.n, MINIS[k] ? 12 : xRaw0(k)) && /^\d{4}-\d\d-\d\d$/.test(r.d))); c.x = xClean(c.x); c.best = Object.fromEntries(Object.entries(c.best).filter(([, n]) => Number.isFinite(n))); if (!map(c.day) || !["lessons", "cards", "perfect"].every(k => Number.isFinite(c.day[k])) || !map(c.day.paid)) c.day = null;
+  c.minis = Object.fromEntries(Object.entries(c.minis).filter(([k, r]) => (Object.hasOwn(MINIS, k) || Object.hasOwn(FULL, k) && FULL[k].mini) && map(r) && whole(r.n, MINIS[k] ? 12 : xRaw0(k)) && /^\d{4}-\d\d-\d\d$/.test(r.d))); c.x = xClean(c.x); c.best = Object.fromEntries(Object.entries(c.best).filter(([, n]) => Number.isFinite(n))); if (!map(c.day) || !["lessons", "cards", "perfect"].every(k => Number.isFinite(c.day[k])) || !map(c.day.paid)) c.day = null;
   c.ans = Object.fromEntries(Object.entries(c.ans).filter(([, v]) => v && typeof v === "object")); c.drafts = Object.fromEntries(Object.entries(c.drafts).filter(([, v]) => typeof v === "string"));
   c.xp = Object.fromEntries(Object.entries(c.xp).filter(([d, n]) => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(n) && n >= 0));
   c.srs = Object.fromEntries(Object.entries(c.srs).filter(([, v]) => map(v) && Number.isFinite(v.b) && /^\d{4}-\d\d-\d\d$/.test(v.d)));
@@ -846,7 +846,7 @@ function xEndPart() {
   const st = X(), part = FULL[xid].parts[st.p]; stopSay(); xplay = xfail = ""; if ($("#ask").open) $("#ask").close();
   if (part.id === "r1" || part.id === "l1") st.route[part.sec] = xRaw([part]).share >= .6 ? "hard" : "easy";
   payOnce(`x-${xid}-${part.id}`, 10); for (const [id, ok] of examNotes(xid, xItems(part).filter(it => !st.script[it.id] || it.qs), xAns)) note(id, ok); if (!FULL[xid].mini) didIt(xHash()); st.run = false; st.b = st.i = st.end = 0; st.p++; xSkipOn();
-  if (FULL[xid].mini && st.p === FULL[xid].parts.length) { S.minis[xid] = { d: today(), n: Math.max(xRaw(FULL[xid].parts).got, S.minis[xid]?.n || 0) }; didIt(xHash()); }
+  if (FULL[xid].mini && st.p === FULL[xid].parts.length) { S.minis[xid] = { d: today(), n: Math.max(xWhole(FULL[xid].parts), S.minis[xid]?.n || 0) }; didIt(xHash()); }
   save();
 }
 const xSkipOn = () => { const st = X(), ps = FULL[xid].parts; while (ps[st.p] && st.skip[ps[st.p].sec]) st.p++; };
@@ -940,14 +940,17 @@ const histHTML = (rows, secs) => rows.length ? `<h2>Your earlier results</h2><di
 const xLast = k => xHist(FULL[k].id).filter(h => (h.v || 1) === (FULL[k].test || 1)).pop();
 const xNextTest = () => { const T = xTests(FULL[xid].id, false); return T.find(k => !xLast(k)) || T.slice().sort((a, b) => xLast(a).d < xLast(b).d ? -1 : 1)[0]; };
 const xTiles = () => { const T = xTests(FULL[xid].id, false); return T.length < 2 ? "" : `<h2>Choose a test</h2><div class="tiles">${T.map((k, i) => testTile(`data-x="new" data-v="${k}"`, i + 1, xLast(k), "score")).join("")}</div>`; };
+// a mini counts whole points only, so a dictation with one mistake gives no point
+const xWhole = ps => ps.flatMap(p => p.blocks.flatMap(b => b.items)).reduce((n, it) => n + (X().script[it.id] && it.k === "type" ? 0 : Math.floor(scoreItem(it, xAns(it))[0])), 0);
+const XMINI = { toefl: ["Reading, listening and sentence building, with exam questions and a real clock.", "Reading takes 5 minutes, Listening 3 and Writing 2."], det: ["Word choice, missing letters, dictation and a short conversation, each with its own clock.", "Reading takes about 4 minutes and Listening about 6."] };
 function xMiniIntro() {
   const T = xTests(FULL[xid].id, true), v = nextMini(T);
-  return band(crumb("#practice", "All practice")) + hero("u1", "10-minute mini mock", "Reading, listening and sentence building, with exam questions and a real clock.", "hi", `<button type="button" data-x="new" data-v="${v}">Start mini mock ${T.indexOf(v) + 1}</button>`) + band(`<h2>Choose a mini mock</h2>${miniTiles(T, "x", xRaw0(v))}<p class="soft">Reading takes 5 minutes, Listening 3 and Writing 2. Mistakes go to your notebook. For a full score, take a full mock exam.</p>`);
+  return band(crumb("#practice", "All practice")) + hero("u1", "10-minute mini mock", XMINI[FULL[xid].id][0], "hi", `<button type="button" data-x="new" data-v="${v}">Start mini mock ${T.indexOf(v) + 1}</button>`) + band(`<h2>Choose a mini mock</h2>${miniTiles(T, "x", xRaw0(v))}<p class="soft"><span>${XMINI[FULL[xid].id][1]}</span> <span>Mistakes go to your notebook. For a full score, take a full mock exam.</span></p>`);
 }
 const xRaw0 = k => FULL[k].parts.flatMap(p => p.blocks.flatMap(b => b.items)).reduce((n, it) => n + scoreItem(it)[1], 0);
 function xMiniResults() {
-  const f = FULL[xid], r = xRaw(f.parts);
-  return miniTop(r.got, r.of, f.parts.map(p => { const q = xRaw([p]); return [p.title, q.got, q.of]; }), "x") +
+  const f = FULL[xid];
+  return miniTop(xWhole(f.parts), xRaw0(xid), f.parts.map(p => [p.title, xWhole([p]), p.blocks.flatMap(b => b.items).reduce((n, it) => n + scoreItem(it)[1], 0)]), "x") +
     band(`<h2>Review your answers</h2><div>${f.parts.map(p => `<details class="review" data-xrev="${p.id}"><summary>${p.title}</summary><div class="xrevs"></div></details>`).join("")}</div>`);
 }
 function xIntro() {
@@ -1046,7 +1049,7 @@ function xClick(b, d) {
   if (a === "go") { st.run = true; st.b = 0; xfail = ""; xOpen(); save(); show(); }
   else if (a === "skip") { const s = FULL[xid].parts[st.p].sec; ask("think", "Skip this section?", "It will have no score, so there will be no overall score. You cannot come back to it.", "Keep it", "Skip section", () => { st.skip[s] = 1; xSkipOn(); save(); show(); }); }
   else if (a === "quit") { const done = st.p >= FULL[xid].parts.length; if (done && FULL[xid].mini) { xClear(); save(); show(); return true; }
-    ask(done ? "cheer" : "sad", done ? "Save and close?" : "Cancel this mock exam?", done ? "Your scores are kept in your history. Your answers and feedback will be deleted." : "Your answers in this mock exam will be lost.", "Go back", done ? "Save and close" : "Cancel the exam", () => { const o = done ? xScores() : {}; if (Object.values(o).some(v => v != null)) S.hist = [...S.hist, { ex: FULL[xid].id, d: today(), ...(FULL[xid].test || X6() ? { v: FULL[xid].test || 1 } : {}), ...o }].slice(-30); xClear(); save(); show(); }); }
+    ask(done ? "cheer" : "sad", done ? "Save and close?" : "Cancel this mock exam?", done ? "Your scores are kept in your history. Your answers and feedback will be deleted." : "Your answers in this mock exam will be lost.", "Go back", done ? "Save and close" : "Cancel the exam", () => { const o = done ? xScores() : {}; if (Object.values(o).some(v => v != null)) S.hist = [...S.hist, { ex: FULL[xid].id, d: today(), v: FULL[xid].test || 1, ...o }].slice(-30); xClear(); save(); show(); }); }
   else if (!st.run) { if (a === "mark") xMark(d.v); return true; }
   else if (a === "stop") ask("think", "Finish this part?", "Questions without an answer count as wrong. You can rest before the next part.", "Keep working", "Finish this part", async () => { const at = st.p; await stopMic(); if (X()?.run && X().p === at) { xEndPart(); show(); } });
   else if (a === "next") xNext();

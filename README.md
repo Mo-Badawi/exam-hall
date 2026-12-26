@@ -4,7 +4,7 @@
 
 # Exam Hall English
 
-A free, friendly course for English proficiency exams, with a learning path of short lessons, translated vocabulary, a daily plan built from your exam date and seven full timed mock exams.
+A free, friendly course for English proficiency exams, with a learning path of short lessons, translated vocabulary, a daily plan built from your exam date and nine full timed mock exams.
 
 **[Open the app](https://mo-badawi.github.io/exam-hall/)**
 
@@ -20,10 +20,10 @@ A free, friendly course for English proficiency exams, with a learning path of s
 - **Vocabulary:** 500 exam words with pronunciation, examples and translations in Arabic, French, Spanish and Turkish, plus flashcards with spaced review
 - **Grammar and skills:** 14 grammar units and 4 step-by-step guides for reading, listening, writing and speaking
 - **Practice:** 10 sets for reading, listening and use of English, with explained answers
-- **Seven full mock exams**, with real timing, an explanation for every answer and estimated scores:
+- **Nine full mock exams**, with real timing, an explanation for every answer and estimated scores:
   - IELTS Academic: three tests, plus three 10-minute mini mocks
   - TOEFL iBT in the 2026 format: three tests, plus three 10-minute mini mocks. Your first modules decide how hard the second ones are
-  - Duolingo English Test style, with 13 question types
+  - Duolingo English Test style, with 13 question types: three tests, plus three 10-minute mini mocks
 - **Exam guide:** IELTS, TOEFL iBT, PTE Academic, Duolingo English Test, Cambridge C1 Advanced, Oxford Test of English Advanced and TOEIC
 - **Motivation:** XP, day streak, daily goal, quests and badges
 - **Your profile:** name, goal, and a photo or one of six Fenn characters and colours
@@ -84,7 +84,7 @@ The app is plain HTML, CSS and JavaScript, with no build step.
 | `docs/vocab.js`, `lessons.js`, `practice.js` | Course content |
 | `docs/mock.js`, `mock2.js`, `mock3.js`, `mini.js` | The IELTS mock exams and mini mocks |
 | `docs/toefl.js`, `toefl2.js`, `toefl3.js`, `toeflmini.js` | The TOEFL mock exams and mini mocks |
-| `docs/det.js` | The Duolingo-style mock exam |
+| `docs/det.js`, `det2.js`, `det3.js`, `detmini.js` | The Duolingo-style mock exams, mini mocks and their pictures |
 | `docs/lesson.js` | The path, and how each lesson is built |
 | `docs/plan.js` | The daily plan and the mistakes notebook |
 | `docs/app.js`, `app.css`, `art.js` | The app, its design, and its original artwork |

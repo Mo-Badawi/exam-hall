@@ -15,7 +15,6 @@ const SCENES = {
 const sceneSVG = k => `<svg class="picture" viewBox="0 0 480 300" role="img" aria-label="${SCENES[k][0]}">${SCENES[k][1]}</svg>`;
 
 const each = (secs, items, more) => items.map(x => ({ secs, items: [x], ...more }));
-const DET_READ = (title, a, rest) => [drops(title, a), ...rest];
 const IR1 = ["Lena Marsh had repaired clocks for thirty years, but she had never seen one like this. It had arrived in a box without a letter, and it was running backwards.", "At first she assumed that a part had been put in the wrong way round. She opened the case and checked every wheel. Nothing was out of place. Whoever had built it had wanted it to run like this.", "Inside the door she noticed four words scratched into the metal: 'For my left-handed son.' Lena smiled. She placed the clock in front of a mirror, and the time in the mirror was perfectly correct."];
 const IR2 = ["Many people believe that they work best with several tasks open at once. Laboratory studies suggest otherwise. When we appear to do two demanding things together, we are usually switching rapidly between them, and each switch has a cost.", "The cost has two parts. The brain must first recall the goal of the new task and then set aside the rules of the old one. This takes only a fraction of a second, but the fractions add up, and errors increase in the moments after a switch.", "Not every combination is harmful. A familiar physical activity, such as walking or folding clothes, requires little attention and can be combined with listening. Problems arise when two tasks compete for the same resources, for example when we try to read a message while following a conversation.", "The practical advice is unexciting but effective. Group small tasks together, silence notifications for an hour at a time, and write down your next step before you stop, so that you can return to it easily."];
 
@@ -82,9 +81,6 @@ const DET = { id: "det", name: "Duolingo English Test", hash: "mock-det", u: "u5
   { id: "ss", sec: "speaking", title: "Speaking sample", talk: true, how: ["1 question. You have 30 seconds to prepare and up to 3 minutes to speak.", "Speak for at least 1 minute. In the real test, universities can watch this answer."],
     blocks: [{ secs: 180, prep: 30, items: [{ k: "speak", title: "Speaking sample", q: "Describe a person who has had a strong influence on your education. Explain what this person did and how it changed you." }] }] }]
 };
-const FULL = { toefl: TOEFL, toefl2: TOEFL2, toefl3: TOEFL3, ...TOEFL_MINIS, det: DET };
-for (const x of Object.values(FULL)) for (const p of x.parts) for (const [r, bs] of p.alt ? Object.entries(p.alt) : [["", p.blocks]]) bs.forEach((b, i) => { b.items = b.items.map((it, j) => ({ ...it, id: `${p.id}${r[0] || ""}-${i}-${j}` })); });
-
 /* ---------- marking, without page code, so that the tests can check it ---------- */
 const wordsOf = s => String(s ?? "").toLowerCase().replace(/[’`]/g, "'").replace(/[^a-z0-9' ]+/g, " ").split(/\s+/).filter(Boolean);
 // how much of the sentence is right: 1 minus the share of wrong, missing or extra words

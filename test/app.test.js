@@ -69,7 +69,7 @@ test("every interface text has its four translations", () => {
 });
 
 /* ---------- the TOEFL iBT and Duolingo-style mock exams ---------- */
-const ex = new Function(["vocab", "lessons", "practice", "mock", "mock2", "mock3", "mini", "toefl", "toefl2", "toefl3", "toeflmini", "det", "lesson"].map(n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8")).join("\n") +
+const ex = new Function(["vocab", "lessons", "practice", "mock", "mock2", "mock3", "mini", "toefl", "toefl2", "toefl3", "toeflmini", "det", "det2", "det3", "detmini", "lesson"].map(n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8")).join("\n") +
   ";return {FULL,SCENES,sceneSVG,blanks,choices,chipsOf,sentencesOf,scoreItem,levelOf,stagedLevel,detScore,sameText,closeness,READING,LISTENING,MOCK,VOCAB,others,alike}")();
 const routesOf = p => p.alt ? Object.values(p.alt) : [p.blocks], itemsOf = bs => bs.flatMap(b => b.items);
 const everyItem = Object.values(ex.FULL).flatMap(f => f.parts.flatMap(p => routesOf(p).flatMap(itemsOf)));
@@ -77,8 +77,11 @@ const everyItem = Object.values(ex.FULL).flatMap(f => f.parts.flatMap(p => route
 test("the new mock exams have the right parts and lengths", () => {
   const points = (id, sec, r) => ex.FULL[id].parts.filter(p => p.sec === sec).flatMap(p => itemsOf(p.alt ? p.alt[r] : p.blocks)).reduce((n, i) => n + (i.k === "write" || i.k === "speak" ? 1 : ex.scoreItem(i, null)[1]), 0);
   for (const id of ["toefl", "toefl2", "toefl3"]) { for (const r of ["hard", "easy"]) assert.deepEqual(["reading", "listening", "writing", "speaking"].map(s => points(id, s, r)), [50, 47, 12, 11], id); assert.deepEqual(ex.FULL[id].parts.map(p => [p.id, (p.blocks || p.alt.hard).reduce((n, b) => n + b.secs, 0)]), ex.FULL.toefl.parts.map(p => [p.id, (p.blocks || p.alt.hard).reduce((n, b) => n + b.secs, 0)])); }
-  const minis = Object.keys(ex.FULL).filter(k => ex.FULL[k].mini); assert.equal(minis.length, 3);
-  for (const id of minis) { assert.deepEqual(["reading", "listening", "writing"].map(s => points(id, s)), [15, 6, 4], id); assert.equal(ex.FULL[id].parts.reduce((n, p) => n + p.blocks[0].secs, 0), 600); }
+  const minis = Object.keys(ex.FULL).filter(k => ex.FULL[k].mini); assert.equal(minis.length, 6);
+  for (const id of minis) { assert.deepEqual(["reading", "listening", "writing"].map(s => points(id, s)), ex.FULL[id].id === "det" ? [26, 8, 0] : [15, 6, 4], id); assert.equal(ex.FULL[id].parts.reduce((n, p) => n + p.blocks.reduce((k, b) => k + b.secs, 0), 0), 600); }
+  const shape = f => f.parts.map(p => [p.id, p.title, p.blocks.map(b => [b.secs, b.prep, b.items.map(i => i.k).join()])]);
+  for (const id of ["det2", "det3"]) assert.deepEqual(shape(ex.FULL[id]), shape(ex.FULL.det), id);
+  const seen = Object.values(ex.FULL).flatMap(f => f.parts.flatMap(p => routesOf(p).flatMap(itemsOf))).filter(i => i.scene).map(i => i.scene); assert.equal(new Set(seen).size, seen.length);
   assert.deepEqual(ex.FULL.det.parts.map(p => p.id), ["rs", "fb", "rc", "ir", "lt", "il", "wp", "iw", "sp", "is", "ws", "ss"]);
   for (const f of Object.values(ex.FULL)) for (const p of f.parts) { assert.ok(p.how.length && p.title && f.secs.includes(p.sec)); for (const bs of routesOf(p)) for (const b of bs) assert.ok(b.secs > 0 && b.items.length); }
   for (const f of Object.values(ex.FULL)) for (const p of f.parts) for (const bs of routesOf(p)) { const ids = itemsOf(bs).map(i => i.id); assert.equal(new Set(ids).size, ids.length); }
@@ -117,7 +120,7 @@ test("wrong answers never mean the same as the right one", () => {
   for (const v of ex.VOCAB) for (const l of ["ar", "fr", "es", "tr"]) { const o = ex.others(v, l, Math.random); assert.equal(o.length, 3); assert.ok(!o.some(x => ex.alike(v, x)), v.w); }
 });
 
-const P = new Function(["vocab", "lessons", "practice", "mock", "mock2", "mock3", "mini", "toefl", "toefl2", "toefl3", "toeflmini", "det", "lesson", "plan"].map(n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8")).join("\n") + ";return {bank,noted,isOpen,dueMistakes,examNotes,phasesOf,planDay,daysTo,dayAfter,minutesOf,weakest,PATH,FULL,GOAL_MIN,blanks,FIXED}")();
+const P = new Function(["vocab", "lessons", "practice", "mock", "mock2", "mock3", "mini", "toefl", "toefl2", "toefl3", "toeflmini", "det", "det2", "det3", "detmini", "lesson", "plan"].map(n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8")).join("\n") + ";return {bank,noted,isOpen,dueMistakes,examNotes,phasesOf,planDay,daysTo,dayAfter,minutesOf,weakest,PATH,FULL,GOAL_MIN,blanks,FIXED}")();
 
 test("every question can come back from the mistakes notebook", () => {
   const B = P.bank(); assert.ok(B.size > 400, String(B.size));
