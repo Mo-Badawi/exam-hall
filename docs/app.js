@@ -5,7 +5,7 @@ const KEY = "examhall1", DAY = 864e5;
 const today = (n = 0) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
 /* ---------- saved state: this browser at once, and the progress file kept by the local server ---------- */
-const fresh = { t: 0, lang: "", exam: "ielts", target: "C1", date: "", srs: {}, ans: {}, checked: {}, best: {}, done: {}, drafts: {}, level: "", mock: null, x: {}, miss: {}, plan: null, hist: [], ready: false, xp: {}, goal: 50, sound: true, day: null, perfect: 0, seen: {},
+const fresh = { t: 0, lang: "", exam: "ielts", target: "C1", date: "", srs: {}, ans: {}, checked: {}, best: {}, done: {}, drafts: {}, level: "", mock: null, mini: null, x: {}, miss: {}, minis: {}, plan: null, hist: [], ready: false, xp: {}, goal: 50, sound: true, day: null, perfect: 0, seen: {},
   ui: "", name: "", about: "", photo: "", avP: "hi", avC: "u1", joined: "", auto: true, hearq: true, motion: true, size: "m", accent: "GB", rate: "1" };
 let S = structuredClone(fresh);
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) {}
@@ -36,7 +36,7 @@ function merge(c) {
       const [old, nu] = c.t > S.t ? [S, c] : [c, S];
       const srs = { ...old.srs }; for (const w in nu.srs) if (!srs[w] || nu.srs[w].t >= srs[w].t) srs[w] = nu.srs[w];
       const miss = { ...old.miss }; for (const k in nu.miss) if (!miss[k] || nu.miss[k].t >= miss[k].t) miss[k] = nu.miss[k];
-      S = { ...fresh, ...old, ...nu, srs, miss, best: { ...old.best, ...nu.best }, drafts: { ...old.drafts, ...nu.drafts }, seen: { ...old.seen, ...nu.seen }, xp: { ...old.xp } };
+      S = { ...fresh, ...old, ...nu, srs, miss, minis: { ...old.minis, ...nu.minis }, best: { ...old.best, ...nu.best }, drafts: { ...old.drafts, ...nu.drafts }, seen: { ...old.seen, ...nu.seen }, xp: { ...old.xp } };
       for (const k of ["name", "about", "photo"]) S[k] = nu[k] || old[k] || ""; S.joined = [old.joined, nu.joined].filter(Boolean).sort()[0] || "";
       for (const d in nu.xp) S.xp[d] = Math.max(S.xp[d] || 0, nu.xp[d]);
 }
@@ -144,7 +144,7 @@ function badges() {
 function planOf() {
   const now = today(), p = S.plan; if (p && p.d === now && p.exam === S.exam && p.date === S.date && p.goal === S.goal) return p;
   const from = p && p.date === S.date && p.from <= now ? p.from : now, id = FULL[S.exam] ? S.exam : "ielts", h = xHist(id), sets = [...READING, ...LISTENING, ...USE].filter(x => (S.best[x.id] ?? x.qs.length) < x.qs.length).sort((a, b) => S.best[a.id] / a.qs.length - S.best[b.id] / b.qs.length);
-  return S.plan = { d: now, exam: S.exam, date: S.date, goal: S.goal, from, ...planDay({ now, date: S.date >= now ? S.date : "", from, goal: S.goal, progress, due: due().length, miss: missDue().length, weak: weakest(h[h.length - 1]), mock: { href: mockHash(id), on: !!(id === "ielts" ? S.mock : S.x[id]), last: h[h.length - 1]?.d }, again: sets[0] && "practice-" + sets[0].id }) };
+  return S.plan = { d: now, exam: S.exam, date: S.date, goal: S.goal, from, ...planDay({ now, date: S.date >= now ? S.date : "", from, goal: S.goal, progress, due: due().length, miss: missDue().length, weak: weakest(h[h.length - 1]), mini: id === "ielts" && { on: !!S.mini, last: Object.values(S.minis).map(x => x.d).sort().pop() }, mock: { href: mockHash(id), on: !!(id === "ielts" ? S.mock : S.x[id]), last: h[h.length - 1]?.d }, again: sets[0] && "practice-" + sets[0].id }) };
 }
 const taskDone = t => (dayS().did?.[t.h] || 0) >= t.x || t.k === "due" && !due().length || t.k === "miss" && !missDue().length;
 // called when something on the plan is finished; the whole plan pays once a day
@@ -152,7 +152,7 @@ function didIt(h, quiet) { const d = dayS(); (d.did ||= {})[h] = (d.did[h] || 0)
 function planCard() {
   const p = planOf(), left = S.date ? daysTo(today(), S.date) : 0, now = p.tasks.find(t => !taskDone(t)), mins = p.tasks.filter(t => !taskDone(t)).reduce((n, t) => n + t.m, 0);
   if (S.date === today()) return `<section class="card today">${fenn("cheer", 96)}<div><h2>Your exam is today!</h2><p>Eat well, arrive early and trust your work.</p></div></section>`;
-  const row = t => { const ok = taskDone(t), f = t.k === "path" ? nodeInfo(t.key, S.exam) : null, [icon, title, sub] = f ? [f.icon, f.title, t.x > 1 ? `${f.type}, ${t.x} lessons` : f.type] : { due: ["cards", `Review ${plural(t.n, "word")}`, "Words you are about to forget"], miss: ["target", `Fix ${plural(t.n, "mistake")}`, "From your mistakes notebook"], mock: ["star", "Mock exam", "One section today"], quiz: ["star", "Quick quiz", "Mixed words from every topic"] }[t.k];
+  const row = t => { const ok = taskDone(t), f = t.k === "path" ? nodeInfo(t.key, S.exam) : null, [icon, title, sub] = f ? [f.icon, f.title, t.x > 1 ? `${f.type}, ${t.x} lessons` : f.type] : { due: ["cards", `Review ${plural(t.n, "word")}`, "Words you are about to forget"], miss: ["target", `Fix ${plural(t.n, "mistake")}`, "From your mistakes notebook"], mock: ["star", "Mock exam", "One section today"], mini: ["clock", "10-minute mini mock", "IELTS listening and reading"], quiz: ["star", "Quick quiz", "Mixed words from every topic"] }[t.k];
     return `<li class="${ok ? "ok" : t === now ? "now" : ""}"><a href="${t.h}"><span class="badge">${ic(ok ? "check" : icon, 26)}</span><span class="tt"><b>${title}</b><span class="small soft">${t.weak ? "Your weakest skill" : sub}</span></span><span class="pill ${ok ? "g" : ""}">${ok ? "Done" : t.m + " min"}</span></a></li>`; };
   return `<section class="card today" aria-label="Today's plan"><div class="row split"><h2>Today's plan</h2>${left > 0 ? `<a class="pill" href="#me">${plural(left, "day")} left</a>` : ""}</div>${now ? `<p class="soft">About ${mins} minutes to go.</p>` : `<p><b>All done for today!</b> <span>You earned 20 extra XP.</span></p>`}<ol>${p.tasks.map(row).join("")}</ol>${S.date && left > 0 ? "" : `<p class="small"><a href="#settings">${left < 0 ? "Choose your next exam date" : "Set your exam date"}</a> <span>to plan every day until the exam.</span></p>`}</section>`;
 }
@@ -310,7 +310,7 @@ ${S.date && S.date >= today() ? "" : `<div class="card"><h2>When is your exam?</
     const T = (t, d, a, u, icon) => `<div class="pagehead"><h2>${t}</h2><p class="soft">${d}</p></div><div class="tiles">${a.map(x => `<a class="tile ${u}" href="${nodeInfo("practice-" + x.id).href}"><span class="badge">${ic(icon, 30)}</span><div><h3>${x.title}</h3>${S.best[x.id] != null ? `<span class="pill g">Best: ${S.best[x.id]}/${x.qs.length}</span>` : `<span class="pill">${x.lv}</span>`}</div></a>`).join("")}</div>`;
     const mocks = [["ielts", "Full IELTS mock exam", "About 2 h 45 min", S.mock], ...Object.values(FULL).map(f => [f.id, f.title, f.time, S.x[f.id]])].sort((a, b) => (b[0] === S.exam) - (a[0] === S.exam));
     return hero("u2", "Full mock exams", "Real timing, an estimated score, and an explanation for every answer.", "grad") +
-      band(`<div class="tiles">${mocks.map(([id, t, time, on]) => `<a class="tile u2" href="${mockHash(id)}"><span class="badge">${ic("exams", 34)}</span><div><h3>${t}</h3><span class="small soft">${time}</span>${on ? `<span class="pill g">Continue your exam</span>` : ""}</div></a>`).join("")}</div>`) + band(`<a class="tile u3" href="#mistakes"><span class="badge">${ic("aim", 30)}</span><div><h3>Mistakes notebook</h3><span class="small soft">${missDue().length ? `${plural(missDue().length, "mistake")} ready to fix` : "Every wrong answer comes back until you know it"}</span></div></a>`) + band(T("Reading", "Tap any word in a text to translate it.", READING, "u1", "open") + T("Listening", "Play the recording, answer, then read the script.", LISTENING, "u3", "phones") + T("Use of English", "Cambridge-style tasks that sharpen every exam.", USE, "u5", "star"));
+      band(`<div class="tiles">${mocks.map(([id, t, time, on]) => `<a class="tile u2" href="${mockHash(id)}"><span class="badge">${ic("exams", 34)}</span><div><h3>${t}</h3><span class="small soft">${time}</span>${on ? `<span class="pill g">Continue your exam</span>` : ""}</div></a>`).join("")}<a class="tile u1" href="#mini"><span class="badge">${ic("clock", 32)}</span><div><h3>10-minute mini mock</h3><span class="small soft">IELTS listening and reading</span></div></a></div>`) + band(`<a class="tile u3" href="#mistakes"><span class="badge">${ic("aim", 30)}</span><div><h3>Mistakes notebook</h3><span class="small soft">${missDue().length ? `${plural(missDue().length, "mistake")} ready to fix` : "Every wrong answer comes back until you know it"}</span></div></a>`) + band(T("Reading", "Tap any word in a text to translate it.", READING, "u1", "open") + T("Listening", "Play the recording, answer, then read the script.", LISTENING, "u3", "phones") + T("Use of English", "Cambridge-style tasks that sharpen every exam.", USE, "u5", "star"));
   },
   set(id) {
     const r = READING.find(x => x.id === id), l = LISTENING.find(x => x.id === id) || LISTENING[0], head = t => band(`${crumb("#practice", "All practice")}<h1>${t}</h1>`);
@@ -403,13 +403,14 @@ function clean(c) {
   const map = x => x && typeof x === "object" && !Array.isArray(x), one = (k, list) => { if (!list.includes(c[k])) c[k] = fresh[k]; };
   if (!map(c) || typeof c.t !== "number" || !map(c.srs)) throw 0;
   for (const k in fresh) { if (map(fresh[k]) && !map(c[k])) c[k] = {}; if (typeof fresh[k] === "boolean") c[k] = c[k] === undefined ? fresh[k] : !!c[k]; if (typeof fresh[k] === "string") c[k] = typeof c[k] === "string" ? c[k] : fresh[k]; }
-  c.hist = (Array.isArray(c.hist) ? c.hist : []).filter(h => map(h) && /^\d{4}-\d\d-\d\d/.test(h.d)).map(h => ({ ...(FULL[h.ex] ? { ex: h.ex } : {}), d: h.d.slice(0, 10), ...Object.fromEntries([...SECS, "overall"].map(k => [k, Number.isFinite(h[k]) ? h[k] : null])) }));
-  c.mock = mockOK(c.mock) ? c.mock : null; c.x = xClean(c.x); c.best = Object.fromEntries(Object.entries(c.best).filter(([, n]) => Number.isFinite(n))); if (!map(c.day) || !["lessons", "cards", "perfect"].every(k => Number.isFinite(c.day[k])) || !map(c.day.paid)) c.day = null;
+  c.hist = (Array.isArray(c.hist) ? c.hist : []).filter(h => map(h) && /^\d{4}-\d\d-\d\d/.test(h.d)).map(h => ({ ...(FULL[h.ex] ? { ex: h.ex } : {}), d: h.d.slice(0, 10), ...(!h.ex && FULLS.includes(String(h.v)) ? { v: +h.v } : {}), ...Object.fromEntries([...SECS, "overall"].map(k => [k, Number.isFinite(h[k]) ? h[k] : null])) }));
+  c.mock = mockOK(c.mock) && !MINIS[c.mock.v] ? c.mock : null; c.mini = mockOK(c.mini) && MINIS[c.mini.v] && c.mini.stage < 3 && !c.mini.part ? c.mini : null;
+  c.minis = Object.fromEntries(Object.entries(c.minis).filter(([k, r]) => MINIS[k] && map(r) && whole(r.n, 12) && /^\d{4}-\d\d-\d\d$/.test(r.d))); c.x = xClean(c.x); c.best = Object.fromEntries(Object.entries(c.best).filter(([, n]) => Number.isFinite(n))); if (!map(c.day) || !["lessons", "cards", "perfect"].every(k => Number.isFinite(c.day[k])) || !map(c.day.paid)) c.day = null;
   c.ans = Object.fromEntries(Object.entries(c.ans).filter(([, v]) => v && typeof v === "object")); c.drafts = Object.fromEntries(Object.entries(c.drafts).filter(([, v]) => typeof v === "string"));
   c.xp = Object.fromEntries(Object.entries(c.xp).filter(([d, n]) => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(n) && n >= 0));
   c.srs = Object.fromEntries(Object.entries(c.srs).filter(([, v]) => map(v) && Number.isFinite(v.b) && /^\d{4}-\d\d-\d\d$/.test(v.d)));
   c.miss = Object.fromEntries(Object.entries(c.miss).filter(([k, v]) => bank().has(k) && map(v) && [v.n, v.b, v.t].every(Number.isFinite) && /^\d{4}-\d\d-\d\d$/.test(v.d)));
-  if (c.day && !map(c.day.did)) c.day.did = {}; c.plan = map(c.plan) && ["d", "date", "from", "exam"].every(k => typeof c.plan[k] === "string") && /^\d{4}-\d\d-\d\d$/.test(c.plan.from) && Array.isArray(c.plan.tasks) && c.plan.tasks.every(t => map(t) && ["due", "miss", "mock", "quiz", "path"].includes(t.k) && /^#[a-z0-9-]+$/.test(t.h) && Number.isFinite(t.m) && Number.isFinite(t.x) && (!["due", "miss"].includes(t.k) || Number.isFinite(t.n)) && (t.k !== "path" || PATH.some(u => u.nodes.includes(t.key)))) && Number.isFinite(c.plan.need) ? c.plan : null;
+  if (c.day && !map(c.day.did)) c.day.did = {}; c.plan = map(c.plan) && ["d", "date", "from", "exam"].every(k => typeof c.plan[k] === "string") && /^\d{4}-\d\d-\d\d$/.test(c.plan.from) && Array.isArray(c.plan.tasks) && c.plan.tasks.every(t => map(t) && ["due", "miss", "mock", "mini", "quiz", "path"].includes(t.k) && /^#[a-z0-9-]+$/.test(t.h) && Number.isFinite(t.m) && Number.isFinite(t.x) && (!["due", "miss"].includes(t.k) || Number.isFinite(t.n)) && (t.k !== "path" || PATH.some(u => u.nodes.includes(t.key)))) && Number.isFinite(c.plan.need) ? c.plan : null;
   c.perfect = +c.perfect || 0; one("goal", GOALS.map(g => g[0])); one("exam", EXAMS.map(e => e.id)); one("target", LEVELS); one("level", ["", "A1", "A2", ...LEVELS]); one("avP", AV_POSES); one("avC", AV_COLOURS); one("size", ["m", "l", "xl"]); one("accent", ["GB", "US"]); one("rate", ["0.8", "1", "1.15"]);
   if (!UI_LANGS[c.ui]) c.ui = S.ui; if (!LANGS[c.lang]) c.lang = S.lang; if (!PHOTO.test(c.photo) || c.photo.length > 2e5) c.photo = ""; for (const k of ["date", "joined"]) if (!/^\d{4}-\d\d-\d\d$/.test(c[k])) c[k] = "";
   c.name = c.name.slice(0, 30); c.about = c.about.slice(0, 90); return c;
@@ -538,7 +539,7 @@ const NAV = [["home", "Learn"], ["words", "Words"], ["grammar", "Grammar"], ["pr
 function route() {
   const h = location.hash.slice(1) || "home", i = h.indexOf("-"), a = i < 0 ? h : h.slice(0, i), b = i < 0 ? "" : h.slice(i + 1);
   if (!S.ready && !S.mock?.run) return ["", startView, true];
-  if (h === "mock") return ["practice", mockView];
+  if (h === "mock" || h === "mini") { mk = h; return ["practice", mockView]; }
   if (a === "mock" && FULL[b]) { xid = b; return ["practice", xView]; }
   if (h === "level-check") return ["home", () => VIEWS.level()];
   if (a === "lesson") return ["", () => lessonView(b), true];
@@ -561,7 +562,7 @@ function drawStats() {
 function show(move = true) {
   clearInterval(mtick); const [nav, view, full] = route(); if (!full) L = null; main.innerHTML = view();
   for (const h of main.querySelectorAll("h2,h3")) { if (h.tagName === "H2") break; h.setAttribute("aria-level", "2"); }
-  const xrun = location.hash === "#mock-" + xid && !!X()?.run, running = xrun || location.hash === "#mock" && !!S.mock?.run; document.body.toggleAttribute("data-exam", running); document.body.toggleAttribute("data-full", !!full); if (running && !xrun) mockClock(); drawChart();
+  const xrun = location.hash === "#mock-" + xid && !!X()?.run, running = xrun || location.hash === "#" + mk && !!S[mk]?.run; document.body.toggleAttribute("data-exam", running); document.body.toggleAttribute("data-full", !!full); if (running && !xrun) mockClock(); drawChart();
   for (const a of document.querySelectorAll("nav a")) { const k = a.getAttribute("href").slice(1); k === nav || k === "me" && a.closest("#tabs") && ["coach", "skills", "exams", "settings"].includes(nav) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); }
   drawStats(); label(); listWords(); count(); if ($("[data-mic]")) micReady();
   if (L && $("#lesson")) return drawStep();
@@ -636,19 +637,22 @@ const HOW = {
   writing: ["Two tasks. Task 2 counts twice as much as Task 1.", "Aim for 20 minutes on Task 1 and 40 minutes on Task 2.", "Spelling help is off, as in the real exam."],
   speaking: ["A three-part interview. Answer aloud.", "Where your browser allows it, “Speak now” turns your speech into text, so that it can be marked. Otherwise, type what you say.", "Speak in full answers: give a reason and an example."]
 };
+// the full exam and the mini exam are saved apart, so that a mini never replaces a long exam that is still open
+let mk = "mock"; const MT = () => IELTS[S[mk]?.v] || MOCK, MSEC = () => MT().mini ? SECS.slice(0, 2) : SECS, FULLS = Object.keys(IELTS).filter(v => !IELTS[v].mini);
+const MINIHOW = { listening: ["One recording, 6 questions.", "It plays once. Read the questions first, then press Play."], reading: ["One short passage, 6 questions.", "Leave no gaps: a wrong answer costs nothing."] };
 let mtick = 0, mplay = -1, mfail = "", marking = "";
-const secMin = s => s === "speaking" && S.mock?.typing ? 30 : MOCK[s].min;
-const flat = s => MOCK[s].parts.flatMap(p => p.groups.flatMap(g => g.qs));
-const startAt = (s, p) => MOCK[s].parts.slice(0, p).reduce((n, x) => n + x.groups.reduce((k, g) => k + g.qs.length, 0), 0);
+const secMin = s => s === "speaking" && S[mk]?.typing ? 30 : MT()[s].min;
+const flat = s => MT()[s].parts.flatMap(p => p.groups.flatMap(g => g.qs));
+const startAt = (s, p) => MT()[s].parts.slice(0, p).reduce((n, x) => n + x.groups.reduce((k, g) => k + g.qs.length, 0), 0);
 const wc = t => (String(t || "").match(/\S+/g) || []).length;
 const half = n => Math.floor(n * 2 + .5) / 2;
-const newMock = () => ({ stage: 0, run: false, end: 0, part: 0, step: 0, ans: { listening: {}, reading: {} }, played: {}, script: {}, skipped: {}, bands: { writing: null, speaking: null }, fb: {}, typing: !dictation });
-function rawBand(s) { const n = flat(s).filter((q, i) => right(q, S.mock.ans[s][i])).length; return { n, b: (BANDS[s].find(([min]) => n >= min) || [0, n ? 3.5 : 0])[1] }; }
-function allBands() { const m = S.mock, o = {}; for (const s of SECS) o[s] = m.skipped[s] ? null : s === "listening" || s === "reading" ? rawBand(s).b : m.bands[s]; o.overall = SECS.every(s => o[s] != null) ? half(SECS.reduce((t, s) => t + o[s], 0) / 4) : null; return o; }
+const newMock = v => ({ v, stage: 0, run: false, end: 0, part: 0, step: 0, ans: { listening: {}, reading: {} }, played: {}, script: {}, skipped: {}, bands: { writing: null, speaking: null }, fb: {}, typing: !dictation });
+function rawBand(s) { const n = flat(s).filter((q, i) => right(q, S[mk].ans[s][i])).length; return { n, b: (BANDS[s].find(([min]) => n >= min) || [0, n ? 3.5 : 0])[1] }; }
+function allBands() { const m = S[mk], o = {}; for (const s of SECS) o[s] = m.skipped[s] ? null : s === "listening" || s === "reading" ? rawBand(s).b : m.bands[s]; o.overall = SECS.every(s => o[s] != null) ? half(SECS.reduce((t, s) => t + o[s], 0) / 4) : null; return o; }
 
 function groupsHTML(s, p, review) {
-  let n = startAt(s, p); const A = S.mock.ans[s];
-  return MOCK[s].parts[p].groups.map(g => `<div class="grp"><h3>${g.t}</h3>${g.opts && g.opts.some(o => o.length > 30) ? `<ul class="opts">${g.opts.map(o => `<li>${o}</li>`).join("")}</ul>` : ""}${g.qs.map(q => {
+  let n = startAt(s, p); const A = S[mk].ans[s];
+  return MT()[s].parts[p].groups.map(g => `<div class="grp"><h3>${g.t}</h3>${g.opts && g.opts.some(o => o.length > 30) ? `<ul class="opts">${g.opts.map(o => `<li>${o}</li>`).join("")}</ul>` : ""}${g.qs.map(q => {
     const i = n++, a = A[i], ok = right(q, a), id = `m-${s}-${i}`, at = `data-mq="${s}" data-i="${i}" ${review ? "disabled" : ""}`; let head = esc(q.q), body = "";
     if (q.k === "gap") { const f = `<input id="${id}" ${at} value="${esc(a)}" aria-label="Answer ${i + 1}" autocomplete="off" autocapitalize="off" spellcheck="false">`; head = head.replace("______", f); }
     else if (q.k === "sel") body = `<select id="${id}" ${at} aria-label="Answer ${i + 1}"><option value="">Choose…</option>${g.opts.map(o => `<option ${a === o ? "selected" : ""}>${o}</option>`).join("")}</select>`;
@@ -658,11 +662,19 @@ function groupsHTML(s, p, review) {
 }
 const passage = (p, tap) => p.text.map((t, i) => `<p>${p.letters ? `<strong>${"ABCDEFG"[i]}</strong> ` : ""}${tap ? words(t) : esc(t)}</p>`).join("");
 const scriptHTML = (p, tap) => p.lines.map(([, t]) => `<p>${tap ? words(t) : esc(t)}</p>`).join("");
-const chartHTML = c => `<svg class="chart" role="img" aria-label="Line graph of news sources from 2000 to 2025. The numbers are in the table below."></svg><details><summary>Show the numbers as a table</summary><table><thead><tr><th>Year</th>${c.series.map(s => `<th>${s[0]}</th>`).join("")}</tr></thead><tbody>${c.years.map((y, i) => `<tr><td>${y}</td>${c.series.map(s => `<td>${s[1][i]}%</td>`).join("")}</tr>`).join("")}</tbody></table></details>`;
+const chartHTML = c => {
+  const table = `<table><thead><tr><th>${c.head || "Year"}</th>${c.series.map(s => `<th>${s[0]}</th>`).join("")}</tr></thead><tbody>${c.years.map((y, i) => `<tr><td>${y}</td>${c.series.map(s => `<td>${s[1][i]}%</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  if (c.type === "table") return `<div class="sheet datat">${table}</div>`;
+  return `${c.type === "bar" ? `<div class="legend">${c.series.map((s, k) => `<span><i style="background:var(--s${k + 1})"></i>${s[0]}</span>`).join("")}</div>` : ""}<svg class="chart" role="img" aria-label="${c.alt || "Line graph of news sources from 2000 to 2025."} The numbers are in the table below."></svg><details><summary>Show the numbers as a table</summary>${table}</details>`;
+};
 let chartRO = null;
 function drawChart() {
   chartRO?.disconnect(); const el = $(".chart"); if (!el) return;
-  const c = MOCK.writing.parts[0].chart, draw = () => {
+  const c = MT().writing.parts[0].chart, draw = c.type === "bar" ? () => {
+    const w = Math.max(280, el.clientWidth), h = 300, L = 42, R = w - 6, T = 14, B = h - 30, top = 50, g = (R - L) / c.years.length, bw = Math.min(34, (g - 14) / c.series.length), y = v => B - (B - T) * v / top;
+    el.setAttribute("viewBox", `0 0 ${w} ${h}`); el.setAttribute("height", h);
+    el.innerHTML = [0, 10, 20, 30, 40, 50].map(v => `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text class="ax" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join("") + c.years.map((t, i) => `<text class="ax" x="${L + g * (i + .5)}" y="${h - 8}" text-anchor="middle">${t}</text>` + c.series.map(([n, d], k) => { const x = L + g * (i + .5) + (k - c.series.length / 2) * bw + 1, W = bw - 2, Y = y(d[i]); return `<path d="M${x} ${B}V${Y + 4}q0 -4 4 -4h${W - 8}q4 0 4 4V${B}z" fill="var(--s${k + 1})"><title>${t}, ${n}: ${d[i]}%</title></path>`; }).join("")).join("");
+  } : () => {
     const w = Math.max(280, el.clientWidth), h = 300, L = 42, R = w - 92, T = 14, B = h - 30, x = i => L + (R - L) * i / 5, y = v => B - (B - T) * v / 100;
     el.setAttribute("viewBox", `0 0 ${w} ${h}`); el.setAttribute("height", h);
     el.innerHTML = [0, 20, 40, 60, 80, 100].map(v => `<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text class="ax" x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v}%</text>`).join("") + c.years.map((t, i) => `<text class="ax" x="${x(i)}" y="${h - 8}" text-anchor="middle">${t}</text>`).join("") +
@@ -672,59 +684,77 @@ function drawChart() {
 }
 
 function mockView() {
-  const m = S.mock;
+  const m = S[mk];
   if (m?.run && Date.now() >= m.end) finishSection();
-  return !m ? mockIntro() : m.run ? mockRun() : m.stage < 4 ? mockReady() : mockResults();
+  return !m ? (mk === "mini" ? miniIntro() : mockIntro()) : m.run ? mockRun() : m.stage < MSEC().length ? mockReady() : MT().mini ? miniResults() : mockResults();
+}
+// the first test that was not taken yet, or the one taken longest ago
+const lastOf = v => xHist("ielts").filter(h => String(h.v || 1) === v).pop();
+const nextTest = () => FULLS.find(v => !lastOf(v)) || FULLS.slice().sort((a, b) => lastOf(a).d < lastOf(b).d ? -1 : 1)[0];
+const testTiles = () => `<h2>Choose a test</h2><div class="tiles">${FULLS.map(v => { const h = lastOf(v); return `<button type="button" class="tile ${h ? "u0" : "u2"}" data-m="new" data-v="${v}"><span class="badge">${ic(h ? "check" : "exams", 32)}</span><div><h3>Test ${v}</h3><span class="small soft">${!h ? "Not taken yet" : h.overall != null ? `Last result: band ${h.overall}` : "Taken"}</span></div></button>`; }).join("")}</div>`;
+const miniTiles = () => `<div class="tiles">${Object.keys(MINIS).map((v, i) => { const r = S.minis[v]; return `<button type="button" class="tile ${r ? "u0" : "u1"}" data-m="new" data-v="${v}"><span class="badge">${ic(r ? "check" : "clock", 32)}</span><div><h3>Mini mock ${i + 1}</h3><span class="small soft">${r ? `Best: ${r.n}/12` : "Not taken yet"}</span></div></button>`; }).join("")}</div>`;
+const nextMini = () => Object.keys(MINIS).sort((a, b) => (S.minis[a]?.d || "") < (S.minis[b]?.d || "") ? -1 : (S.minis[a]?.d || "") > (S.minis[b]?.d || "") ? 1 : 0)[0];
+function miniIntro() {
+  const v = nextMini();
+  return band(crumb("#practice", "All practice")) + hero("u1", "10-minute mini mock", "One short recording and one short passage, with exam questions and a real clock.", "hi", `<button type="button" data-m="new" data-v="${v}">Start mini mock ${Object.keys(MINIS).indexOf(v) + 1}</button>`) + band(`<h2>Choose a mini mock</h2>${miniTiles()}<p class="soft">Listening takes 4 minutes and Reading 6. Mistakes go to your notebook. For a band score, take a full mock exam.</p>`);
+}
+function miniResults() {
+  const m = S[mk], n = miniScore(m), of = 12;
+  return band(`${crumb("#practice", "All practice")}<div class="card" role="status"><div class="row">${fenn(n === of ? "cheer" : n >= 6 ? "hi" : "think", 120)}<div><h1>${n}/${of} correct</h1><p>${n === of ? "Perfect. Every answer is right." : n >= 6 ? "Good work. Read the explanations below." : "Read the explanations, then try again."}</p></div></div><div class="bands two">${["listening", "reading"].map(s => `<div><h3>${cap1(s)}</h3><span class="big">${flat(s).filter((q, i) => right(q, m.ans[s][i])).length}/6</span></div>`).join("")}</div><div class="row"><button type="button" class="main" data-m="quit">Done</button><a class="btn" href="#mistakes">Mistakes notebook</a></div></div>`) +
+    band(["listening", "reading"].map(s => { const p = MT()[s].parts[0]; return `<h2>${cap1(s)}</h2><details class="review"><summary>${p.title}</summary><div class="wide" style="margin-top:14px"><div class="passage">${s === "reading" ? passage(p, true) : scriptHTML(p, true)}</div><div>${groupsHTML(s, 0, true)}</div></div>${glossHTML(p.gloss)}</details>`; }).join(""));
 }
 function mockIntro() {
-  return band(crumb("#practice", "All practice")) + hero("u2", "Full IELTS mock exam", "A complete Academic-style test with real timing. Rest between sections if you need to, but a running clock does not stop.", "grad", `<button type="button" data-m="new">Start the mock exam</button>`) + band(`<div class="wide"><div class="card"><h2>Four sections</h2><div class="time">${SECS.map(s => `<div><strong>${cap1(s)}</strong><em><i style="width:${Math.round(MOCK[s].min / 60 * 65)}%"></i>${MOCK[s].min} min</em><p class="small">${HOW[s][0]}</p></div>`).join("")}</div></div>
+  return band(crumb("#practice", "All practice")) + hero("u2", "Full IELTS mock exam", "A complete Academic-style test with real timing. Rest between sections if you need to, but a running clock does not stop.", "grad", `<button type="button" data-m="new" data-v="${nextTest()}">Start Test ${nextTest()}</button>`) + band(testTiles() + `<div class="wide"><div class="card"><h2>Four sections</h2><div class="time">${SECS.map(s => `<div><strong>${cap1(s)}</strong><em><i style="width:${Math.round(MT()[s].min / 60 * 65)}%"></i>${MT()[s].min} min</em><p class="small">${HOW[s][0]}</p></div>`).join("")}</div></div>
 <div class="card"><h2>Before you start</h2><ul><li>Find a quiet room and about 2 hours 45 minutes. You can also do one section a day.</li><li>Use headphones, and test your sound on a practice recording first.</li><li>Put your phone away and keep paper and a pencil beside you.</li><li>Afterwards you get your bands, every answer explained, and the hard words translated.</li></ul>${histHTML(xHist("ielts"), SECS)}</div></div>`);
 }
 function mockReady() {
-  const m = S.mock, s = SECS[m.stage];
-  return band(`<div class="card" style="max-width:680px;margin-inline:auto;width:100%;justify-items:start"><div class="row">${fenn(["hi", "read", "think", "cheer"][m.stage], 120)}<div><p class="cap soft">Section ${m.stage + 1} of 4</p><h1>${cap1(s)}</h1></div></div><p><span class="big" id="sp-min">${secMin(s)}</span> minutes</p><ul>${HOW[s].map(t => `<li>${t}</li>`).join("")}</ul>${s === "speaking" ? `<label class="opt" for="typing" style="width:100%"><input type="checkbox" id="typing" ${m.typing ? "checked" : ""}>I will type my answers (30 minutes)</label>` : ""}<div class="row"><button type="button" class="main" data-m="go">Start ${cap1(s)}</button><button type="button" data-m="skip">Skip this section</button></div><div id="m-ask"><button type="button" class="quiet" data-m="askquit">Cancel this mock exam</button></div></div>`);
+  const m = S[mk], s = SECS[m.stage];
+  return band(`<div class="card" style="max-width:680px;margin-inline:auto;width:100%;justify-items:start"><div class="row">${fenn(["hi", "read", "think", "cheer"][m.stage], 120)}<div><p class="cap soft">Section ${m.stage + 1} of ${MSEC().length}</p><h1>${cap1(s)}</h1></div></div><p><span class="big" id="sp-min">${secMin(s)}</span> minutes</p><ul>${(MT().mini ? MINIHOW : HOW)[s].map(t => `<li>${t}</li>`).join("")}</ul>${s === "speaking" ? `<label class="opt" for="typing" style="width:100%"><input type="checkbox" id="typing" ${m.typing ? "checked" : ""}>I will type my answers (30 minutes)</label>` : ""}<div class="row"><button type="button" class="main" data-m="go">Start ${cap1(s)}</button>${MT().mini ? "" : `<button type="button" data-m="skip">Skip this section</button>`}</div><div id="m-ask"><button type="button" class="quiet" data-m="askquit">Cancel this mock exam</button></div></div>`);
 }
 function audioBox(p) {
-  const m = S.mock, btn = t => `<button type="button" class="main" data-m="play">${t}</button>`;
-  if (m.script[p]) return `<div class="tpl">${scriptHTML(MOCK.listening.parts[p])}</div>`;
+  const m = S[mk], btn = t => `<button type="button" class="main" data-m="play">${t}</button>`;
+  if (m.script[p]) return `<div class="tpl">${scriptHTML(MT().listening.parts[p])}</div>`;
   if (mplay === p) return `<div class="row"><strong>Playing. Write your answers as you listen.</strong><button type="button" data-m="stop">Stop recording</button></div>`;
   if (mplay >= 0) return `<p>Another recording is playing. Wait until it finishes.</p>`;
   if (m.played[p]) return `<p>You have heard this recording. As in the real exam, it plays only once.</p>`;
   return `<div class="row">${btn(mfail ? "Play again from the start" : "Play the recording")}${mfail === "fail" ? `<button type="button" data-m="script">Read the script instead</button>` : ""}</div>${mfail ? `<p>${mfail === "fail" ? "The audio did not play to the end in this browser." : "You stopped the recording before the end."}</p>` : ""}`;
 }
 async function playPart() {
-  const p = S.mock.part; mplay = p; mfail = ""; refreshAudio();
-  const ok = await say(MOCK.listening.parts[p].lines), stopped = !speaking;
-  if (mplay !== p) return; mplay = -1; if (!S.mock) return;
-  if (ok) S.mock.played[p] = 1; else mfail = stopped ? "stop" : "fail";
+  const key = mk, p = S[mk].part; mplay = p; mfail = ""; refreshAudio();
+  const ok = await say(MT().listening.parts[p].lines), stopped = !speaking;
+  if (mplay !== p) return; mplay = -1; if (!S[key]) return;
+  if (ok) S[key].played[p] = 1; else mfail = stopped ? "stop" : "fail";
   save(); refreshAudio();
 }
-const refreshAudio = () => { const a = $("#m-audio"); if (a) a.innerHTML = audioBox(S.mock.part); };
+const refreshAudio = () => { const a = $("#m-audio"); if (a && S[mk]) a.innerHTML = audioBox(S[mk].part); };
 function mockRun() {
-  const m = S.mock, s = SECS[m.stage], top = extra => `<div class="bar"><div class="row"><strong>${cap1(s)}</strong><span class="clock" id="mclock"></span><span id="m-ask"><button type="button" data-m="ask">Finish</button></span></div>${extra}</div>`;
+  const m = S[mk], s = SECS[m.stage], top = extra => `<div class="bar"><div class="row"><strong>${cap1(s)}</strong><span class="clock" id="mclock"></span><span id="m-ask"><button type="button" data-m="ask">Finish</button></span></div>${extra}</div>`;
   if (s === "writing") {
-    const w = MOCK.writing.parts[m.part];
-    return top(`<div class="parts">${MOCK.writing.parts.map((x, i) => `<button type="button" data-part="${i}" aria-pressed="${i === m.part}">${x.title}</button>`).join("")}</div>`) + band(`<div class="wide"><div class="stackv"><h1>Writing ${w.title}</h1><p class="soft">${w.adv}</p><p style="font-size:18px;font-weight:600">${w.q}</p>${w.chart ? chartHTML(w.chart) : ""}</div><div class="stackv"><label class="field" for="draft">Your answer<textarea id="draft" data-draft="${w.id}" rows="18" spellcheck="false">${esc(S.drafts[w.id])}</textarea></label><span id="count" class="soft"></span></div></div>`);
+    const w = MT().writing.parts[m.part];
+    return top(`<div class="parts">${MT().writing.parts.map((x, i) => `<button type="button" data-part="${i}" aria-pressed="${i === m.part}">${x.title}</button>`).join("")}</div>`) + band(`<div class="wide"><div class="stackv"><h1>Writing ${w.title}</h1><p class="soft">${w.adv}</p><p style="font-size:18px;font-weight:600">${w.q}</p>${w.chart ? chartHTML(w.chart) : ""}</div><div class="stackv"><label class="field" for="draft">Your answer<textarea id="draft" data-draft="${w.id}" rows="18" spellcheck="false">${esc(S.drafts[w.id])}</textarea></label><span id="count" class="soft"></span></div></div>`);
   }
   if (s === "speaking") {
-    const [t, q, talk, prep] = MOCK.speaking.steps[m.step], last = m.step === MOCK.speaking.steps.length - 1;
-    return top("") + band(`<div class="stackv"><p class="soft">${t}. Question ${m.step + 1} of ${MOCK.speaking.steps.length}</p><h1 style="font-size:clamp(24px,3.4vw,34px)">${q}</h1><div class="row">${hear(q)}${prep ? `<button type="button" data-timer="${prep}">Prepare for 1 minute</button><button type="button" data-timer="${talk}">Start your 2 minutes</button>` : `<span class="soft">Speak for about ${talk} seconds.</span>`}<span class="clock" id="clock"></span></div><label class="field" for="draft">Your answer, as text<textarea id="draft" data-draft="mock-s${m.step}" rows="7" spellcheck="false">${esc(S.drafts["mock-s" + m.step])}</textarea></label><div class="row"><button type="button" data-mic hidden>${ic("mic", 22)}<span>Speak now</span></button>${m.step ? `<button type="button" data-m="prev">Previous</button>` : ""}<button type="button" class="main" data-m="${last ? "ask" : "next"}">${last ? "Finish the interview" : "Next question"}</button><span id="count" class="soft"></span></div></div>`);
+    const [t, q, talk, prep] = MT().speaking.steps[m.step], last = m.step === MT().speaking.steps.length - 1;
+    return top("") + band(`<div class="stackv"><p class="soft">${t}. Question ${m.step + 1} of ${MT().speaking.steps.length}</p><h1 style="font-size:clamp(24px,3.4vw,34px)">${q}</h1><div class="row">${hear(q)}${prep ? `<button type="button" data-timer="${prep}">Prepare for 1 minute</button><button type="button" data-timer="${talk}">Start your 2 minutes</button>` : `<span class="soft">Speak for about ${talk} seconds.</span>`}<span class="clock" id="clock"></span></div><label class="field" for="draft">Your answer, as text<textarea id="draft" data-draft="mock-s${m.step}" rows="7" spellcheck="false">${esc(S.drafts["mock-s" + m.step])}</textarea></label><div class="row"><button type="button" data-mic hidden>${ic("mic", 22)}<span>Speak now</span></button>${m.step ? `<button type="button" data-m="prev">Previous</button>` : ""}<button type="button" class="main" data-m="${last ? "ask" : "next"}">${last ? "Finish the interview" : "Next question"}</button><span id="count" class="soft"></span></div></div>`);
   }
-  const p = MOCK[s].parts[m.part], a0 = startAt(s, m.part), a1 = startAt(s, m.part + 1), A = m.ans[s];
-  const bar = top(`<div class="parts">${MOCK[s].parts.map((x, i) => `<button type="button" data-part="${i}" aria-pressed="${i === m.part}">${s === "reading" ? "Passage" : "Part"} ${i + 1}</button>`).join("")}</div><div class="nums">${Array.from({ length: a1 - a0 }, (_, i) => a0 + i).map(i => `<button type="button" data-go="${i}" class="${String(A[i] || "").trim() ? "did" : ""}" aria-label="Go to question ${i + 1}">${i + 1}</button>`).join("")}</div>`);
-  const next = m.part < MOCK[s].parts.length - 1 ? `<button type="button" class="main" data-part="${m.part + 1}">Next ${s === "reading" ? "passage" : "part"}</button>` : "";
+  const p = MT()[s].parts[m.part], a0 = startAt(s, m.part), a1 = startAt(s, m.part + 1), A = m.ans[s];
+  const bar = top(`<div class="parts">${MT().mini ? "" : MT()[s].parts.map((x, i) => `<button type="button" data-part="${i}" aria-pressed="${i === m.part}">${s === "reading" ? "Passage" : "Part"} ${i + 1}</button>`).join("")}</div><div class="nums">${Array.from({ length: a1 - a0 }, (_, i) => a0 + i).map(i => `<button type="button" data-go="${i}" class="${String(A[i] || "").trim() ? "did" : ""}" aria-label="Go to question ${i + 1}">${i + 1}</button>`).join("")}</div>`);
+  const next = m.part < MT()[s].parts.length - 1 ? `<button type="button" class="main" data-part="${m.part + 1}">Next ${s === "reading" ? "passage" : "part"}</button>` : "";
   if (s === "listening") return bar + band(`<div class="stackv"><h1>${p.title}</h1><p>${p.intro}</p><div id="m-audio" class="stackv">${audioBox(m.part)}</div><div>${groupsHTML(s, m.part)}</div>${next}</div>`);
   return bar + band(`<div class="wide"><div class="passage fix" tabindex="0"><h1 style="font-size:28px">${p.title}</h1><p class="soft">${p.intro}</p>${passage(p)}</div><div>${groupsHTML(s, m.part)}${next}</div></div>`);
 }
 function mockClock() {
   const f = () => {
-    const c = $("#mclock"), l = Math.round((S.mock.end - Date.now()) / 1000); if (!c) return clearInterval(mtick);
+    const c = $("#mclock"), l = Math.round((S[mk].end - Date.now()) / 1000); if (!c) return clearInterval(mtick);
     if (l <= 0) { finishSection(); return show(); }
     c.textContent = fmt(l); c.classList.toggle("low", l <= 300);
   };
   mtick = setInterval(f, 500); f();
 }
-function finishSection() { stopSay(); stopClock(); stopMic(); mplay = -1; mfail = ""; const m = S.mock; payOnce("mock-" + m.stage, 40); const s = SECS[m.stage]; if (m.stage < 2) flat(s).forEach((q, i) => { const a = m.ans[s][i]; if (String(a ?? "").trim()) note(`ielts-${s}-${i}`, right(q, a)); }); didIt("#mock"); m.run = false; m.stage++; m.part = m.step = 0; save(); }
+function finishSection() { stopSay(); stopClock(); stopMic(); mplay = -1; mfail = ""; const m = S[mk]; const small = MT().mini, s = SECS[m.stage]; payOnce(small ? `mini-${m.v}-${m.stage}` : "mock-" + m.stage, small ? 10 : 40); if (m.stage < 2) flat(s).forEach((q, i) => { const a = m.ans[s][i]; if (String(a ?? "").trim()) note(`${testKey(m.v)}-${s}-${i}`, right(q, a)); }); if (!small) didIt("#mock"); m.run = false; m.stage++; m.part = m.step = 0;
+  if (small && m.stage === 2) { const n = miniScore(m); S.minis[m.v] = { d: today(), n: Math.max(n, S.minis[m.v]?.n || 0) }; didIt("#mini"); }
+  save(); }
+const miniScore = m => ["listening", "reading"].reduce((n, s) => n + flat(s).filter((q, i) => right(q, m.ans[s][i])).length, 0);
 
 /* results */
 const FB = { writing: ["Task response", "Coherence and cohesion", "Vocabulary", "Grammar"], speaking: ["Fluency and coherence", "Vocabulary", "Grammar"] };
@@ -733,21 +763,21 @@ function fbHTML(r) {
   return r.map(t => `<div class="stackv" style="margin-bottom:24px"><h3>${esc(t.title)}</h3>${t.note ? `<p>${esc(t.note)}</p>` : ""}${t.criteria.map(c => `<p><strong>${esc(c.name)}: ${esc(c.band)}.</strong> ${esc(c.comment)}</p>`).join("")}${t.tr ? `<p lang="${esc(t.lang)}" dir="auto">${esc(t.tr)}</p>` : ""}${t.corrections.map(c => `<p class="pair"><s>${esc(c.wrong)}</s><strong>${esc(c.better)}</strong><span class="small">${esc(c.why)}</span></p>`).join("")}</div>`).join("");
 }
 function markBox(s) {
-  const m = S.mock; if (m.skipped[s]) return `<p>You skipped this section.</p>`;
+  const m = S[mk]; if (m.skipped[s]) return `<p>You skipped this section.</p>`;
   return `<div class="stackv"><div class="row"><button type="button" class="main" data-m="mark-${s}" ${marking ? "disabled" : ""}>${marking === s ? "Marking. This can take a minute." : m.fb[s] ? "Mark again" : "Mark my " + s}</button><label class="field" for="own-${s}">Or set the band yourself<select id="own-${s}" data-own="${s}"><option value="">Not set</option>${Array.from({ length: 19 }, (_, i) => 9 - i / 2).map(v => `<option ${m.bands[s] === v ? "selected" : ""}>${v}</option>`).join("")}</select></label></div><p id="msg-${s}" role="status"></p>${fbHTML(m.fb[s])}${m.fb[s] ? `<p class="small soft">This is an AI estimate, not an official score.${s === "speaking" ? " Pronunciation cannot be judged from text, so it is not included." : ""}</p>` : ""}</div>`;
 }
 function glossHTML(g) { return `<h3 style="margin:20px 0 8px">Words to learn</h3><table><tbody>${g.map(x => `<tr><th>${x.w}</th><td>${tr(x)}</td><td>${hear(x.w)}</td></tr>`).join("")}</tbody></table>`; }
 function mockResults() {
-  const m = S.mock, b = allBands(), miss = SECS.filter(s => b[s] == null), row = s => { const r = s === "listening" || s === "reading"; return `<div><h3>${cap1(s)}</h3><span class="big">${b[s] ?? "–"}</span><p class="small">${m.skipped[s] ? "Skipped" : r ? rawBand(s).n + " of 40 correct" : b[s] == null ? "Not marked yet" : "Estimated band"}</p></div>`; };
-  const need = { B1: 4, B2: 5.5, C1: 7, C2: 8.5 }[S.target], rev = s => m.skipped[s] ? "" : MOCK[s].parts.map((p, i) => `<details class="review"><summary>${p.title}</summary><div class="wide" style="margin-top:14px"><div class="passage">${s === "reading" ? passage(p, true) : scriptHTML(p, true)}</div><div>${groupsHTML(s, i, true)}</div></div>${glossHTML(p.gloss)}</details>`).join("");
+  const m = S[mk], b = allBands(), miss = SECS.filter(s => b[s] == null), row = s => { const r = s === "listening" || s === "reading"; return `<div><h3>${cap1(s)}</h3><span class="big">${b[s] ?? "–"}</span><p class="small">${m.skipped[s] ? "Skipped" : r ? rawBand(s).n + " of 40 correct" : b[s] == null ? "Not marked yet" : "Estimated band"}</p></div>`; };
+  const need = { B1: 4, B2: 5.5, C1: 7, C2: 8.5 }[S.target], rev = s => m.skipped[s] ? "" : MT()[s].parts.map((p, i) => `<details class="review"><summary>${p.title}</summary><div class="wide" style="margin-top:14px"><div class="passage">${s === "reading" ? passage(p, true) : scriptHTML(p, true)}</div><div>${groupsHTML(s, i, true)}</div></div>${glossHTML(p.gloss)}</details>`).join("");
   return band(`<div class="wide"><div class="stackv">${crumb("#practice", "All practice")}<h1>Your mock exam results</h1>${b.overall != null ? `<p><span class="big" style="font-size:72px">${b.overall}</span> estimated overall band</p><p>${b.overall >= need ? `This reaches ${S.target}, the target level you chose.` : `Your target, ${S.target}, starts at about band ${need}. You need ${need - b.overall} more.`}</p>` : `<p>Your overall band appears when all four sections have a band. Still missing: ${miss.join(", ")}.</p>`}</div><div class="bands">${SECS.map(row).join("")}</div></div>`) +
-    band(`<div class="cols"><div class="card"><h2>Writing</h2>${markBox("writing")}${MOCK.writing.parts.map(w => `<details class="review"><summary>${w.title}: your answer and a model answer</summary><p>${w.q}</p>${w.chart ? chartHTML(w.chart) : ""}<h3>Your answer, ${wc(S.drafts[w.id])} words</h3><p class="tpl">${esc(S.drafts[w.id]) || "No answer."}</p><h3 style="margin-top:16px">Model answer</h3><div class="tpl passage">${words(w.model)}</div></details>`).join("")}</div>
-<div class="card"><h2>Speaking</h2>${markBox("speaking")}<details class="review"><summary>Your answers</summary>${MOCK.speaking.steps.map(([, q], i) => `<p style="margin-top:12px"><strong>${q}</strong></p><p>${esc(S.drafts["mock-s" + i]) || "No answer."}</p>`).join("")}</details><details class="review"><summary>Model answer for Part 2</summary><div class="tpl passage">${words(MOCK.speaking.model)}</div></details></div></div>`) +
+    band(`<div class="cols"><div class="card"><h2>Writing</h2>${markBox("writing")}${MT().writing.parts.map(w => `<details class="review"><summary>${w.title}: your answer and a model answer</summary><p>${w.q}</p>${w.chart ? chartHTML(w.chart) : ""}<h3>Your answer, ${wc(S.drafts[w.id])} words</h3><p class="tpl">${esc(S.drafts[w.id]) || "No answer."}</p><h3 style="margin-top:16px">Model answer</h3><div class="tpl passage">${words(w.model)}</div></details>`).join("")}</div>
+<div class="card"><h2>Speaking</h2>${markBox("speaking")}<details class="review"><summary>Your answers</summary>${MT().speaking.steps.map(([, q], i) => `<p style="margin-top:12px"><strong>${q}</strong></p><p>${esc(S.drafts["mock-s" + i]) || "No answer."}</p>`).join("")}</details><details class="review"><summary>Model answer for Part 2</summary><div class="tpl passage">${words(MT().speaking.model)}</div></details></div></div>`) +
     band(`<div class="stackv"><h2>Listening and Reading review</h2><p>Open each part to see every answer explained. Tap any word to translate it.</p><div>${rev("listening")}${rev("reading")}</div><p class="small soft">Bands are approximate, because each real test has its own conversion table. This is an original practice test, not an official IELTS paper.</p><div id="m-ask"><button type="button" data-m="askquit">Save results and close this exam</button></div></div>`);
 }
 async function markMock(s) {
   const m = S.mock, say2 = t => { const p = $("#msg-" + s); if (p) p.textContent = t; }, lang = LANGS[S.lang].split(" ")[0], code = S.lang;
-  const items = s === "writing" ? MOCK.writing.parts.map(w => ({ title: w.title, question: w.q + (w.chart ? " Data: " + JSON.stringify(w.chart) : ""), minimumWords: w.words, answer: (S.drafts[w.id] || "").slice(0, 7000) })) : [{ title: "Interview", answers: MOCK.speaking.steps.map(([part, q], i) => ({ part, question: q, answer: (S.drafts["mock-s" + i] || "").slice(0, 2500) })) }];
+  const items = s === "writing" ? MT().writing.parts.map(w => ({ title: w.title, question: w.q + (w.chart ? " Data: " + JSON.stringify(w.chart) : ""), minimumWords: w.words, answer: (S.drafts[w.id] || "").slice(0, 7000) })) : [{ title: "Interview", answers: MT().speaking.steps.map(([part, q], i) => ({ part, question: q, answer: (S.drafts["mock-s" + i] || "").slice(0, 2500) })) }];
   const size = s === "writing" ? items.map(x => wc(x.answer)) : [items[0].answers.reduce((n, a) => n + wc(a.answer), 0)];
   if (!size.some(n => n > 20)) return say2("There is not enough text to mark. If you spoke without dictation, set the band yourself.");
   marking = s; show(false);
@@ -767,27 +797,27 @@ Reply only with JSON: {"items":[{"criteria":[${FB[s].map(n => `{"name":"${n}","b
   marking = ""; if (location.hash === "#mock") { show(false); say2(err); }
 }
 function mockClick(b, d) {
-  const m = S.mock;
+  const m = S[mk];
   if (d.part) { stopClock(); m.part = +d.part; mfail = ""; save(); show(); return true; }
   if (d.go) { const q = $("#q-" + d.go); q.scrollIntoView({ block: "start" }); q.querySelector("input,select").focus({ preventScroll: true }); return true; }
   if (!d.m) return false;
   const a = d.m, ask = $("#m-ask");
-  if (a === "new") { for (const k of ["mock-w1", "mock-w2", ...MOCK.speaking.steps.map((_, i) => "mock-s" + i)]) S.drafts[k] = ""; S.mock = newMock(); save(); show(); }
+  if (a === "new") { if (mk === "mock") for (const k of ["mock-w1", "mock-w2", ...MT().speaking.steps.map((_, i) => "mock-s" + i)]) S.drafts[k] = ""; S[mk] = newMock(d.v); save(); show(); }
   else if (a === "go") { m.run = true; m.end = Date.now() + secMin(SECS[m.stage]) * 60000; m.part = m.step = 0; save(); show(); }
   else if (a === "skip") { m.skipped[SECS[m.stage]] = 1; m.stage++; save(); show(); }
   else if (a === "ask") {
-    const s = SECS[m.stage], left = s === "listening" || s === "reading" ? 40 - Object.values(m.ans[s]).filter(v => String(v).trim()).length : 0;
+    const s = SECS[m.stage], left = s === "listening" || s === "reading" ? flat(s).length - Object.values(m.ans[s]).filter(v => String(v).trim()).length : 0;
     ask.innerHTML = `<span class="row" style="flex-wrap:wrap;justify-content:end">${left ? `<span>${left} unanswered.</span>` : ""}<button type="button" class="main" data-m="end">End ${s}</button><button type="button" data-m="keep">Keep working</button></span>`; ask.querySelector("[data-m=keep]").focus();
   }
   else if (a === "keep") { ask.innerHTML = `<button type="button" data-m="ask">Finish</button>`; ask.firstChild.focus(); }
-  else if (a === "end") { stopMic().then(() => { if (S.mock.run) { finishSection(); show(); } }); }
-  else if (a === "askquit") { const done = m.stage > 3; ask.innerHTML = `<p style="margin-bottom:8px">${done ? "Your bands are kept in your history. Your answers and feedback will be deleted." : "Your answers in this mock exam will be lost."}</p><div class="row"><button type="button" class="main" data-m="quit">${done ? "Save and close" : "Cancel the exam"}</button><button type="button" data-m="noquit">Go back</button></div>`; ask.querySelector("button").focus(); }
+  else if (a === "end") { stopMic().then(() => { if (S[mk].run) { finishSection(); show(); } }); }
+  else if (a === "askquit") { const done = m.stage >= MSEC().length; ask.innerHTML = `<p style="margin-bottom:8px">${done ? "Your bands are kept in your history. Your answers and feedback will be deleted." : "Your answers in this mock exam will be lost."}</p><div class="row"><button type="button" class="main" data-m="quit">${done ? "Save and close" : "Cancel the exam"}</button><button type="button" data-m="noquit">Go back</button></div>`; ask.querySelector("button").focus(); }
   else if (a === "noquit") show(false);
-  else if (a === "quit") { const o = m.stage > 3 ? allBands() : {}; if (Object.values(o).some(v => v != null)) S.hist = [...S.hist, { d: today(), ...o }].slice(-30); S.mock = null; save(); show(); }
+  else if (a === "quit") { const o = mk === "mock" && m.stage > 3 ? allBands() : {}; if (Object.values(o).some(v => v != null)) S.hist = [...S.hist, { d: today(), v: +(m.v || 1), ...o }].slice(-30); S[mk] = null; save(); show(); }
   else if (a === "play") playPart();
   else if (a === "stop") stopSay();
   else if (a === "script") { m.script[m.part] = 1; save(); refreshAudio(); }
-  else if (a === "next" || a === "prev") stopMic().then(() => { if (!S.mock?.run) return; stopClock(); S.mock.step += a === "next" ? 1 : -1; save(); show(); if (a === "next") say([["buttery", MOCK.speaking.steps[S.mock.step][1]]]); });
+  else if (a === "next" || a === "prev") stopMic().then(() => { if (!S[mk]?.run) return; stopClock(); S[mk].step += a === "next" ? 1 : -1; save(); show(); if (a === "next") say([["buttery", MT().speaking.steps[S[mk].step][1]]]); });
   else if (a.startsWith("mark-")) markMock(a.slice(5));
   return true;
 }
@@ -897,7 +927,7 @@ function xView() {
 }
 const xMins = p => { const s = (p.blocks || p.alt.hard).reduce((n, b) => n + b.secs + (b.prep || 0), 0); return Math.max(1, Math.round(s / 60)); };
 const xHist = id => S.hist.filter(h => (h.ex || "ielts") === id);
-const histHTML = (rows, secs) => rows.length ? `<h2>Your earlier results</h2><div class="sheet"><table><thead><tr><th>Date</th>${secs.map(s => `<td>${cap2(s)}</td>`).join("")}<td>Overall</td></tr></thead><tbody>${rows.slice(-5).reverse().map(h => `<tr><th class="raw">${esc(h.d)}</th>${[...secs, "overall"].map(k => `<td>${esc(h[k] ?? "–")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+const histHTML = (rows, secs) => rows.length ? `<h2>Your earlier results</h2><div class="sheet"><table><thead><tr><th>Date</th>${secs.map(s => `<td>${cap2(s)}</td>`).join("")}<td>Overall</td></tr></thead><tbody>${rows.slice(-5).reverse().map(h => `<tr><th><span class="raw">${esc(h.d)}</span>${h.v ? `<br><span class="small soft">Test ${esc(h.v)}</span>` : ""}</th>${[...secs, "overall"].map(k => `<td>${esc(h[k] ?? "–")}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
 function xIntro() {
   const f = FULL[xid];
   return band(crumb("#practice", "All practice")) + hero(f.u, f.title, f.lead, "grad", `<button type="button" data-x="new">Start the mock exam</button>`) +
@@ -1020,7 +1050,7 @@ function xClean(x) {
     out[id] = { ...s, run: !!s.run && !!p, typing: !!s.typing, own: { writing: Number.isFinite(s.own.writing) ? s.own.writing : null, speaking: Number.isFinite(s.own.speaking) ? s.own.speaking : null } }; }
   return out;
 }
-const mockOK = m => isMap(m) && whole(m.stage, 4) && whole(m.part, 3) && whole(m.step, MOCK.speaking.steps.length - 1) && Number.isFinite(m.end) && ["ans", "played", "script", "skipped", "bands"].every(k => isMap(m[k])) && isMap(m.ans.listening) && isMap(m.ans.reading) && fbOK(m.fb) && Object.values(m.bands).every(b => b === null || Number.isFinite(b));
+const mockOK = m => isMap(m) && (m.v == null || Object.hasOwn(IELTS, m.v)) && whole(m.stage, 4) && whole(m.part, 3) && whole(m.step, MOCK.speaking.steps.length - 1) && Number.isFinite(m.end) && ["ans", "played", "script", "skipped", "bands"].every(k => isMap(m[k])) && isMap(m.ans.listening) && isMap(m.ans.reading) && fbOK(m.fb) && Object.values(m.bands).every(b => b === null || Number.isFinite(b));
 
 /* ---------- events ---------- */
 document.addEventListener("click", e => {
@@ -1076,7 +1106,7 @@ document.addEventListener("toggle", e => { const t = e.target, id = t.dataset?.x
 document.addEventListener("input", e => {
   const t = e.target, d = t.dataset;
   if (d.xa) { const o = X().ans[d.xa] ||= {}; o[d.i] = t.value; save(); }
-  else if (d.mq) { S.mock.ans[d.mq][d.i] = t.value; save(); $(`[data-go="${d.i}"]`)?.classList.toggle("did", !!t.value.trim()); }
+  else if (d.mq) { S[mk].ans[d.mq][d.i] = t.value; save(); $(`[data-go="${d.i}"]`)?.classList.toggle("did", !!t.value.trim()); }
   else if (d.quiz) { (S.ans[d.quiz] ||= {})[d.i] = t.value; save(); }
   else if (d.draft) { S.drafts[d.draft] = t.value; save(); count(); }
   else if (t.id === "w-find") { filter.q = t.value; listWords(); }

@@ -424,7 +424,7 @@ Find a quiet room and about 2 hours 45 minutes. You can also do one section a da
 Use headphones, and test your sound on a practice recording first.|استخدم سماعات، وجرّب الصوت على تسجيل تدريبي أولًا.|Mets un casque et teste d'abord le son sur un exercice.|Usa auriculares y prueba antes el sonido con una práctica.|Kulaklık kullan ve sesi önce bir alıştırmada dene.
 Put your phone away and keep paper and a pencil beside you.|أبعد هاتفك واحتفظ بورقة وقلم بجانبك.|Range ton téléphone et garde papier et crayon à portée.|Guarda el teléfono y ten papel y lápiz a mano.|Telefonunu kaldır, yanında kâğıt kalem bulundur.
 Afterwards you get your bands, every answer explained, and the hard words translated.|بعد ذلك تحصل على درجاتك وشرح كل إجابة وترجمة الكلمات الصعبة.|Ensuite, tu obtiens tes scores, chaque réponse expliquée et les mots difficiles traduits.|Después tendrás tus bandas, cada respuesta explicada y las palabras difíciles traducidas.|Sonunda puanlarını, her yanıtın açıklamasını ve zor kelimelerin çevirisini alırsın.
-Section {n} of 4|القسم {n} من 4|Section {n} sur 4|Sección {n} de 4|Bölüm {n} / 4
+Section {n} of {n}|القسم {n} من {n}|Section {n} sur {n}|Sección {n} de {n}|Bölüm {n} / {n}
 Start Listening|ابدأ الاستماع|Commencer l'écoute|Empezar la escucha|Dinlemeye başla
 Start Reading|ابدأ القراءة|Commencer la lecture|Empezar la lectura|Okumaya başla
 Start Writing|ابدأ الكتابة|Commencer l'écriture|Empezar la escritura|Yazmaya başla
@@ -707,6 +707,24 @@ Find the sentence|ابحث عن الجملة|Trouve la phrase|Encuentra la frase
 Write the words in the right order|اكتب الكلمات بالترتيب الصحيح|Écris les mots dans le bon ordre|Escribe las palabras en el orden correcto|Kelimeleri doğru sırayla yaz
 Write the words in the right order. One is not needed.|اكتب الكلمات بالترتيب الصحيح. كلمة واحدة زائدة.|Écris les mots dans le bon ordre. Un mot est en trop.|Escribe las palabras en el orden correcto. Sobra una.|Kelimeleri doğru sırayla yaz. Biri fazladır.
 {x}, {n} lessons|{x}، عدد الدروس: {n}|{x}, {n} leçons|{x}, {n} lecciones|{x}, {n} ders
+Choose a test|اختر اختبارًا|Choisis un test|Elige un examen|Bir sınav seç
+Test {n}|الاختبار {n}|Test {n}|Examen {n}|Sınav {n}
+Start Test {n}|ابدأ الاختبار {n}|Commencer le test {n}|Empezar el examen {n}|Sınav {n} başlat
+Not taken yet|لم تؤدِّه بعد|Pas encore fait|Aún sin hacer|Henüz yapılmadı
+Taken|تم أداؤه|Fait|Hecho|Yapıldı
+Last result: band {n}|آخر نتيجة: {n}|Dernier résultat : {n}|Último resultado: {n}|Son sonuç: {n}
+10-minute mini mock|اختبار مصغّر من 10 دقائق|Mini-examen de 10 minutes|Minisimulacro de 10 minutos|10 dakikalık mini deneme
+IELTS listening and reading|استماع وقراءة IELTS|Écoute et lecture IELTS|Escucha y lectura de IELTS|IELTS dinleme ve okuma
+Mini mock {n}|اختبار مصغّر {n}|Mini-examen {n}|Minisimulacro {n}|Mini deneme {n}
+Start mini mock {n}|ابدأ الاختبار المصغّر {n}|Commencer le mini-examen {n}|Empezar el minisimulacro {n}|Mini deneme {n} başlat
+Choose a mini mock|اختر اختبارًا مصغّرًا|Choisis un mini-examen|Elige un minisimulacro|Bir mini deneme seç
+One short recording and one short passage, with exam questions and a real clock.|تسجيل قصير ونصّ قصير، بأسئلة اختبار وتوقيت حقيقي.|Un court enregistrement et un court texte, avec des questions d'examen et un vrai chrono.|Una grabación corta y un texto corto, con preguntas de examen y reloj real.|Kısa bir kayıt ve kısa bir metin; sınav soruları ve gerçek süreyle.
+Listening takes 4 minutes and Reading 6. Mistakes go to your notebook. For a band score, take a full mock exam.|الاستماع 4 دقائق والقراءة 6. تُضاف الأخطاء إلى دفترك. للحصول على درجة، أدِّ اختبارًا كاملًا.|L'écoute dure 4 minutes et la lecture 6. Les erreurs vont dans ton carnet. Pour obtenir un score, fais un examen blanc complet.|La escucha dura 4 minutos y la lectura 6. Los errores van a tu cuaderno. Para obtener una banda, haz un simulacro completo.|Dinleme 4, okuma 6 dakika sürer. Hatalar defterine eklenir. Puan almak için tam deneme sınavına gir.
+One recording, 6 questions.|تسجيل واحد، 6 أسئلة.|Un enregistrement, 6 questions.|Una grabación, 6 preguntas.|Bir kayıt, 6 soru.
+It plays once. Read the questions first, then press Play.|يُشغَّل مرة واحدة. اقرأ الأسئلة أولًا ثم اضغط تشغيل.|Il passe une seule fois. Lis d'abord les questions, puis appuie sur Lecture.|Se oye una sola vez. Lee antes las preguntas y luego pulsa Reproducir.|Bir kez çalar. Önce soruları oku, sonra Oynat'a bas.
+One short passage, 6 questions.|نصّ قصير، 6 أسئلة.|Un court texte, 6 questions.|Un texto corto, 6 preguntas.|Kısa bir metin, 6 soru.
+{n}/{n} correct|{n}/{n} صحيحة|{n}/{n} bonnes réponses|{n}/{n} correctas|{n}/{n} doğru
+IELTS mini mock|اختبار IELTS المصغّر|Mini-examen IELTS|Minisimulacro IELTS|IELTS mini deneme
 `;
 const UI_SKIP = "[data-choice],[data-pair],.sent,.passage,.newword .w,.ipa,.wlist,.tw,.tpl,.raw,.q legend,.q .opt,.nsteps,.pair,.why,.say p,.chart,script,style,svg,body[data-exam] main";
 const UI_BACK = new WeakMap();

@@ -6,8 +6,8 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { createApp } from "../server.js";
 
-const src = ["vocab", "lessons", "practice", "mock"].map(n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8")).join("\n");
-const { VOCAB, TOPICS, MOCK } = new Function(src + ";return {VOCAB,TOPICS,MOCK}")();
+const src = ["vocab", "lessons", "practice", "mock", "mock2", "mock3", "mini"].map(n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8")).join("\n");
+const { VOCAB, TOPICS, IELTS } = new Function(src + ";return {VOCAB,TOPICS,IELTS}")();
 
 test("every word is complete and unique", () => {
   assert.equal(VOCAB.length, 500); assert.equal(TOPICS.length, 25);
@@ -15,15 +15,26 @@ test("every word is complete and unique", () => {
   assert.equal(new Set(VOCAB.map(v => v.w)).size, 500);
 });
 
-test("the mock exam has 40 answerable questions per section", () => {
-  for (const s of ["listening", "reading"]) {
-    const groups = MOCK[s].parts.flatMap(p => p.groups.map(g => [p, g]));
-    assert.equal(groups.reduce((n, [, g]) => n + g.qs.length, 0), 40);
-    for (const [p, g] of groups) for (const q of g.qs) {
-      const text = (p.text || p.lines.map(l => l[1])).join(" ").toLowerCase();
-      if (q.k === "sel") assert.ok(g.opts.includes(q.a), q.q);
-      if (q.k === "gap") assert.ok(q.a.some(a => text.includes(a)), q.q);
+test("every IELTS-style test has the right number of answerable questions", () => {
+  assert.equal(Object.keys(IELTS).length, 6);
+  for (const [v, M] of Object.entries(IELTS)) {
+    for (const s of ["listening", "reading"]) {
+      const groups = M[s].parts.flatMap(p => p.groups.map(g => [p, g]));
+      assert.equal(groups.reduce((n, [, g]) => n + g.qs.length, 0), M.mini ? 6 : 40, `${v} ${s}`);
+      for (const [p, g] of groups) for (const q of g.qs) {
+        const text = (p.text || p.lines.map(l => l[1])).join(" ").toLowerCase(); assert.ok(q.e, q.q);
+        if (q.k === "sel") assert.ok(g.opts.includes(q.a), q.q);
+        if (q.k === "gap") { assert.ok(q.a.some(a => text.includes(a)), q.q); assert.equal(q.q.split("______").length, 2, q.q); }
+        if (q.k === "tf") assert.ok((q.o || ["True", "False", "Not Given"]).includes(q.a), q.q);
+        if (q.k === "mc") assert.equal(new Set(q.o).size, 4, q.q);
+      }
+      for (const p of M[s].parts) for (const g of p.gloss) for (const l of ["ar", "fr", "es", "tr"]) assert.ok(g[l], g.w);
     }
+    if (M.mini) { assert.equal(M.listening.min + M.reading.min, 10); continue; }
+    M.writing.parts.forEach(w => assert.ok(w.model.split(/\s+/).length >= w.words, `${v} ${w.title}`));
+    const c = M.writing.parts[0].chart; for (const [, d] of c.series) assert.equal(d.length, c.years.length);
+    if (c.type === "bar") c.years.forEach((_, i) => assert.ok(c.series.every(x => x[1][i] <= 50)));
+    assert.equal(M.speaking.steps.length, 14); assert.equal(M.speaking.steps.filter(x => x[3]).length, 1);
   }
 });
 
@@ -58,7 +69,7 @@ test("every interface text has its four translations", () => {
 });
 
 /* ---------- the TOEFL iBT and Duolingo-style mock exams ---------- */
-const ex = new Function(["vocab", "lessons", "practice", "mock", "toefl", "det", "lesson"].map(n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8")).join("\n") +
+const ex = new Function(["vocab", "lessons", "practice", "mock", "mock2", "mock3", "mini", "toefl", "det", "lesson"].map(n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8")).join("\n") +
   ";return {FULL,SCENES,sceneSVG,blanks,choices,chipsOf,sentencesOf,scoreItem,levelOf,stagedLevel,detScore,sameText,closeness,READING,LISTENING,MOCK,VOCAB,others,alike}")();
 const routesOf = p => p.alt ? Object.values(p.alt) : [p.blocks], itemsOf = bs => bs.flatMap(b => b.items);
 const everyItem = Object.values(ex.FULL).flatMap(f => f.parts.flatMap(p => routesOf(p).flatMap(itemsOf)));
@@ -85,6 +96,8 @@ test("every task in the new mock exams can be answered", () => {
 });
 
 test("the longest option is not a clue to the answer", () => {
+  const mc = Object.values(IELTS).flatMap(M => ["listening", "reading"].flatMap(s => M[s].parts.flatMap(p => p.groups.flatMap(g => g.qs)))).filter(q => q.k === "mc");
+  assert.ok(mc.filter(q => q.o[0].length > Math.max(...q.o.slice(1).map(o => o.length))).length / mc.length <= .4);
   for (const [id, f] of Object.entries(ex.FULL)) {
     const qs = f.parts.flatMap(p => routesOf(p).flatMap(itemsOf)).flatMap(i => i.qs || []).filter(q => q.k === "mc");
     assert.ok(qs.filter(q => q.o[0].length > Math.max(...q.o.slice(1).map(o => o.length))).length / qs.length <= .4, id);
@@ -102,7 +115,7 @@ test("wrong answers never mean the same as the right one", () => {
   for (const v of ex.VOCAB) for (const l of ["ar", "fr", "es", "tr"]) { const o = ex.others(v, l, Math.random); assert.equal(o.length, 3); assert.ok(!o.some(x => ex.alike(v, x)), v.w); }
 });
 
-const P = new Function(["vocab", "lessons", "practice", "mock", "toefl", "det", "lesson", "plan"].map(n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8")).join("\n") + ";return {bank,noted,isOpen,dueMistakes,examNotes,phasesOf,planDay,daysTo,dayAfter,minutesOf,weakest,PATH,FULL,GOAL_MIN,blanks,FIXED}")();
+const P = new Function(["vocab", "lessons", "practice", "mock", "mock2", "mock3", "mini", "toefl", "det", "lesson", "plan"].map(n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8")).join("\n") + ";return {bank,noted,isOpen,dueMistakes,examNotes,phasesOf,planDay,daysTo,dayAfter,minutesOf,weakest,PATH,FULL,GOAL_MIN,blanks,FIXED}")();
 
 test("every question can come back from the mistakes notebook", () => {
   const B = P.bank(); assert.ok(B.size > 400, String(B.size));
@@ -141,10 +154,10 @@ test("the plan phases always add up to the days left", () => {
 
 // a student who does the whole plan every day they study
 function study(days, goal, skip = () => false, weak = "") {
-  const from = "2026-01-01", date = P.dayAfter(from, days), done = {}, log = []; let last;
+  const from = "2026-01-01", date = P.dayAfter(from, days), done = {}, log = []; let last, lastMini;
   for (let i = 0; i < days; i++) {
-    const now = P.dayAfter(from, i), p = P.planDay({ now, date, from, goal, progress: k => done[k] || 0, due: i ? 12 : 0, miss: i > 2 ? 4 : 0, weak, mock: { href: "#mock", on: false, last }, again: "practice-r1" }); log.push(p);
-    if (!skip(i)) for (const t of p.tasks) { if (t.k === "mock") last = now; if (t.k === "path") done[t.key] = t.key.startsWith("words-") ? Math.min(1, (done[t.key] || 0) + t.x / 4) : 1; }
+    const now = P.dayAfter(from, i), p = P.planDay({ now, date, from, goal, progress: k => done[k] || 0, due: i ? 12 : 0, miss: i > 2 ? 4 : 0, weak, mini: { on: false, last: lastMini }, mock: { href: "#mock", on: false, last }, again: "practice-r1" }); log.push(p);
+    if (!skip(i)) for (const t of p.tasks) { if (t.k === "mock") last = now; if (t.k === "mini") lastMini = now; if (t.k === "path") done[t.key] = t.key.startsWith("words-") ? Math.min(1, (done[t.key] || 0) + t.x / 4) : 1; }
   }
   return { log, left: P.PATH.flatMap(u => u.nodes).filter(k => k !== "mock" && (done[k] || 0) < 1) };
 }

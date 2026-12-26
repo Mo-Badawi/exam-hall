@@ -2,6 +2,7 @@
 
 /* ---------- every question that can come back, by id ---------- */
 let bankMap = null;
+const testKey = v => "ielts" + (v == null || +v === 1 ? "" : v); // Test 1 is the oldest, so its questions have no number
 function bank() {
   if (bankMap) return bankMap; const B = bankMap = new Map();
   const add = (id, tag, href, src, step) => B.set(id, { tag, href, src, step: (rnd = Math.random) => ({ ...step(rnd), mid: id }) });
@@ -15,9 +16,9 @@ function bank() {
   }
   for (const u of USE) u.qs.forEach((q, i) => add(`${u.id}-${i}`, u.title, "#lesson-u-" + u.id, "Use of English", rnd => fromQuiz(q, u.intro, rnd)));
   for (const [list, ear] of [[READING, false], [LISTENING, true]]) for (const x of list) x.qs.forEach((q, i) => add(`${x.id}-${i}`, ...tagOf(q, ear), x.title, plain(q, "Choose the best answer", ear ? { lines: x.lines } : { text: x.text })));
-  for (const s of ["listening", "reading"]) {
-    let n = 0; for (const p of MOCK[s].parts) for (const g of p.groups) for (const q of g.qs)
-      add(`ielts-${s}-${n++}`, ...tagOf(q, s === "listening"), "IELTS mock exam", plain(q, q.k === "mc" ? "Choose the best answer" : g.t, p.lines ? { lines: p.lines } : { text: p.text.map((t, i) => p.letters ? "ABCDEFG"[i] + ". " + t : t) }, g.opts));
+  for (const [v, M] of Object.entries(IELTS)) for (const s of ["listening", "reading"]) {
+    let n = 0; for (const p of M[s].parts) for (const g of p.groups) for (const q of g.qs)
+      add(`${testKey(v)}-${s}-${n++}`, ...tagOf(q, s === "listening"), M.mini ? "IELTS mini mock" : "IELTS mock exam", plain(q, q.k === "mc" ? "Choose the best answer" : g.t, p.lines ? { lines: p.lines } : { text: p.text.map((t, i) => p.letters ? "ABCDEFG"[i] + ". " + t : t) }, g.opts));
   }
   for (const [ex, f] of Object.entries(FULL)) for (const p of f.parts) for (const bs of p.alt ? Object.values(p.alt) : [p.blocks]) for (const it of bs.flatMap(b => b.items)) {
     const src = ex === "det" ? "Duolingo mock exam" : "TOEFL mock exam", put = (i, tag, href, step) => add(`${ex}-${it.id}-${i}`, tag, href, src, step);
@@ -89,6 +90,8 @@ function planDay(f) {
   const need = ph && nodes.length ? 10 + Math.ceil((lessons.length * 5 + nodes.filter(([k]) => !k.startsWith("words-")).reduce((n, [k]) => n + minutesOf(k), 0)) / Math.max(1, ph.reviewIn * .9)) : 0;
   const since = f.mock.last ? daysTo(f.mock.last, f.now) : 999, done = !nodes.length;
   if (f.mock.on || since >= 7 && (at === 2 || at === 3 && left > 3) || !ph && done && since >= 14 || at < 2 && ph && done && since >= 7) tasks.push({ h: f.mock.href, k: "mock", x: 1, m: 30 });
+  // a mini mock once a week, before the weekly full exams begin
+  if (f.mini && !tasks.some(t => t.k === "mock") && (f.mini.on || ph && at === 1 && (!f.mini.last || daysTo(f.mini.last, f.now) >= 7))) tasks.push({ h: "#mini", k: "mini", x: 1, m: 10 });
   // the last phase is for review, with one unfinished lesson or two unit reviews a day at most
   const late = at === 3; if (!late || !done) {
     const max = Math.min(Math.max(budget, need), budget * 1.5), words = late && left < 3 ? [] : lessons.slice(); if (late && left < 3) other = other.filter(k => k.startsWith("review-")); let turn = Math.abs(daysTo("2026-01-01", f.now)) % 2, added = 0;
