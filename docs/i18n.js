@@ -68,11 +68,8 @@ Earn {n} XP|اجمع {n} نقطة|Gagne {n} XP|Gana {n} XP|{n} XP kazan
 Finish 2 lessons|أكمل درسين|Termine 2 leçons|Termina 2 lecciones|2 ders bitir
 Practise 15 words|تدرّب على 15 كلمة|Révise 15 mots|Practica 15 palabras|15 kelime çalış
 Done|تم|Fait|Hecho|Tamam
-{n} days to {x}|{n} يومًا حتى {x}|{n} jours avant {x}|{n} días para {x}|{x} için {n} gün
-days to {x}|يوم حتى {x}|jours avant {x}|días para {x}|gün kaldı: {x}
 days until {x}|يوم حتى {x}|jours avant {x}|días para {x}|gün kaldı: {x}
 day until {x}|يوم حتى {x}|jour avant {x}|día para {x}|gün kaldı: {x}
-See your study plan|اعرض خطة دراستك|Voir ton plan d'étude|Ver tu plan de estudio|Çalışma planını gör
 Set the date to get a study plan.|حدّد التاريخ لتحصل على خطة دراسة.|Indique la date pour obtenir un plan d'étude.|Pon la fecha para tener un plan de estudio.|Çalışma planı için tarihi gir.
 Set exam date|حدّد تاريخ الاختبار|Choisir la date|Poner la fecha|Sınav tarihini gir
 Your level: {x}|مستواك: {x}|Ton niveau : {x}|Tu nivel: {x}|Seviyen: {x}
@@ -324,10 +321,6 @@ Timed practice, {x}|تدريب بتوقيت، {x}|Entraînement chronométré, {
 Final review, {x}|المراجعة النهائية، {x}|Révision finale, {x}|Repaso final, {x}|Son tekrar, {x}
 {n} day|{n} يوم|{n} jour|{n} día|{n} gün
 {n} days|{n} يومًا|{n} jours|{n} días|{n} gün
-Two lessons on the path every day.|درسان من المسار كل يوم.|Deux leçons du parcours chaque jour.|Dos lecciones del camino cada día.|Her gün yoldan iki ders.
-One skill a week, with its practice sets.|مهارة كل أسبوع مع تدريباتها.|Une compétence par semaine, avec ses exercices.|Una destreza por semana, con sus prácticas.|Haftada bir beceri ve alıştırmaları.
-One full official practice test each week. Study every mistake.|اختبار رسمي كامل كل أسبوع. ادرس كل خطأ.|Un test blanc officiel par semaine. Étudie chaque erreur.|Una prueba oficial completa por semana. Estudia cada error.|Her hafta tam bir resmî deneme. Her hatayı incele.
-Only review: flashcards, your errors and good sleep.|مراجعة فقط: البطاقات وأخطاؤك ونوم جيد.|Révisions seulement : cartes, erreurs et bon sommeil.|Solo repaso: tarjetas, tus errores y dormir bien.|Yalnızca tekrar: kartlar, hataların ve iyi uyku.
 More to explore|المزيد لاستكشافه|À explorer aussi|Más para explorar|Keşfedilecek daha çok şey
 Writing and speaking tasks|مهام الكتابة والمحادثة|Tâches d'écriture et d'oral|Tareas de escritura y habla|Yazma ve konuşma görevleri
 Four step-by-step methods|أربع طرق خطوة بخطوة|Quatre méthodes pas à pas|Cuatro métodos paso a paso|Dört adım adım yöntem
@@ -653,6 +646,67 @@ Review your answers|راجع إجاباتك|Revois tes réponses|Repasa tus resp
 Overall|الكلية|Global|Global|Genel
 Date|التاريخ|Date|Fecha|Tarih
 Your earlier results|نتائجك السابقة|Tes résultats précédents|Tus resultados anteriores|Önceki sonuçların
+Today's plan|خطة اليوم|Plan du jour|Plan de hoy|Bugünün planı
+{n} day left|بقي {n} يوم|encore {n} jour|queda {n} día|{n} gün kaldı
+{n} days left|بقي {n} يومًا|encore {n} jours|quedan {n} días|{n} gün kaldı
+About {n} minutes to go.|بقي نحو {n} دقيقة.|Encore {n} minutes environ.|Quedan unos {n} minutos.|Yaklaşık {n} dakika kaldı.
+All done for today!|أنهيت خطة اليوم!|Tout est fait pour aujourd'hui !|¡Todo hecho por hoy!|Bugünlük hepsi tamam!
+You earned 20 extra XP.|ربحت 20 نقطة XP إضافية.|Tu as gagné 20 XP de plus.|Ganaste 20 XP extra.|20 XP ek puan kazandın.
+Choose your next exam date|اختر تاريخ اختبارك القادم|Choisis ta prochaine date d'examen|Elige tu próxima fecha de examen|Bir sonraki sınav tarihini seç
+to plan every day until the exam.|لتخطيط كل يوم حتى الاختبار.|pour planifier chaque jour jusqu'à l'examen.|para planificar cada día hasta el examen.|ve sınava kadar her günü planla.
+Your exam is today!|اختبارك اليوم!|Ton examen est aujourd'hui !|¡Tu examen es hoy!|Sınavın bugün!
+Eat well, arrive early and trust your work.|كُل جيدًا، واحضر مبكرًا، وثق بعملك.|Mange bien, arrive en avance et fais-toi confiance.|Come bien, llega temprano y confía en tu trabajo.|İyi beslen, erken git ve emeğine güven.
+Words you are about to forget|كلمات توشك أن تنساها|Des mots que tu vas bientôt oublier|Palabras que estás a punto de olvidar|Unutmak üzere olduğun kelimeler
+Fix {n} mistake|صحّح الأخطاء ({n})|Corriger {n} erreur|Corregir {n} error|{n} hatayı düzelt
+Fix {n} mistakes|صحّح الأخطاء ({n})|Corriger {n} erreurs|Corregir {n} errores|{n} hatayı düzelt
+Fix your mistakes|صحّح أخطاءك|Corrige tes erreurs|Corrige tus errores|Hatalarını düzelt
+From your mistakes notebook|من دفتر أخطائك|De ton carnet d'erreurs|De tu cuaderno de errores|Hata defterinden
+Mock exam|اختبار تجريبي|Examen blanc|Examen de prueba|Deneme sınavı
+One section today|قسم واحد اليوم|Une section aujourd'hui|Una sección hoy|Bugün bir bölüm
+Your weakest skill|أضعف مهاراتك|Ta compétence la plus faible|Tu destreza más débil|En zayıf becerin
+Now|الآن|Maintenant|Ahora|Şimdi
+You are on time. Follow today's plan each day and you will finish the path before the exam.|أنت في الموعد. اتبع خطة كل يوم وستُنهي المسار قبل الاختبار.|Tu es dans les temps. Suis le plan chaque jour et tu finiras le parcours avant l'examen.|Vas a tiempo. Sigue el plan cada día y terminarás el camino antes del examen.|Zamanın yeterli. Her gün planı izlersen yolu sınavdan önce bitirirsin.
+To finish the whole path in time you need about {n} minutes a day. Your goal is about {n}. Choose a bigger goal in Settings, or skip topics you know.|لإنهاء المسار كله في الوقت تحتاج إلى نحو {n} دقيقة يوميًا. هدفك نحو {n}. اختر هدفًا أكبر في الإعدادات، أو تجاوز المواضيع التي تعرفها.|Pour finir tout le parcours à temps, il te faut environ {n} minutes par jour. Ton objectif est d'environ {n}. Choisis un objectif plus grand dans les réglages, ou passe les thèmes que tu connais.|Para terminar todo el camino a tiempo necesitas unos {n} minutos al día. Tu meta es de unos {n}. Elige una meta mayor en Ajustes o salta los temas que ya sabes.|Tüm yolu zamanında bitirmek için günde yaklaşık {n} dakika gerekir. Hedefin yaklaşık {n}. Ayarlardan daha büyük bir hedef seç ya da bildiğin konuları atla.
+The path: words, grammar and first exam tasks.|المسار: كلمات وقواعد وأول مهام الاختبار.|Le parcours : mots, grammaire et premières tâches d'examen.|El camino: palabras, gramática y primeras tareas de examen.|Yol: kelimeler, dil bilgisi ve ilk sınav görevleri.
+More practice sets, with extra work on your weakest skill.|تدريبات أكثر، مع عمل إضافي على أضعف مهاراتك.|Plus d'exercices, surtout sur ta compétence la plus faible.|Más prácticas, sobre todo en tu destreza más débil.|Daha çok alıştırma, özellikle en zayıf becerinde.
+A mock exam every week. Study every mistake.|اختبار تجريبي كل أسبوع. ادرس كل خطأ.|Un examen blanc par semaine. Étudie chaque erreur.|Un examen de prueba por semana. Estudia cada error.|Her hafta bir deneme sınavı. Her hatayı incele.
+Only review: flashcards, your mistakes and good sleep.|مراجعة فقط: البطاقات وأخطاؤك ونوم جيد.|Révisions seulement : cartes, erreurs et bon sommeil.|Solo repaso: tarjetas, tus errores y dormir bien.|Yalnızca tekrar: kartlar, hataların ve iyi uyku.
+Mistakes notebook|دفتر الأخطاء|Carnet d'erreurs|Cuaderno de errores|Hata defteri
+Every wrong answer comes back until you get it right three times.|كل إجابة خاطئة تعود حتى تجيب عنها صحيحًا ثلاث مرات.|Chaque erreur revient jusqu'à trois bonnes réponses.|Cada error vuelve hasta que aciertes tres veces.|Her yanlış, üç kez doğru yapana kadar geri gelir.
+Wrong answers from lessons, practice and mock exams are kept here, so that you can fix them.|تُحفظ هنا الإجابات الخاطئة من الدروس والتدريبات والاختبارات التجريبية لتصحّحها.|Les erreurs des leçons, des exercices et des examens blancs sont gardées ici pour que tu les corriges.|Aquí se guardan los errores de lecciones, prácticas y exámenes de prueba para que los corrijas.|Derslerdeki, alıştırmalardaki ve denemelerdeki yanlışlar düzeltmen için burada tutulur.
+{n} mistake ready to fix|أخطاء جاهزة للتصحيح: {n}|{n} erreur à corriger|{n} error para corregir|Düzeltilecek hata: {n}
+{n} mistakes ready to fix|أخطاء جاهزة للتصحيح: {n}|{n} erreurs à corriger|{n} errores para corregir|Düzeltilecek hata: {n}
+Every wrong answer comes back until you know it|كل إجابة خاطئة تعود حتى تتقنها|Chaque erreur revient jusqu'à ce que tu saches|Cada error vuelve hasta que lo sepas|Her yanlış, öğrenene kadar geri gelir
+Fix what you got wrong|صحّح ما أخطأت فيه|Corrige ce que tu as raté|Corrige lo que fallaste|Yanlış yaptıklarını düzelt
+to fix|للتصحيح|à corriger|por corregir|düzeltilecek
+ready today|جاهزة اليوم|prêtes aujourd'hui|listos hoy|bugün hazır
+fixed for good|صُحّحت نهائيًا|corrigées pour de bon|corregidos del todo|tamamen düzeldi
+Where you lose points|أين تخسر النقاط|Où tu perds des points|Dónde pierdes puntos|Puan kaybettiğin yerler
+The longest bar is the best thing to study next.|أطول شريط هو أفضل ما تدرسه الآن.|La plus longue barre est la meilleure chose à étudier ensuite.|La barra más larga es lo mejor para estudiar ahora.|En uzun çubuk, sırada çalışman gereken konudur.
+Study this|ادرس هذا|Étudier ce point|Estudiar esto|Bunu çalış
+Reading questions|أسئلة القراءة|Questions de lecture|Preguntas de lectura|Okuma soruları
+True, False, Not Given|صحيح، خطأ، غير مذكور|Vrai, faux, non précisé|Verdadero, falso, no se dice|Doğru, yanlış, verilmemiş
+Missing letters|الحروف الناقصة|Lettres manquantes|Letras que faltan|Eksik harfler
+Word choice|اختيار الكلمة|Choix du mot|Elección de palabras|Kelime seçimi
+Real and invented words|كلمات حقيقية ومخترعة|Mots réels et inventés|Palabras reales e inventadas|Gerçek ve uydurma kelimeler
+Sentence building|بناء الجملة|Construction de phrases|Construcción de frases|Cümle kurma
+Dictation|الإملاء|Dictée|Dictado|Dikte
+IELTS mock exam|اختبار IELTS التجريبي|Examen blanc IELTS|Examen de prueba IELTS|IELTS deneme sınavı
+TOEFL mock exam|اختبار TOEFL التجريبي|Examen blanc TOEFL|Examen de prueba TOEFL|TOEFL deneme sınavı
+Duolingo mock exam|اختبار Duolingo التجريبي|Examen blanc Duolingo|Examen de prueba Duolingo|Duolingo deneme sınavı
+Wrong once|خطأ مرة واحدة|Ratée une fois|Fallada una vez|Bir kez yanlış
+Wrong {n} times|خطأ، عدد المرات: {n}|Ratée {n} fois|Fallada {n} veces|{n} kez yanlış
+Ready today|جاهز اليوم|Prête aujourd'hui|Lista hoy|Bugün hazır
+Back in {n} day|يعود بعد {n} يوم|Revient dans {n} jour|Vuelve en {n} día|{n} gün sonra gelir
+Back in {n} days|يعود بعد {n} أيام|Revient dans {n} jours|Vuelve en {n} días|{n} gün sonra gelir
+Show the text|أظهر النص|Voir le texte|Ver el texto|Metni göster
+Write the complete word|اكتب الكلمة كاملة|Écris le mot complet|Escribe la palabra completa|Kelimenin tamamını yaz
+Choose the best word|اختر أفضل كلمة|Choisis le meilleur mot|Elige la mejor palabra|En iyi kelimeyi seç
+Is this a real English word?|هل هذه كلمة إنجليزية حقيقية؟|Est-ce un vrai mot anglais ?|¿Es una palabra inglesa real?|Bu gerçek bir İngilizce kelime mi?
+Find the sentence|ابحث عن الجملة|Trouve la phrase|Encuentra la frase|Cümleyi bul
+Write the words in the right order|اكتب الكلمات بالترتيب الصحيح|Écris les mots dans le bon ordre|Escribe las palabras en el orden correcto|Kelimeleri doğru sırayla yaz
+Write the words in the right order. One is not needed.|اكتب الكلمات بالترتيب الصحيح. كلمة واحدة زائدة.|Écris les mots dans le bon ordre. Un mot est en trop.|Escribe las palabras en el orden correcto. Sobra una.|Kelimeleri doğru sırayla yaz. Biri fazladır.
+{x}, {n} lessons|{x}، عدد الدروس: {n}|{x}, {n} leçons|{x}, {n} lecciones|{x}, {n} ders
 `;
 const UI_SKIP = "[data-choice],[data-pair],.sent,.passage,.newword .w,.ipa,.wlist,.tw,.tpl,.raw,.q legend,.q .opt,.nsteps,.pair,.why,.say p,.chart,script,style,svg,body[data-exam] main";
 const UI_BACK = new WeakMap();

@@ -63,9 +63,9 @@ function wordLesson(words, lang, isNew, rnd = Math.random) {
 const reviewLesson = (words, lang, rnd = Math.random) => { const w = mixed(words, rnd).slice(0, 10), m = pairable(w).slice(0, 5), s = w.map((v, i) => i % 5 === 4 ? STEP.meaning(v, lang, rnd) : drill(v, i, lang, rnd)); s.splice(5, 0, STEP.match(m, lang, rnd)); return s; };
 const fromQuiz = (q, ask, rnd = Math.random) => q.k === "gap" ? { k: "type", ask, q: q.q, ok: q.a, a: q.a[0], e: q.e } : { k: "pick", ask, q: q.q, a: q.o[0], o: mixed(q.o, rnd), e: q.e };
 function grammarLesson(g, rnd = Math.random) {
-  return [{ k: "rule", g }, ...g.qs.map(([q, o, e]) => fromQuiz({ k: "mc", q, o, e }, "Choose the best answer", rnd)).toSpliced(1, 0, { k: "pick", ask: "Which sentence is correct?", a: g.right, o: mixed([g.right, g.wrong], rnd), e: g.rule[0] })];
+  return [{ k: "rule", g }, ...g.qs.map(([q, o, e], i) => ({ ...fromQuiz({ k: "mc", q, o, e }, "Choose the best answer", rnd), mid: `g-${g.id}-${i}` })).toSpliced(1, 0, { mid: `g-${g.id}-x`, k: "pick", ask: "Which sentence is correct?", a: g.right, o: mixed([g.right, g.wrong], rnd), e: g.rule[0] })];
 }
-const useLesson = (u, rnd = Math.random) => u.qs.map(q => fromQuiz(q, u.intro, rnd));
+const useLesson = (u, rnd = Math.random) => u.qs.map((q, i) => ({ ...fromQuiz(q, u.intro, rnd), mid: `${u.id}-${i}` }));
 const levelLesson = (rnd = Math.random) => LEVELTEST.map(([lv, q]) => ({ ...fromQuiz(q, "Choose the best answer", rnd), lv }));
 // a level counts when at least 70% of its questions are right, and so are the levels below it
 function levelFrom(results) {

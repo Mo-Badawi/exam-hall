@@ -4,17 +4,19 @@
 
 # Exam Hall English
 
-A free, friendly course for English proficiency exams, with a learning path of short lessons, translated vocabulary and three full timed mock exams.
+A free, friendly course for English proficiency exams, with a learning path of short lessons, translated vocabulary, a daily plan built from your exam date and three full timed mock exams.
 
 **[Open the app](https://mo-badawi.github.io/exam-hall/)**
 
-<img src=".github/images/path.png" width="820" alt="The learning path, with a streak, daily quests and an exam countdown">
+<img src=".github/images/path.png" width="820" alt="Today's plan and the learning path, with a streak and daily quests">
 
 </div>
 
 ## Features
 
 - **Learning path:** 13 units and 78 steps, with one question at a time and an explanation after every answer
+- **Today's plan:** a short list for each day, made from your exam date, daily goal, weakest skill and what you have finished. Miss a day and the next one adjusts
+- **Mistakes notebook:** every wrong answer from lessons, practice sets and mock exams comes back until you get it right three times, on different days. It also shows where you lose the most points
 - **Vocabulary:** 500 exam words with pronunciation, examples and translations in Arabic, French, Spanish and Turkish, plus flashcards with spaced review
 - **Grammar and skills:** 14 grammar units and 4 step-by-step guides for reading, listening, writing and speaking
 - **Practice:** 10 sets for reading, listening and use of English, with explained answers
@@ -33,9 +35,9 @@ A free, friendly course for English proficiency exams, with a learning path of s
 | :---: | :---: | :---: |
 | <img src=".github/images/phone-path.png" width="240" alt="Learning path on a phone"> | <img src=".github/images/phone-lesson.png" width="240" alt="A lesson question with its explanation"> | <img src=".github/images/phone-words.png" width="240" alt="Word list in dark mode"> |
 
-| Your profile | Your settings |
-| :---: | :---: |
-| <img src=".github/images/phone-profile.png" width="240" alt="Profile with a name, goal, streak and quests"> | <img src=".github/images/phone-settings.png" width="240" alt="Settings for language, appearance and sound"> |
+| Your mistakes | Your profile | Your settings |
+| :---: | :---: | :---: |
+| <img src=".github/images/phone-mistakes.png" width="240" alt="Mistakes notebook, with the topics that cost the most points"> | <img src=".github/images/phone-profile.png" width="240" alt="Profile with a name, goal, streak and quests"> | <img src=".github/images/phone-settings.png" width="240" alt="Settings for language, appearance and sound"> |
 
 <img src=".github/images/mock-exam.png" width="820" alt="A reading task in the TOEFL iBT mock exam, with its clock">
 
@@ -82,6 +84,7 @@ The app is plain HTML, CSS and JavaScript, with no build step.
 | `docs/vocab.js`, `lessons.js`, `practice.js` | Course content |
 | `docs/mock.js`, `toefl.js`, `det.js` | The three mock exams |
 | `docs/lesson.js` | The path, and how each lesson is built |
+| `docs/plan.js` | The daily plan and the mistakes notebook |
 | `docs/app.js`, `app.css`, `art.js` | The app, its design, and its original artwork |
 | `docs/i18n.js` | The app language: one line per text, `English\|Arabic\|French\|Spanish\|Turkish` |
 | `docs/sw.js`, `app.webmanifest` | Offline use and installing on a phone |

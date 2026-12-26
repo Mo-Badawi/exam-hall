@@ -101,3 +101,65 @@ test("scores run from the lowest to the highest", () => {
 test("wrong answers never mean the same as the right one", () => {
   for (const v of ex.VOCAB) for (const l of ["ar", "fr", "es", "tr"]) { const o = ex.others(v, l, Math.random); assert.equal(o.length, 3); assert.ok(!o.some(x => ex.alike(v, x)), v.w); }
 });
+
+const P = new Function(["vocab", "lessons", "practice", "mock", "toefl", "det", "lesson", "plan"].map(n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8")).join("\n") + ";return {bank,noted,isOpen,dueMistakes,examNotes,phasesOf,planDay,daysTo,dayAfter,minutesOf,weakest,PATH,FULL,GOAL_MIN,blanks,FIXED}")();
+
+test("every question can come back from the mistakes notebook", () => {
+  const B = P.bank(); assert.ok(B.size > 400, String(B.size));
+  for (const [id, q] of B) {
+    const s = q.step(); assert.equal(s.mid, id); assert.ok(q.tag && q.src && /^#[a-z0-9-]+$/.test(q.href), id);
+    if (s.k === "pick") { assert.ok(s.o.includes(s.a), id); assert.equal(new Set(s.o).size, s.o.length, id); assert.ok(s.o.length >= 2 && s.o.every(Boolean), id); assert.ok(s.q || s.word || s.ask, id); }
+    else { assert.equal(s.k, "type", id); assert.ok(s.ok.length && s.ok.every(Boolean) && s.a, id); assert.ok(s.q || s.say, id); }
+    assert.doesNotMatch(s.q || "", /[[\]{}|]/, id);
+  }
+});
+
+test("a mistake leaves the notebook after three right answers on different days", () => {
+  let m = P.noted(undefined, true, "2026-03-01", 1); assert.equal(m, undefined);
+  m = P.noted(m, false, "2026-03-01", 1); assert.deepEqual(m, { n: 1, b: 0, d: "2026-03-01", t: 1 });
+  m = P.noted(m, true, "2026-03-01", 2); assert.equal(m.d, "2026-03-03"); assert.equal(P.noted(m, true, "2026-03-01", 3), m, "a second try on one day does not count");
+  m = P.noted(m, true, "2026-03-03", 4); assert.equal(m.d, "2026-03-10"); assert.ok(P.isOpen(m));
+  const fixed = P.noted(m, true, "2026-03-10", 5); assert.ok(!P.isOpen(fixed)); assert.deepEqual(P.dueMistakes({ a: fixed, b: m }, "2026-04-01"), ["b"]);
+  const again = P.noted(m, false, "2026-03-10", 5); assert.deepEqual([again.n, again.b], [2, 0]);
+});
+
+test("mock exams put answered questions in the notebook, not empty ones", () => {
+  for (const [ex, f] of Object.entries(P.FULL)) {
+    const items = f.parts.flatMap(p => (p.blocks || Object.values(p.alt).flat()).flatMap(b => b.items));
+    assert.deepEqual(P.examNotes(ex, items, () => undefined), []);
+    const wrong = P.examNotes(ex, items, it => it.qs ? it.qs.map(() => "zz") : it.k === "ctw" || it.k === "drop" ? Array(30).fill("zz").slice(0, (it.t.match(/[[{]/g) || []).length) : it.k === "build" ? ["zz"] : "zz");
+    assert.ok(wrong.length > 40, ex); for (const [id, ok] of wrong) { assert.ok(P.bank().has(id), id); assert.equal(ok, false, id); }
+  }
+});
+
+test("the plan phases always add up to the days left", () => {
+  for (let n = 1; n <= 400; n++) for (const g of [0, 1, n >> 1, n - 1]) {
+    const f = P.phasesOf("2026-01-01", P.dayAfter("2026-01-01", n), P.dayAfter("2026-01-01", g));
+    assert.equal(f.list.reduce((s, p) => s + p.days, 0), n); assert.ok(f.list.every(p => p.days >= 0)); assert.ok(f.list[f.at].days > 0, `${n} ${g}`);
+  }
+});
+
+// a student who does the whole plan every day they study
+function study(days, goal, skip = () => false, weak = "") {
+  const from = "2026-01-01", date = P.dayAfter(from, days), done = {}, log = []; let last;
+  for (let i = 0; i < days; i++) {
+    const now = P.dayAfter(from, i), p = P.planDay({ now, date, from, goal, progress: k => done[k] || 0, due: i ? 12 : 0, miss: i > 2 ? 4 : 0, weak, mock: { href: "#mock", on: false, last }, again: "practice-r1" }); log.push(p);
+    if (!skip(i)) for (const t of p.tasks) { if (t.k === "mock") last = now; if (t.k === "path") done[t.key] = t.key.startsWith("words-") ? Math.min(1, (done[t.key] || 0) + t.x / 4) : 1; }
+  }
+  return { log, left: P.PATH.flatMap(u => u.nodes).filter(k => k !== "mock" && (done[k] || 0) < 1) };
+}
+test("the daily plan is never empty or too long, and finishes the path in time", () => {
+  for (const goal of [20, 50, 80, 120]) for (const days of [1, 2, 5, 14, 60, 150]) {
+    const { log } = study(days, goal); log.forEach((p, i) => { const m = p.tasks.reduce((n, t) => n + t.m, 0); assert.ok(p.tasks.length >= 1, `${goal} ${days} ${i}`); assert.ok(m <= P.GOAL_MIN[goal] * 1.5 + 45, `${goal} ${days} ${i}: ${m}`); assert.equal(new Set(p.tasks.map(t => t.h)).size, p.tasks.length); });
+  }
+  for (const goal of [20, 50, 80, 120]) for (let days = 20; days <= 260; days += 6) { const s = study(days, goal); if (s.log[0].need <= P.GOAL_MIN[goal] * 1.5) assert.deepEqual(s.left, [], `${goal} ${days}: "on time" must be true`); }
+  assert.deepEqual(study(90, 80, i => i % 7 === 6).left, [], "one free day a week");
+  const s = study(60, 80, () => false, "listening"), mocks = s.log.map((p, i) => p.tasks.some(t => t.k === "mock") ? i : -1).filter(i => i >= 0);
+  assert.ok(mocks.length >= 2 && mocks.every((x, i) => !i || x - mocks[i - 1] >= 7), mocks.join()); assert.ok(s.log.slice(0, 3).some(p => p.tasks.some(t => t.weak)));
+});
+
+test("the plan works without a date, on the exam day and after it", () => {
+  const f = { now: "2026-05-01", from: "2026-05-01", goal: 50, progress: () => 0, due: 0, miss: 0, weak: "", mock: { href: "#mock", on: false } };
+  assert.ok(P.planDay({ ...f, date: "" }).tasks.length >= 2); assert.deepEqual(P.planDay({ ...f, date: "2026-05-01" }).tasks, []); assert.deepEqual(P.planDay({ ...f, date: "2026-04-01" }).tasks, []);
+  assert.ok(P.planDay({ ...f, date: "", progress: () => 1 }).tasks.length >= 2);
+});

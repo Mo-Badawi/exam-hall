@@ -236,3 +236,9 @@ details table{display:block;overflow-x:auto;max-width:100%}details th,details td
 [dir=rtl] #pop{inset:auto auto 20px 20px}
 [dir=rtl] body[data-exam] main{direction:ltr;text-align:left}
 @media(max-width:899px){[dir=rtl] #pop{inset:auto 12px 86px}[dir=rtl] :is([data-full],[data-exam]) #pop{bottom:12px}}
+
+/* ---------- today's plan and the mistakes notebook ---------- */
+.today{margin-bottom:26px;gap:10px}.today ol{list-style:none;padding:0;display:grid;gap:8px;max-width:none}.today li{margin:0}.today li a{display:flex;align-items:center;gap:14px;padding:10px 12px;border:2px solid var(--line);border-radius:16px;color:var(--ink);text-decoration:none}.today li a:hover{background:var(--sub)}
+.today .badge{width:44px;height:44px;border-radius:14px;--c:var(--lock);--cs:var(--lockS);color:var(--soft)}.today .now a{border-color:var(--blueL);background:var(--blueB)}.today .now .badge{--c:var(--green);--cs:var(--greenS);color:var(--on)}.today .ok .badge{--c:var(--greenB);--cs:transparent;color:var(--greenT)}.today .ok b{color:var(--soft)}
+.today .tt{display:grid;flex:1;line-height:1.3}.today .pill{white-space:nowrap;text-decoration:none}.phase .past{opacity:.75}
+.miss summary .mt{display:grid;gap:7px;flex:1;max-width:420px}.miss summary .meter{display:block;--c:var(--red);flex:none}.miss summary .n{margin-inline-start:auto}
