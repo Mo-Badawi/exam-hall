@@ -200,3 +200,19 @@ test("shadowing talks are complete, and speech is compared fairly", () => {
   assert.equal(h("I can see their point", "um I can I can see there point yes"), "11111"); assert.equal(heardOf("cook every day", "day every cook").filter(Boolean).length, 1);
   assert.ok(isClear([1, 1, 1, 1, 0])); assert.ok(!isClear([1, 1, 1, 0]));
 });
+
+test("the scholarship hub keeps only good data and gives the right advice", () => {
+  const H = new Function(readFileSync(new URL("../docs/hub.js", import.meta.url), "utf8") + ";return {PROGRAMMES,PAPERS,TOPSCORE,webLink,hubClean,hubAll,hubMerge,hubSort,hubScore,hubExam,hubIcs}")();
+  const { EXAMS } = new Function(readFileSync(new URL("../docs/lessons.js", import.meta.url), "utf8") + ";return {EXAMS}")();
+  assert.deepEqual(Object.keys(H.TOPSCORE).sort(), EXAMS.map(e => e.id).sort());
+  for (const p of H.PROGRAMMES) { assert.ok(p.name && p.place && p.what && p.when, p.id); assert.ok(p.url.startsWith("https://") && H.webLink(p.url), p.url); }
+  assert.equal(H.webLink("javascript:alert(1)"), ""); assert.equal(H.webLink("data:text/html,x"), ""); assert.equal(H.webLink(" www.daad.de/a "), "https://www.daad.de/a"); assert.equal(H.webLink("hello"), "");
+  const x = H.hubClean({ t: 1, name: " A ", due: "2027-02-30", exam: "constructor", need: "6.5", url: "javascript:1", stage: "zz", papers: { cv: true, evil: 1 }, extra: 1 });
+  assert.deepEqual(x, { t: 1, name: "A", place: "", due: "", exam: "ielts", need: 6.5, url: "", note: "", stage: "plan", papers: { cv: 1 } });
+  assert.equal(H.hubClean({ t: 1, name: "" }), null); assert.equal(H.hubClean({ name: "x" }), null); assert.equal(H.hubClean({ t: 1, name: "x", need: 10 }).need, 0); assert.deepEqual(Object.keys(H.hubAll({ s1: x, "__bad": x, s2: null })), ["s1"]); assert.deepEqual(H.hubAll([1]), {});
+  const gone = H.hubMerge({ s1: x }, { s1: { gone: 1, t: 2 } }); assert.ok(gone.s1.gone); assert.ok(H.hubMerge(gone, { s1: x }).s1.gone); assert.equal(H.hubSort(gone).length, 0);
+  const mk = (name, due, stage) => ({ ...x, name, due, stage }); assert.deepEqual(H.hubSort({ a: mk("a", "", "plan"), b: mk("b", "2027-05-01", "plan"), c: mk("c", "2027-01-01", "sent"), d: mk("d", "2027-02-01", "plan") }).map(e => e[0]), ["d", "b", "a", "c"]); assert.deepEqual(H.hubSort({ a: mk("a", "", "plan"), b: mk("b", "2027-05-01", "plan"), d: mk("d", "2027-02-01", "plan") }, "2027-03-01").map(e => e[0]), ["b", "a", "d"]);
+  const s = (exam, need, last) => H.hubScore({ exam, need }, last); assert.equal(s("ielts", 0, 6).k, "none"); assert.equal(s("toefl", 90, 5).k, "old"); assert.equal(s("pte", 60).k, "other"); assert.equal(s("ielts", 7, null).k, "untested"); assert.equal(s("ielts", 6.5, 6.5).k, "ready"); assert.deepEqual(s("ielts", 7, 6.5), { k: "near", last: 6.5, gap: .5 });
+  const e = (due, date, p = {}) => H.hubExam({ due, papers: p }, date, "2027-01-01"); assert.deepEqual([e("2027-03-01", "2027-03-02"), e("2027-03-01", "2027-02-20"), e("2027-03-01", "2027-02-01"), e("2027-03-01", ""), e("2026-12-01", ""), e("2027-03-01", "", { english: 1 })], ["late", "tight", "ok", "unset", "none", "done"]);
+  const c = H.hubIcs("s1", { name: "Fonds, d'études; é".repeat(9), due: "2027-12-31", url: "https://a.org/" }, "20270101T000000Z"); assert.match(c, /DTSTART;VALUE=DATE:20271231\r\nDTEND;VALUE=DATE:20280101/); assert.ok(c.split("\r\n").every(l => Buffer.byteLength(l) <= 75)); assert.equal(c.split("BEGIN:VALARM").length, 3);
+});

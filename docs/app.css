@@ -250,3 +250,10 @@ button.tile{font:inherit;font-weight:600;text-align:start;text-transform:none;le
 .ps{display:inline-block;width:4px;height:.85em;border-radius:9px;background:var(--blue);vertical-align:-.08em;margin-inline:3px}
 .sw{border-radius:8px;padding:1px 2px}.sw.ok{color:var(--greenT)}.sw.no{background:var(--redB);color:var(--redT);text-decoration:underline wavy;text-underline-offset:6px;text-decoration-thickness:1.5px}
 .how{padding-inline-start:24px;display:grid;gap:8px}.end1{justify-content:space-between}
+
+/* scholarship hub */
+.pill.bad{background:var(--redB);color:var(--redT);border-color:transparent}.pill.warnp{background:light-dark(#fff1c2,#3a3420);color:light-dark(#7a5200,#ffd65c);border-color:transparent}
+.hubnext{margin-bottom:26px}.prog{align-content:start;gap:12px}.prog .row:last-child{margin-top:auto}.prog p.row{flex-wrap:nowrap}.papers{display:grid;gap:8px}.papers input{width:24px;height:24px;min-height:0;flex:none;padding:0;accent-color:var(--green);box-shadow:none}
+.note{border-radius:12px;padding:10px 14px;background:var(--blueB);font-size:16px}.note.bad{background:var(--redB);color:var(--redT)}.note.ok{background:var(--greenB);color:var(--greenT)}.notes{white-space:pre-wrap;overflow-wrap:anywhere}
+.hubform{max-width:680px}.hubform input,.hubform select{width:100%}.hubform .two{gap:14px}.seg.wfull{width:100%;max-width:680px}.seg.wfull button{flex:1;padding-inline:6px}@media(max-width:460px){.seg.wfull{flex-wrap:wrap}.seg.wfull button{flex:1 1 45%}}
+h1.raw,h3.raw{overflow-wrap:anywhere}

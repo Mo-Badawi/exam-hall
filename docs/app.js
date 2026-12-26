@@ -5,7 +5,7 @@ const KEY = "examhall1", DAY = 864e5;
 const today = (n = 0) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
 /* ---------- saved state: this browser at once, and the progress file kept by the local server ---------- */
-const fresh = { t: 0, lang: "", exam: "ielts", target: "C1", date: "", srs: {}, ans: {}, checked: {}, best: {}, done: {}, drafts: {}, level: "", mock: null, mini: null, x: {}, miss: {}, minis: {}, shadow: {}, plan: null, hist: [], ready: false, xp: {}, goal: 50, sound: true, day: null, perfect: 0, seen: {},
+const fresh = { t: 0, lang: "", exam: "ielts", target: "C1", date: "", srs: {}, ans: {}, checked: {}, best: {}, done: {}, drafts: {}, level: "", mock: null, mini: null, x: {}, miss: {}, minis: {}, shadow: {}, hub: {}, plan: null, hist: [], ready: false, xp: {}, goal: 50, sound: true, day: null, perfect: 0, seen: {},
   ui: "", name: "", about: "", photo: "", avP: "hi", avC: "u1", joined: "", auto: true, hearq: true, motion: true, size: "m", accent: "GB", rate: "1" };
 let S = structuredClone(fresh);
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) {}
@@ -36,7 +36,7 @@ function merge(c) {
       const [old, nu] = c.t > S.t ? [S, c] : [c, S];
       const srs = { ...old.srs }; for (const w in nu.srs) if (!srs[w] || nu.srs[w].t >= srs[w].t) srs[w] = nu.srs[w];
       const miss = { ...old.miss }; for (const k in nu.miss) if (!miss[k] || nu.miss[k].t >= miss[k].t) miss[k] = nu.miss[k];
-      S = { ...fresh, ...old, ...nu, srs, miss, minis: { ...old.minis, ...nu.minis }, shadow: { ...old.shadow, ...nu.shadow }, best: { ...old.best, ...nu.best }, drafts: { ...old.drafts, ...nu.drafts }, seen: { ...old.seen, ...nu.seen }, xp: { ...old.xp } };
+      S = { ...fresh, ...old, ...nu, srs, miss, minis: { ...old.minis, ...nu.minis }, shadow: { ...old.shadow, ...nu.shadow }, hub: hubMerge(old.hub, nu.hub), best: { ...old.best, ...nu.best }, drafts: { ...old.drafts, ...nu.drafts }, seen: { ...old.seen, ...nu.seen }, xp: { ...old.xp } };
       for (const k of ["name", "about", "photo"]) S[k] = nu[k] || old[k] || ""; S.joined = [old.joined, nu.joined].filter(Boolean).sort()[0] || "";
       for (const d in nu.xp) S.xp[d] = Math.max(S.xp[d] || 0, nu.xp[d]);
 }
@@ -246,7 +246,7 @@ const mockHash = id => id === "ielts" ? "#mock" : FULL[id] ? "#mock-" + id : "";
 const VIEWS = {
   home() {
     const x = xpToday(), wk = weekRow();
-    return `<h1 class="sr">Learn</h1><div class="home"><div class="path"><a class="card mini gold" href="#me">${ic(x >= S.goal ? "medal" : "bolt", 38)}<span class="bar1"><span>${x >= S.goal ? "Daily goal reached. Well done!" : `Daily goal: ${x} of ${S.goal} XP`}</span>${meter(x, S.goal, "", "Daily goal")}</span></a>${planCard()}${pathHTML()}</div>
+    return `<h1 class="sr">Learn</h1><div class="home"><div class="path"><a class="card mini gold" href="#me">${ic(x >= S.goal ? "medal" : "bolt", 38)}<span class="bar1"><span>${x >= S.goal ? "Daily goal reached. Well done!" : `Daily goal: ${x} of ${S.goal} XP`}</span>${meter(x, S.goal, "", "Daily goal")}</span></a>${planCard()}${hubCard()}${pathHTML()}</div>
 <aside class="rail" aria-label="Your progress"><div class="card"><h2>${streak().now ? `${streak().now}-day streak` : "Start a streak today"}</h2>${wk}</div><div class="card"><h2>Daily quests</h2>${questHTML()}</div>
 ${S.date && S.date >= today() ? "" : `<div class="card"><h2>When is your exam?</h2><p class="soft">Set the date to get a study plan.</p><a class="btn" href="#settings">Set exam date</a></div>`}
 <div class="card"><h2>${S.level ? `Your level: ${S.level}` : "Find your level"}</h2><p class="soft">16 questions, about 8 minutes.</p><a class="btn" href="#level-check">${S.level ? "Check again" : "Take the test"}</a></div></aside></div>`;
@@ -256,12 +256,13 @@ ${S.date && S.date >= today() ? "" : `<div class="card"><h2>When is your exam?</
     return band(`<div class="card profile"><div class="cover ${S.avC}"></div><a href="#me-edit" class="pic" aria-label="Edit profile">${avatar(112)}</a><div class="ptext"><h1>${userName()}</h1>${S.about ? `<p class="raw" dir="auto">${esc(S.about)}</p>` : ""}<p class="small soft">${S.joined ? `<span>Learning since</span> <span class="raw">${new Date(S.joined + "T12:00").toLocaleDateString(S.ui, { month: "long", year: "numeric" })}</span>` : TIPS[new Date().getDate() % TIPS.length]}</p></div><div class="row pbtn"><a class="btn" href="#me-edit">${ic("pencil", 20)}<span>Edit profile</span></a><a class="btn" href="#settings">${ic("cog", 20)}<span>Settings</span></a></div></div>`) + band(`<div class="statgrid">${[["flame", s.now, "day streak"], ["bolt", xpAll(), "total XP"], ["words", studied(), `of ${VOCAB.length} words studied`], ["exams", S.level || "–", "level, by last check"]].map(([i, v, t]) => `<div class="stat">${ic(i, 36)}<p><b>${v}</b><span>${t}</span></p></div>`).join("")}</div>
 <div class="cols"><div class="card"><h2>Daily quests</h2>${questHTML()}</div><div class="card"><h2>XP this week</h2><div class="wk" role="img" aria-label="${wk.map(w => w.join(" ")).join(", ")}">${wk.map(([d, v]) => `<div><div class="col">${v ? `<span>${v}</span><i style="height:${Math.max(6, Math.round(v / top * 82))}%"></i>` : `<i class="z"></i>`}</div>${d}</div>`).join("")}</div></div></div>
 <div class="card"><h2>Badges</h2><div class="ach">${badges().map(b => `<div class="${b.lv ? "" : "off"} ${b.u}"><span class="badge">${ic(b.icon, 38)}</span><div class="in"><h3>${b.name}</h3><span class="small soft">${b.lv === b.of ? "Complete" : b.text}</span>${b.lv === b.of ? "" : `<span class="row small soft" style="gap:8px;flex-wrap:nowrap">${meter(b.v, b.n, "s gold", b.name)}${Math.min(b.v, b.n)}/${b.n}</span>`}</div></div>`).join("")}</div></div>
-<div class="cols"><div class="card"><h2>Study plan</h2><div id="plan" class="stackv">${plan()}</div></div><div class="card"><h2>More to explore</h2><div class="stackv" style="gap:12px">${[["mistakes", "Mistakes notebook", "Fix what you got wrong"], ["coach", "Coach", "Writing and speaking tasks"], ["skills", "Skills", "Four step-by-step methods"], ["exams", "Exams", "Compare seven exams and scores"]].map(([k, t, d]) => `<a class="tile" href="#${k}">${ic(k === "mistakes" ? "target" : k, 40)}<div><h3>${t}</h3><span class="small soft">${d}</span></div></a>`).join("")}</div></div></div>`);
+<div class="cols"><div class="card"><h2>Study plan</h2><div id="plan" class="stackv">${plan()}</div></div><div class="card"><h2>More to explore</h2><div class="stackv" style="gap:12px">${[["mistakes", "Mistakes notebook", "Fix what you got wrong"], ["coach", "Coach", "Writing and speaking tasks"], ["skills", "Skills", "Four step-by-step methods"], ["hub", "Scholarships", "Deadlines, scores and documents"], ["exams", "Exams", "Compare seven exams and scores"]].map(([k, t, d]) => `<a class="tile" href="#${k}">${ic(k === "mistakes" ? "target" : k, 40)}<div><h3>${t}</h3><span class="small soft">${d}</span></div></a>`).join("")}</div></div></div>`);
   },
   exams() {
+    const hubs = `<a class="tile u3" href="#hub"><span class="badge">${ic("hub", 32)}</span><div><h3>My scholarships</h3><span class="small soft">Deadlines, scores and documents</span></div></a>`;
     return hero("u1", "Choose the right exam", "First read your scholarship's rules: which exams it accepts, and the score you need in each skill.", "grad") +
       band(`<div class="tiles">${EXAMS.map((e, i) => `<a class="tile u${i % 6}" href="#exam-${e.id}"><span class="badge">${ic("trophy", 30)}</span><div><h3>${e.name}</h3><span class="small soft">${e.time}</span></div></a>`).join("")}</div>
-<div class="card"><h2>What score do you need?</h2><p>Tap the level your scholarship asks for.</p><div class="sheet"><table><thead><tr><th>Exam</th>${LEVELS.map(l => `<td><button type="button" data-target="${l}" aria-pressed="${S.target === l}">${l}</button></td>`).join("")}</tr></thead><tbody>${EXAMS.map(e => `<tr><th><a href="#exam-${e.id}">${e.name.replace(" Listening and Reading", "").replace(" English Test", "").replace(" Test of English", "")}</a></th>${e.scores.map((s, i) => `<td class="${LEVELS[i] === S.target ? "on" : ""}">${s}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="small soft">Approximate equivalents. A dash means the exam does not report that level.</p></div>
+${hubs}<div class="card"><h2>What score do you need?</h2><p>Tap the level your scholarship asks for.</p><div class="sheet"><table><thead><tr><th>Exam</th>${LEVELS.map(l => `<td><button type="button" data-target="${l}" aria-pressed="${S.target === l}">${l}</button></td>`).join("")}</tr></thead><tbody>${EXAMS.map(e => `<tr><th><a href="#exam-${e.id}">${e.name.replace(" Listening and Reading", "").replace(" English Test", "").replace(" Test of English", "")}</a></th>${e.scores.map((s, i) => `<td class="${LEVELS[i] === S.target ? "on" : ""}">${s}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="small soft">Approximate equivalents. A dash means the exam does not report that level.</p></div>
 <div class="cols"><div class="card"><h2>IELTS band calculator</h2><p>The average is rounded to the nearest half band, and .25 and .75 round up.</p><div class="cols" style="grid-template-columns:1fr 1fr;gap:12px">${["Listening", "Reading", "Writing", "Speaking"].map(n => `<label class="field" for="b-${n}">${n}<select id="b-${n}" data-band>${Array.from({ length: 19 }, (_, i) => 9 - i / 2).map(v => `<option ${v === 7 ? "selected" : ""}>${v}</option>`).join("")}</select></label>`).join("")}</div><p>Overall band <b class="big" id="overall">7</b></p></div>
 <div class="card"><h2>Before you book</h2><ul><li>Ask the scholarship office in writing which exams and versions they accept.</li><li>Take the test at least two months before the deadline, so that you have time for a retake.</li><li>Check that your name on the booking matches your passport exactly.</li><li>Take one full official practice test before you pay.</li><li>Ask about fee waivers. Some universities and boards offer them.</li></ul></div></div>`);
   },
@@ -394,7 +395,7 @@ async function readPhoto(file) {
 }
 function wipe(all) {
   ask("sad", all ? "Delete everything?" : "Reset your progress?", all ? "Your profile, settings and progress will be removed from this device. This cannot be undone." : "Your lessons, words, XP and streak will be cleared. This cannot be undone.", "Keep it", all ? "Delete everything" : "Reset progress", async () => {
-    const keep = ["ui", "lang", "exam", "target", "date", "goal", "sound", "auto", "hearq", "motion", "size", "accent", "rate", "name", "about", "photo", "avP", "avC", "joined", "ready"], old = S;
+    const keep = ["ui", "lang", "exam", "target", "date", "goal", "sound", "auto", "hearq", "motion", "size", "accent", "rate", "name", "about", "photo", "avP", "avC", "joined", "ready", "hub"], old = S;
     S = structuredClone(fresh); if (all) { S.ui = old.ui; S.lang = old.lang; setTheme("system"); ob = 0; } else for (const k of keep) S[k] = old[k];
     deck = null; draftMe = null; save(); applyPrefs(); clearTimeout(timer); if (cloud) push();
     if (location.hash !== "#home" && location.hash) location.hash = "home"; else show();
@@ -408,6 +409,7 @@ function clean(c) {
   c.hist = (Array.isArray(c.hist) ? c.hist : []).filter(h => map(h) && /^\d{4}-\d\d-\d\d/.test(h.d)).map(h => ({ ...(h.ex === "toefl" || h.ex === "det" ? { ex: h.ex } : {}), d: h.d.slice(0, 10), ...((h.ex ? xTests(h.ex, false).some(k => (FULL[k].test || 1) === h.v) : FULLS.includes(String(h.v))) ? { v: +h.v } : {}), ...Object.fromEntries([...SECS, "overall"].map(k => [k, Number.isFinite(h[k]) ? h[k] : null])) }));
   c.mock = mockOK(c.mock) && !MINIS[c.mock.v] ? c.mock : null; c.mini = mockOK(c.mini) && MINIS[c.mini.v] && c.mini.stage < 3 && !c.mini.part ? c.mini : null;
   c.minis = Object.fromEntries(Object.entries(c.minis).filter(([k, r]) => (Object.hasOwn(MINIS, k) || Object.hasOwn(FULL, k) && FULL[k].mini) && map(r) && whole(r.n, MINIS[k] ? 12 : xRaw0(k)) && /^\d{4}-\d\d-\d\d$/.test(r.d))); c.x = xClean(c.x); c.best = Object.fromEntries(Object.entries(c.best).filter(([, n]) => Number.isFinite(n))); if (!map(c.day) || !["lessons", "cards", "perfect"].every(k => Number.isFinite(c.day[k])) || !map(c.day.paid)) c.day = null;
+  c.hub = hubAll(c.hub);
   c.shadow = Object.fromEntries(Object.entries(c.shadow).filter(([k, r]) => SHADOW.some(t => t.id === k && map(r) && whole(r.n, t.lines.length)) && /^\d{4}-\d\d-\d\d$/.test(r.d)));
   c.ans = Object.fromEntries(Object.entries(c.ans).filter(([, v]) => v && typeof v === "object")); c.drafts = Object.fromEntries(Object.entries(c.drafts).filter(([, v]) => typeof v === "string"));
   c.xp = Object.fromEntries(Object.entries(c.xp).filter(([d, n]) => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(n) && n >= 0));
@@ -538,7 +540,7 @@ function ask(pose, title, text, stay, go, then) {
 }
 
 /* ---------- routing ---------- */
-const NAV = [["home", "Learn"], ["words", "Words"], ["grammar", "Grammar"], ["practice", "Practice"], ["coach", "Coach"], ["skills", "Skills"], ["exams", "Exams"], ["me", "Profile"], ["settings", "Settings"]];
+const NAV = [["home", "Learn"], ["words", "Words"], ["grammar", "Grammar"], ["practice", "Practice"], ["coach", "Coach"], ["skills", "Skills"], ["exams", "Exams"], ["hub", "Scholarships"], ["me", "Profile"], ["settings", "Settings"]];
 function route() {
   const h = location.hash.slice(1) || "home", i = h.indexOf("-"), a = i < 0 ? h : h.slice(0, i), b = i < 0 ? "" : h.slice(i + 1);
   if (!S.ready && !S.mock?.run) return ["", startView, true];
@@ -554,6 +556,7 @@ function route() {
   if (a === "coach") return ["coach", () => b ? VIEWS.task(b) : VIEWS.coach()];
   if (a === "settings") return ["settings", settingsView];
   if (h === "me-edit") return ["me", editView];
+  if (a === "hub") return ["hub", () => hubView(b)];
   if (a === "shadow") return ["practice", () => shadowView(b)];
   if (h === "mistakes") return ["practice", mistakesView];
   return ["exams", "skills", "me"].includes(a) ? [a, VIEWS[a]] : ["home", VIEWS.home];
@@ -567,7 +570,7 @@ function show(move = true) {
   clearInterval(mtick); const [nav, view, full] = route(); if (!full) L = null; main.innerHTML = view();
   for (const h of main.querySelectorAll("h2,h3")) { if (h.tagName === "H2") break; h.setAttribute("aria-level", "2"); }
   const xrun = location.hash === xHash() && !!X()?.run, running = xrun || location.hash === "#" + mk && !!S[mk]?.run; document.body.toggleAttribute("data-exam", running); document.body.toggleAttribute("data-full", !!full); if (running && !xrun) mockClock(); drawChart();
-  for (const a of document.querySelectorAll("nav a")) { const k = a.getAttribute("href").slice(1); k === nav || k === "me" && a.closest("#tabs") && ["coach", "skills", "exams", "settings"].includes(nav) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); }
+  for (const a of document.querySelectorAll("nav a")) { const k = a.getAttribute("href").slice(1); k === nav || k === "me" && a.closest("#tabs") && ["coach", "skills", "exams", "hub", "settings"].includes(nav) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); }
   drawStats(); label(); listWords(); count(); if ($("[data-mic]")) micReady();
   if (L && $("#lesson")) return drawStep();
   if (xrun) { if (move) { scrollTo(0, 0); main.focus({ preventScroll: true }); } return xAfter(); }
@@ -632,6 +635,62 @@ function wire() {
 }
 function startMic(b) { stopSay(); base = $("#draft").value.trim(); dictation.start().catch(x => { b.lastElementChild.textContent = x?.code === "not_granted" ? "Allow the microphone, then try again" : "Dictation did not start. Try again, or type"; }); }
 async function stopMic() { if (mic) { try { await Promise.race([dictation.stop(), new Promise(r => setTimeout(r, 1500))]); } catch (e) {} } }
+
+/* ---------- the scholarship hub ---------- */
+const hubDate = d => `<span class="raw">${new Date(d + "T12:00").toLocaleDateString(S.ui, { day: "numeric", month: "long", year: "numeric" })}</span>`;
+const hubLeft = x => { if (!x.due) return `<span class="pill">No date yet</span>`; const n = daysTo(today(), x.due); return `<span class="pill ${n < 0 ? "" : n <= 14 ? "bad" : n <= 45 ? "warnp" : "g"}">${n < 0 ? "Deadline passed" : n === 0 ? "Closes today" : `${plural(n, "day")} left`}</span>`; };
+const hubPapers = x => Object.keys(x.papers).length;
+const hubStage = x => STAGES.find(s => s[0] === x.stage)[1];
+// the next deadline on the home page, from two months before it
+function hubCard() {
+  const h = hubSort(S.hub, today()).find(([, x]) => x.stage === "plan" && x.due >= today() && daysTo(today(), x.due) <= 60); if (!h) return "";
+  const [id, x] = h; return `<a class="tile u3 hubnext" href="#hub-${id}"><span class="badge">${ic("hub", 30)}</span><div><h3 class="raw" dir="auto">${esc(x.name)}</h3><span class="small soft">${hubPapers(x)} of ${PAPERS.length} documents ready</span>${hubLeft(x)}</div></a>`;
+}
+function hubView(b) {
+  if (b === "new" || b.startsWith("new-")) return hubForm("", { ...(PROGRAMMES.find(p => "new-" + p.id === b) || {}) });
+  if (b.startsWith("edit-") && S.hub[b.slice(5)]?.name) return hubForm(b.slice(5), S.hub[b.slice(5)]);
+  if (S.hub[b]?.name) return hubOne(b, S.hub[b]);
+  const list = hubSort(S.hub, today()), mine = new Set(list.map(([, x]) => x.name));
+  const row = ([id, x]) => `<a class="tile ${x.stage === "plan" ? "u3" : x.stage === "no" ? "u1" : "u0"}" href="#hub-${id}"><span class="badge">${ic(x.stage === "yes" ? "trophy" : x.stage === "sent" ? "check" : "hub", 30)}</span><div><h3 class="raw" dir="auto">${esc(x.name)}</h3>${x.stage === "plan" ? `<span class="small soft">${hubPapers(x)} of ${PAPERS.length} documents ready</span>${hubLeft(x)}` : `<span class="pill ${x.stage === "no" ? "" : "g"}">${hubStage(x)}</span>`}</div></a>`;
+  return hero("u3", "My scholarships", list.length ? "Every deadline, score and document in one place." : "Add a scholarship, and I'll help you with its deadline, English score and documents.", list.length ? "read" : "grad", `<a class="btn" href="#hub-new">Add a scholarship</a>`) +
+    (list.length ? band(`<div class="tiles">${list.map(row).join("")}</div>`) : "") +
+    band(`<div class="pagehead"><h2>Well-known programmes</h2><p class="soft">Dates and rules change every year, so always check the official page.</p></div><div class="cols">${PROGRAMMES.map(p => `<div class="card prog"><div><h3 class="raw" dir="ltr">${p.name}</h3><p class="small soft">${p.place}</p></div><p>${p.what}</p><p class="row">${ic("calendar", 24)}<span>${p.when}</span></p><div class="row"><a class="btn" href="${p.url}" target="_blank" rel="noopener noreferrer">Official page</a>${mine.has(p.name) ? `<span class="pill g">On your list</span>` : `<a class="btn quiet" href="#hub-new-${p.id}" aria-label="Add to my list: ${p.name}">Add to my list</a>`}</div></div>`).join("")}</div>
+    <p class="small soft">Real scholarships do not ask you to pay to win. Be careful with anyone who asks for money or your passwords.</p>`);
+}
+function hubOne(id, x) {
+  const last = xHist(x.exam).at(-1)?.overall, s = hubScore(x, last), e = hubExam(x, S.date, today()), plan = x.stage === "plan", name = exam(x.exam).name, n = hubPapers(x);
+  const score = { none: `<p class="soft">Add the score that the scholarship asks for.</p><a class="btn" href="#hub-edit-${id}">Add the score</a>`, old: `<p>This score is on the old 0–120 scale. Ask the scholarship office which score they accept on the new 1–6 scale.</p>`, other: `<p>There is no mock of this exam here. Its own guide shows what to practise.</p><a class="btn" href="#exam-${x.exam}">Open the guide</a>`,
+    untested: `<p>Take a full mock exam to see how close you are.</p><a class="btn" href="${x.exam === "ielts" ? "#mock" : "#mock-" + x.exam}">Go to the mock exam</a>`, ready: `<p><b class="okT">You are ready.</b> <span>Your last mock score was ${s.last}.</span></p>`, near: `<p><b class="badT">You need ${s.gap} more.</b> <span>Your last mock score was ${s.last}.</span></p>${x.need ? meter(s.last, x.need, "gold", "Score") : ""}<a class="btn" href="#practice">Practise</a>` }[s.k];
+  const cert = plan ? { late: `<p class="note bad">Your exam is after this deadline. Choose an earlier exam date.</p>`, tight: `<p class="note bad">Your exam is less than two weeks before this deadline. Check that the result will arrive in time.</p>`, unset: `<p class="note">Take the exam at least two months before the deadline, so that you have time for a retake. <a href="#settings">Set your exam date</a></p>`, ok: `<p class="note ok">Your exam date leaves time for the result.</p>` }[e] || "" : "";
+  return band(crumb("#hub", "My scholarships") + `<div class="row split"><div><h1 class="raw" dir="auto">${esc(x.name)}</h1>${x.place ? `<p class="soft ${PROGRAMMES.some(p => p.place === x.place) ? "" : "raw"}" dir="auto">${esc(x.place)}</p>` : ""}</div><a class="btn" href="#hub-edit-${id}">${ic("pencil", 20)}<span>Edit</span></a></div><div class="seg wfull" role="group" aria-label="Where are you now?">${STAGES.map(([k, t]) => `<button type="button" data-hub="stage" data-id="${id}" data-v="${k}" aria-pressed="${x.stage === k}">${t}</button>`).join("")}</div>`) +
+    band(`<div class="cols"><div class="stackv"><div class="card"><h2>Deadline</h2>${x.due ? `<p class="row">${ic("calendar", 34)}<b>${hubDate(x.due)}</b>${plan ? hubLeft(x) : ""}</p>${plan && x.due >= today() ? `<button type="button" data-hub="cal" data-id="${id}">Add to my calendar</button>` : ""}` : `<p class="soft">Add the date, and it will appear on your home page.</p><a class="btn" href="#hub-edit-${id}">Add the date</a>`}${x.url ? `<p><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">Official page</a></p>` : ""}</div>
+    <div class="card"><h2>English score</h2>${x.need ? `<p><span class="raw">${name}</span> <b class="big">${x.need}</b></p>` : ""}${score}${cert}</div></div>
+    <div class="stackv"><div class="card"><div class="row split"><h2>Documents</h2><b>${n}/${PAPERS.length}</b></div>${meter(n, PAPERS.length, "", "Documents")}<div class="papers">${PAPERS.map(([k, t]) => `<label class="opt"><input type="checkbox" id="pp-${k}" data-paper="${k}" data-id="${id}" ${x.papers[k] ? "checked" : ""}><span>${t}</span></label>`).join("")}</div><p class="small soft">Only the ticks are saved, not your files. Your list stays on this device.</p></div></div></div>`) +
+    (plan ? band(`<h2>Get ready</h2><div class="tiles">${[["coach-w4", "pencil", "u4", "Motivation letter", "Write a draft and compare it with a model"], ["shadow-t3", "mic", "u2", "Why this scholarship?", "Say it aloud, sentence by sentence"], ["coach-s6", "coach", "u1", "Scholarship interview", "Answer the most common question"]].map(([h, i, u, t, d]) => `<a class="tile ${u}" href="#${h}"><span class="badge">${ic(i, 30)}</span><div><h3>${t}</h3><span class="small soft">${d}</span></div></a>`).join("")}</div>`) : "") +
+    band(`${x.note ? `<div class="card"><h2>Notes</h2><p class="raw notes" dir="auto">${esc(x.note)}</p></div>` : ""}<div class="row"><button type="button" class="quiet" data-hub="del" data-id="${id}" style="color:var(--redT)">Remove this scholarship</button></div>`);
+}
+function hubForm(id, x) {
+  const f = (k, t, extra, wrap = "") => `<label class="field" for="hb-${k}">${t}<input id="hb-${k}" ${extra} value="${esc(x[k] || "")}"></label>${wrap}`;
+  return band(`${crumb(id ? "#hub-" + id : "#hub", id ? "Back" : "My scholarships")}<h1>${id ? "Edit scholarship" : "Add a scholarship"}</h1><form class="card hubform" id="hub-form" data-id="${id}" novalidate>${f("name", "Name of the scholarship", `maxlength="80" dir="auto" autocomplete="off" required aria-describedby="hb-msg"`)}${f("place", "Country or university", `maxlength="60" dir="auto" autocomplete="off"`)}${f("due", "Deadline", `type="date"`)}
+    <div class="cols two"><label class="field" for="hb-exam">Exam<select id="hb-exam">${options(EXAMS.map(e => [e.id, e.name]), x.exam || S.exam)}</select></label>${f("need", "Score you need", `inputmode="decimal" maxlength="5" autocomplete="off" dir="ltr" aria-describedby="hb-msg"`)}</div>
+    ${f("url", "Official page", `type="url" inputmode="url" dir="ltr" autocomplete="off" placeholder="https://" aria-describedby="hb-msg"`)}<label class="field" for="hb-note">Notes<textarea id="hb-note" rows="4" maxlength="600" dir="auto">${esc(x.note || "")}</textarea></label>
+    <p id="hb-msg" class="warn" role="alert"></p><div class="row"><button type="submit" class="main">Save</button><a class="btn quiet" href="#hub${id ? "-" + id : ""}">Cancel</a></div></form>`);
+}
+function hubSave(form) {
+  const v = k => $("#hb-" + k).value.trim(), id = form.dataset.id, raw = v("need").replace(",", "."), exam1 = v("exam"), bad = (k, t) => { $("#hb-msg").textContent = t; $("#hb-" + k).focus(); };
+  if (!v("name")) return bad("name", "Write the name of the scholarship.");
+  if ($("#hb-due").validity.badInput) return bad("due", "Choose a complete date.");
+  if (raw && !(+raw > 0 && +raw <= TOPSCORE[exam1])) return bad("need", `The highest score in this exam is ${TOPSCORE[exam1]}.`);
+  if (v("url") && !webLink(v("url"))) return bad("url", "This link does not look right. Copy it from your browser.");
+  const key = id || "s" + Date.now().toString(36), old = S.hub[key] || {};
+  S.hub[key] = hubClean({ ...old, t: Date.now(), name: v("name"), place: v("place"), due: v("due"), exam: exam1, need: raw, url: v("url"), note: v("note") }); save(); chime("ok"); location.replace("#hub-" + key);
+}
+function hubAct(b) {
+  const { hub: a, id, v } = b.dataset, x = S.hub[id]; if (!x) return;
+  if (a === "stage") { if (x.stage === v) return; S.hub[id] = { ...x, stage: v, t: Date.now() }; save(); if (v === "yes") { chime("end"); toast("trophy", "Congratulations! You did it!", 5000); } show(false); $(`[data-hub=stage][data-v=${v}]`)?.focus({ preventScroll: true }); }
+  else if (a === "cal") { const l = document.createElement("a"); l.href = URL.createObjectURL(new Blob([hubIcs(id, x, new Date().toISOString().replace(/[-:]|\.\d+/g, ""))], { type: "text/calendar" })); l.download = "scholarship-deadline.ics"; l.click(); setTimeout(() => URL.revokeObjectURL(l.href), 1e4); }
+  else if (a === "del") ask("sad", "Remove this scholarship?", "Its deadline, documents and notes will be deleted.", "Keep it", "Remove", () => { S.hub[id] = { gone: 1, t: Date.now() }; save(); location.replace("#hub"); });
+}
 
 /* ---------- shadowing: hear a sentence, say it, and see which words were understood ---------- */
 // sh: the talk on the screen. at: the sentence, said: words heard in it, ok: sentences that were clear, on: "ear" or "rec" while the microphone is open
@@ -1192,6 +1251,7 @@ document.addEventListener("click", e => {
   if (d.grade) { const v = deck.shift(), o = S.srs[v.w], ok = d.grade === "1", n = ok ? Math.min(5, (o?.b || 0) + 1) : 0; S.srs[v.w] = { b: n, d: today([0, 1, 3, 7, 16, 35][n]), t: Date.now() }; if (!ok) deck.push(v); const y = dayS(); y.cards++; addXP(1, true); if (!deck.length) { y.lessons++; if (!due().length) didIt("#lesson-due"); } save(); flip = false; show(false); return ($("[data-flip]") || $("[data-more]")).focus(); }
   if ("more" in d) { deck = null; return show(false); }
   if (d.sh) return shAct(d.sh);
+  if (d.hub) return hubAct(b);
   if (d.timer) return startClock(+d.timer);
   if (d.ctx) { say(L.steps[L.i].ctx.lines); return; }
   if (d.play) { const l = LISTENING.find(x => x.id === d.play), m = $("#audio-msg"); m.textContent = "Playing…"; $("[data-stop]").hidden = false; say(l.lines, d.slow ? .8 : 1).then(ok => { if (!m.isConnected || $("[data-stop]").hidden) return; $("[data-stop]").hidden = true; m.textContent = ok ? "Finished." : speaking ? "Audio is not available in this browser. Open the script and read it aloud instead." : "Stopped."; }); return; }
@@ -1217,6 +1277,7 @@ document.addEventListener("input", e => {
   else if (t.id === "l-in") $("[data-l=check]").disabled = !t.value.trim();
 });
 document.addEventListener("submit", e => {
+  if (e.target.id === "hub-form") { e.preventDefault(); return hubSave(e.target); }
   if (e.target.id !== "edit-form") return; e.preventDefault(); keepText();
   Object.assign(S, { photo: draftMe.photo, avP: draftMe.avP, avC: draftMe.avC, name: draftMe.name.trim(), about: draftMe.about.trim() }); save(); chime("ok"); location.hash = "me";
 });
@@ -1224,6 +1285,7 @@ document.addEventListener("change", e => {
   const t = e.target, d = t.dataset;
   if (t.id === "copy-in") { if (t.files[0]) restore(t.files[0]); return; }
   if (t.id === "av-file") { if (t.files[0]) readPhoto(t.files[0]); return; }
+  if (d.paper) { const x = S.hub[d.id], p = { ...x.papers }; if (t.checked) p[d.paper] = 1; else delete p[d.paper]; S.hub[d.id] = { ...x, papers: p, t: Date.now() }; save(); chime("tap"); show(false); return $("#pp-" + d.paper)?.focus({ preventScroll: true }); }
   if (d.set) { S[d.set] = d.set === "goal" ? +t.value : t.value.trim(); save(); if (d.set === "ui") { applyPrefs(); shell(); } if (S.ready) { show(false); document.getElementById(t.id)?.focus(); } }
   else if (d.xown) { X().own[d.xown] = t.value === "" ? null : +t.value; save(); show(false); $("#x-own-" + d.xown)?.focus(); }
   else if (t.id === "x-typing") { X().typing = t.checked; save(); }

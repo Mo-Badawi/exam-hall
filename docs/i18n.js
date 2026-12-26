@@ -787,6 +787,101 @@ Repeat this talk tomorrow. It gets easier each time.|كرّر هذا المقط�
 Repeat the talk|كرّر المقطع|Répéter le texte|Repetir la charla|Konuşmayı tekrarla
 Finish|إنهاء|Terminer|Terminar|Bitir
 Next|التالي|Suivant|Siguiente|Sonraki
+Scholarships|المنح|Bourses|Becas|Burslar
+My scholarships|منحي|Mes bourses|Mis becas|Burslarım
+Deadlines, scores and documents|المواعيد والدرجات والوثائق|Dates limites, scores et documents|Fechas límite, puntuaciones y documentos|Son tarihler, puanlar ve belgeler
+Every deadline, score and document in one place.|كل المواعيد والدرجات والوثائق في مكان واحد.|Toutes les dates limites, les scores et les documents au même endroit.|Todas las fechas, puntuaciones y documentos en un solo lugar.|Tüm son tarihler, puanlar ve belgeler tek yerde.
+Add a scholarship, and I'll help you with its deadline, English score and documents.|أضف منحة وسأساعدك في موعدها ودرجة الإنجليزية والوثائق.|Ajoute une bourse et je t'aiderai pour la date limite, le score d'anglais et les documents.|Añade una beca y te ayudaré con la fecha límite, la puntuación de inglés y los documentos.|Bir burs ekle; son tarih, İngilizce puanı ve belgeler için sana yardım edeyim.
+Add a scholarship|أضف منحة|Ajouter une bourse|Añadir una beca|Burs ekle
+Edit scholarship|تعديل المنحة|Modifier la bourse|Editar la beca|Bursu düzenle
+Well-known programmes|برامج معروفة|Programmes connus|Programas conocidos|Bilinen programlar
+Dates and rules change every year, so always check the official page.|تتغير المواعيد والشروط كل عام، لذا راجع الصفحة الرسمية دائمًا.|Les dates et les règles changent chaque année : vérifie toujours la page officielle.|Las fechas y las normas cambian cada año; consulta siempre la página oficial.|Tarihler ve kurallar her yıl değişir, bu yüzden her zaman resmî sayfaya bak.
+Official page|الصفحة الرسمية|Page officielle|Página oficial|Resmî sayfa
+On your list|في قائمتك|Dans ta liste|En tu lista|Listende
+Add to my list|أضف إلى قائمتي|Ajouter à ma liste|Añadir a mi lista|Listeme ekle
+Add to my list: {x}|أضف إلى قائمتي: {x}|Ajouter à ma liste : {x}|Añadir a mi lista: {x}|Listeme ekle: {x}
+Real scholarships do not ask you to pay to win. Be careful with anyone who asks for money or your passwords.|المنح الحقيقية لا تطلب المال مقابل الفوز. احذر ممن يطلب مالًا أو كلمات مرورك.|Une vraie bourse ne se paie pas. Méfie-toi de quiconque te demande de l'argent ou tes mots de passe.|Las becas de verdad no piden dinero para ganarlas. Ten cuidado con quien te pida dinero o contraseñas.|Gerçek burslar kazanmak için para istemez. Para veya şifre isteyenlere dikkat et.
+Türkiye|تركيا|Turquie|Turquía|Türkiye
+Hungary|المجر|Hongrie|Hungría|Macaristan
+Europe|أوروبا|Europe|Europa|Avrupa
+Germany|ألمانيا|Allemagne|Alemania|Almanya
+United Kingdom|المملكة المتحدة|Royaume-Uni|Reino Unido|Birleşik Krallık
+United States|الولايات المتحدة|États-Unis|Estados Unidos|Amerika Birleşik Devletleri
+Japan|اليابان|Japon|Japón|Japonya
+Bachelor's, master's and PhD. Includes a year of Turkish.|بكالوريوس وماجستير ودكتوراه. تشمل سنة لتعلم التركية.|Licence, master et doctorat. Comprend une année de turc.|Grado, máster y doctorado. Incluye un año de turco.|Lisans, yüksek lisans ve doktora. Bir yıl Türkçe eğitimi içerir.
+Bachelor's, master's and PhD, for students from partner countries.|بكالوريوس وماجستير ودكتوراه لطلاب الدول الشريكة.|Licence, master et doctorat, pour les étudiants des pays partenaires.|Grado, máster y doctorado, para estudiantes de países socios.|Ortak ülkelerden öğrenciler için lisans, yüksek lisans ve doktora.
+A master's degree in two or more countries.|ماجستير في بلدين أو أكثر.|Un master dans deux pays ou plus.|Un máster en dos o más países.|İki veya daha fazla ülkede yüksek lisans.
+Postgraduate courses, after two years of work experience.|دراسات عليا بعد سنتين من الخبرة العملية.|Études de troisième cycle, après deux ans d'expérience professionnelle.|Estudios de posgrado, tras dos años de experiencia laboral.|İki yıllık iş deneyiminden sonra lisansüstü programlar.
+A one-year master's, after about two years of work experience.|ماجستير لمدة سنة بعد نحو سنتين من الخبرة العملية.|Un master d'un an, après environ deux ans d'expérience professionnelle.|Un máster de un año, tras unos dos años de experiencia laboral.|Yaklaşık iki yıllık iş deneyiminden sonra bir yıllık yüksek lisans.
+A master's, for people from eligible Commonwealth countries.|ماجستير لمواطني دول الكومنولث المؤهلة.|Un master, pour les personnes de pays éligibles du Commonwealth.|Un máster, para personas de países admitidos de la Commonwealth.|Uygun İngiliz Milletler Topluluğu ülkelerinden adaylar için yüksek lisans.
+Graduate study and research.|دراسات عليا وأبحاث.|Études supérieures et recherche.|Estudios de posgrado e investigación.|Lisansüstü eğitim ve araştırma.
+Undergraduate and research students, through the Japanese embassy.|طلاب البكالوريوس والبحث، عبر السفارة اليابانية.|Étudiants de licence et de recherche, par l'ambassade du Japon.|Estudiantes de grado e investigación, a través de la embajada de Japón.|Japon büyükelçiliği aracılığıyla lisans ve araştırma öğrencileri.
+Usually 10 January to 20 February|عادةً من 10 يناير إلى 20 فبراير|En général du 10 janvier au 20 février|Normalmente del 10 de enero al 20 de febrero|Genellikle 10 Ocak - 20 Şubat
+Usually closes in the middle of January|تُغلق عادةً في منتصف يناير|Ferme en général à la mi-janvier|Suele cerrar a mediados de enero|Genellikle ocak ortasında kapanır
+Mostly October to January, different for each course|غالبًا من أكتوبر إلى يناير، وتختلف حسب البرنامج|Surtout d'octobre à janvier, selon le programme|Sobre todo de octubre a enero, según el programa|Çoğunlukla ekim-ocak arası, programa göre değişir
+Different for each course|تختلف حسب البرنامج|Selon le programme|Según el programa|Programa göre değişir
+Different for each country|تختلف حسب البلد|Selon le pays|Según el país|Ülkeye göre değişir
+Once a year. See the official page|مرة في السنة. راجع الصفحة الرسمية|Une fois par an. Voir la page officielle|Una vez al año. Consulta la página oficial|Yılda bir kez. Resmî sayfaya bak
+Often opens around April, different for each country|تُفتح غالبًا نحو أبريل، وتختلف حسب البلد|Ouvre souvent vers avril, selon le pays|Suele abrir hacia abril, según el país|Genellikle nisan civarında açılır, ülkeye göre değişir
+Passport, valid for long enough|جواز سفر ساري المفعول لمدة كافية|Passeport valable assez longtemps|Pasaporte con validez suficiente|Yeterince uzun süre geçerli pasaport
+Certificates and grades|الشهادات والدرجات|Diplômes et relevés de notes|Títulos y calificaciones|Diplomalar ve notlar
+Official translations, if needed|ترجمات رسمية عند الحاجة|Traductions officielles, si besoin|Traducciones oficiales, si hacen falta|Gerekirse resmî çeviriler
+English certificate|شهادة اللغة الإنجليزية|Certificat d'anglais|Certificado de inglés|İngilizce sertifikası
+CV|السيرة الذاتية|CV|Currículum|Özgeçmiş
+Motivation letter|رسالة الدافع|Lettre de motivation|Carta de motivación|Motivasyon mektubu
+Recommendation letters|رسائل التوصية|Lettres de recommandation|Cartas de recomendación|Tavsiye mektupları
+Application form, checked twice|استمارة التقديم، بعد مراجعتها مرتين|Formulaire de candidature, relu deux fois|Formulario de solicitud, revisado dos veces|İki kez kontrol edilmiş başvuru formu
+Preparing|قيد التحضير|En préparation|Preparando|Hazırlanıyor
+Sent|أُرسلت|Envoyée|Enviada|Gönderildi
+Won|فزت بها|Obtenue|Conseguida|Kazanıldı
+Not this time|ليس هذه المرة|Pas cette fois|Esta vez no|Bu sefer olmadı
+Where are you now?|أين وصلت؟|Où en es-tu ?|¿En qué punto estás?|Hangi aşamadasın?
+No date yet|لا يوجد موعد بعد|Pas encore de date|Sin fecha todavía|Henüz tarih yok
+Deadline passed|انتهى الموعد|Date limite dépassée|Plazo vencido|Son tarih geçti
+Closes today|تُغلق اليوم|Ferme aujourd'hui|Cierra hoy|Bugün kapanıyor
+{n} of {n} documents ready|{n} من {n} وثائق جاهزة|{n} documents prêts sur {n}|{n} de {n} documentos listos|{n}/{n} belge hazır
+Deadline|الموعد النهائي|Date limite|Fecha límite|Son tarih
+Documents|الوثائق|Documents|Documentos|Belgeler
+English score|درجة الإنجليزية|Score d'anglais|Puntuación de inglés|İngilizce puanı
+Notes|ملاحظات|Notes|Notas|Notlar
+Edit|تعديل|Modifier|Editar|Düzenle
+Save|حفظ|Enregistrer|Guardar|Kaydet
+Remove|إزالة|Retirer|Quitar|Kaldır
+Add to my calendar|أضف إلى تقويمي|Ajouter à mon calendrier|Añadir a mi calendario|Takvimime ekle
+Add the date, and it will appear on your home page.|أضف الموعد ليظهر في صفحتك الرئيسية.|Ajoute la date et elle apparaîtra sur ta page d'accueil.|Añade la fecha y aparecerá en tu página de inicio.|Tarihi ekle, ana sayfanda görünsün.
+Add the date|أضف الموعد|Ajouter la date|Añadir la fecha|Tarihi ekle
+Add the score that the scholarship asks for.|أضف الدرجة التي تطلبها المنحة.|Ajoute le score demandé par la bourse.|Añade la puntuación que pide la beca.|Bursun istediği puanı ekle.
+Add the score|أضف الدرجة|Ajouter le score|Añadir la puntuación|Puanı ekle
+This score is on the old 0–120 scale. Ask the scholarship office which score they accept on the new 1–6 scale.|هذه الدرجة على المقياس القديم 0–120. اسأل مكتب المنحة عن الدرجة المقبولة على المقياس الجديد 1–6.|Ce score utilise l'ancienne échelle 0–120. Demande au bureau des bourses quel score il accepte sur la nouvelle échelle 1–6.|Esta puntuación es de la antigua escala 0–120. Pregunta a la oficina de becas qué puntuación aceptan en la nueva escala 1–6.|Bu puan eski 0–120 ölçeğinde. Burs ofisine yeni 1–6 ölçeğinde hangi puanı kabul ettiklerini sor.
+There is no mock of this exam here. Its own guide shows what to practise.|لا يوجد هنا اختبار تجريبي لهذا الامتحان. يوضح دليله ما ينبغي التدرب عليه.|Il n'y a pas d'examen blanc pour cet examen ici. Son guide montre quoi travailler.|Aquí no hay simulacro de este examen. Su guía muestra qué practicar.|Burada bu sınavın denemesi yok. Rehberi neyi çalışacağını gösterir.
+Open the guide|افتح الدليل|Ouvrir le guide|Abrir la guía|Rehberi aç
+Take a full mock exam to see how close you are.|أدِّ اختبارًا تجريبيًا كاملًا لترى مدى اقترابك.|Fais un examen blanc complet pour voir où tu en es.|Haz un simulacro completo para ver lo cerca que estás.|Ne kadar yakın olduğunu görmek için tam bir deneme sınavına gir.
+Go to the mock exam|اذهب إلى الاختبار التجريبي|Aller à l'examen blanc|Ir al simulacro|Deneme sınavına git
+You are ready.|أنت جاهز.|Tu es au niveau.|Ya llegas a la nota.|Hazırsın.
+You need {n} more.|تحتاج إلى {n} إضافية.|Il te manque {n}.|Te faltan {n}.|{n} puan daha gerekiyor.
+Your last mock score was {n}.|كانت درجتك في آخر اختبار تجريبي {n}.|Ton dernier score d'examen blanc était de {n}.|Tu última puntuación en un simulacro fue {n}.|Son deneme puanın {n} idi.
+Your exam is after this deadline. Choose an earlier exam date.|امتحانك بعد هذا الموعد. اختر تاريخًا أبكر.|Ton examen est après cette date limite. Choisis une date plus tôt.|Tu examen es después de esta fecha límite. Elige una fecha anterior.|Sınavın bu son tarihten sonra. Daha erken bir tarih seç.
+Your exam is less than two weeks before this deadline. Check that the result will arrive in time.|امتحانك قبل هذا الموعد بأقل من أسبوعين. تأكد من وصول النتيجة في الوقت المناسب.|Ton examen est moins de deux semaines avant cette date limite. Vérifie que le résultat arrivera à temps.|Tu examen es menos de dos semanas antes de esta fecha límite. Comprueba que el resultado llegará a tiempo.|Sınavın bu son tarihten iki haftadan az önce. Sonucun zamanında geleceğini kontrol et.
+Take the exam at least two months before the deadline, so that you have time for a retake.|أدِّ الامتحان قبل الموعد بشهرين على الأقل، ليبقى لديك وقت لإعادته.|Passe l'examen au moins deux mois avant la date limite, pour avoir le temps de le repasser.|Haz el examen al menos dos meses antes de la fecha límite, para tener tiempo de repetirlo.|Tekrar girmeye vaktin olsun diye sınava son tarihten en az iki ay önce gir.
+Your exam date leaves time for the result.|موعد امتحانك يترك وقتًا لوصول النتيجة.|La date de ton examen laisse le temps de recevoir le résultat.|La fecha de tu examen deja tiempo para el resultado.|Sınav tarihin sonucun gelmesi için yeterli zaman bırakıyor.
+Only the ticks are saved, not your files. Your list stays on this device.|تُحفظ العلامات فقط وليس ملفاتك. تبقى قائمتك على هذا الجهاز.|Seules les coches sont enregistrées, pas tes fichiers. Ta liste reste sur cet appareil.|Solo se guardan las marcas, no tus archivos. Tu lista se queda en este dispositivo.|Yalnızca işaretler kaydedilir, dosyaların değil. Listen bu cihazda kalır.
+Get ready|استعد|Prépare-toi|Prepárate|Hazırlan
+Write a draft and compare it with a model|اكتب مسودة وقارنها بنموذج|Écris un brouillon et compare-le à un modèle|Escribe un borrador y compáralo con un modelo|Bir taslak yaz ve bir örnekle karşılaştır
+Why this scholarship?|لماذا هذه المنحة؟|Pourquoi cette bourse ?|¿Por qué esta beca?|Neden bu burs?
+Say it aloud, sentence by sentence|قُلها بصوت عالٍ جملةً جملة|Dis-le à voix haute, phrase par phrase|Dilo en voz alta, frase a frase|Cümle cümle yüksek sesle söyle
+Scholarship interview|مقابلة المنحة|Entretien de bourse|Entrevista de beca|Burs mülakatı
+Answer the most common question|أجب عن السؤال الأكثر شيوعًا|Réponds à la question la plus fréquente|Responde a la pregunta más común|En sık sorulan soruyu yanıtla
+Remove this scholarship|إزالة هذه المنحة|Retirer cette bourse|Quitar esta beca|Bu bursu kaldır
+Remove this scholarship?|إزالة هذه المنحة؟|Retirer cette bourse ?|¿Quitar esta beca?|Bu burs kaldırılsın mı?
+Its deadline, documents and notes will be deleted.|سيُحذف موعدها ووثائقها وملاحظاتها.|Sa date limite, ses documents et ses notes seront supprimés.|Se borrarán su fecha límite, documentos y notas.|Son tarihi, belgeleri ve notları silinecek.
+Name of the scholarship|اسم المنحة|Nom de la bourse|Nombre de la beca|Bursun adı
+Country or university|البلد أو الجامعة|Pays ou université|País o universidad|Ülke veya üniversite
+Score you need|الدرجة المطلوبة|Score requis|Puntuación que necesitas|Gereken puan
+Write the name of the scholarship.|اكتب اسم المنحة.|Écris le nom de la bourse.|Escribe el nombre de la beca.|Bursun adını yaz.
+Choose a complete date.|اختر تاريخًا كاملًا.|Choisis une date complète.|Elige una fecha completa.|Tam bir tarih seç.
+The highest score in this exam is {n}.|أعلى درجة في هذا الامتحان هي {n}.|Le score maximal de cet examen est {n}.|La puntuación máxima de este examen es {n}.|Bu sınavdaki en yüksek puan {n}.
+This link does not look right. Copy it from your browser.|يبدو هذا الرابط غير صحيح. انسخه من متصفحك.|Ce lien semble incorrect. Copie-le depuis ton navigateur.|Este enlace no parece correcto. Cópialo de tu navegador.|Bu bağlantı doğru görünmüyor. Tarayıcından kopyala.
+Congratulations! You did it!|مبارك! لقد نجحت!|Félicitations ! Tu as réussi !|¡Enhorabuena! ¡Lo has logrado!|Tebrikler! Başardın!
 `;
 const UI_SKIP = "[data-choice],[data-pair],.sent,.passage,.newword .w,.ipa,.wlist,.tw,.tpl,.raw,.q legend,.q .opt,.nsteps,.pair,.why,.say p,.chart,script,style,svg,body[data-exam] main";
 const UI_BACK = new WeakMap();
