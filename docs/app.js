@@ -5,10 +5,12 @@ const KEY = "examhall1", DAY = 864e5;
 const today = (n = 0) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
 /* ---------- saved state: this browser at once, and the progress file kept by the local server ---------- */
-const fresh = { t: 0, lang: "", exam: "ielts", target: "C1", date: "", srs: {}, ans: {}, checked: {}, best: {}, done: {}, drafts: {}, level: "", mock: null, hist: [], ready: false, xp: {}, goal: 50, sound: true, day: null, perfect: 0, seen: {} };
+const fresh = { t: 0, lang: "", exam: "ielts", target: "C1", date: "", srs: {}, ans: {}, checked: {}, best: {}, done: {}, drafts: {}, level: "", mock: null, hist: [], ready: false, xp: {}, goal: 50, sound: true, day: null, perfect: 0, seen: {},
+  ui: "", name: "", about: "", photo: "", avP: "hi", avC: "u1", joined: "", auto: true, hearq: true, motion: true, size: "m", accent: "GB", rate: "1" };
 let S = structuredClone(fresh);
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) {}
 if (!LANGS[S.lang]) S.lang = LANGS[(navigator.language || "").slice(0, 2)] ? navigator.language.slice(0, 2) : "ar";
+if (!UI_LANGS[S.ui]) S.ui = !S.ready && UI_LANGS[(navigator.language || "").slice(0, 2)] ? navigator.language.slice(0, 2) : "en";
 let cloud = null, timer = 0, busy = false;
 function save() {
   S.t = Date.now();
@@ -34,6 +36,7 @@ function merge(c) {
       const [old, nu] = c.t > S.t ? [S, c] : [c, S];
       const srs = { ...old.srs }; for (const w in nu.srs) if (!srs[w] || nu.srs[w].t >= srs[w].t) srs[w] = nu.srs[w];
       S = { ...fresh, ...old, ...nu, srs, best: { ...old.best, ...nu.best }, drafts: { ...old.drafts, ...nu.drafts }, seen: { ...old.seen, ...nu.seen }, xp: { ...old.xp } };
+      for (const k of ["name", "about", "photo"]) S[k] = nu[k] || old[k] || ""; S.joined = [old.joined, nu.joined].filter(Boolean).sort()[0] || "";
       for (const d in nu.xp) S.xp[d] = Math.max(S.xp[d] || 0, nu.xp[d]);
 }
 function backup() {
@@ -43,17 +46,14 @@ function backup() {
 async function restore(file) {
   const m = $("#copy-msg");
   try {
-    const c = JSON.parse(await file.text()), map = x => x && typeof x === "object" && !Array.isArray(x);
-    if (!map(c) || typeof c.t !== "number" || !map(c.srs)) throw 0;
-    for (const k in fresh) if (map(fresh[k]) && !map(c[k])) c[k] = {};
-    if (!Array.isArray(c.hist)) c.hist = []; if (!LANGS[c.lang]) c.lang = S.lang;
-    merge(c); S.ready = true; save(); show(false); $("#copy-msg").textContent = "Progress loaded.";
+    const c = clean(JSON.parse(await file.text()));
+    merge(c); S.ready = true; save(); applyPrefs(); show(false); $("#copy-msg").textContent = "Progress loaded.";
   } catch (e) { m.textContent = "This is not an Exam Hall progress file."; }
 }
 (async () => {
   try {
     const { saved } = await api("progress");
-    if (saved) { merge(saved); if (!L && (!main.contains(document.activeElement) || document.activeElement === main)) show(false); }
+    if (saved) { merge(saved); applyPrefs(); if (!L && (!main.contains(document.activeElement) || document.activeElement === main)) show(false); }
     cloud = { set: s => api("progress", "PUT", s) }; if (S.t) save();
   } catch (e) {}
 })();
@@ -65,7 +65,7 @@ const dictation = Rec && (() => {
   return {
     onPartial: f => { on.partial = f; }, onFinal: f => { on.final = f; }, onState: f => { on.state = f; },
     start: () => new Promise((res, rej) => {
-      want = true; rec = new Rec(); rec.lang = "en-GB"; rec.continuous = rec.interimResults = true;
+      want = true; rec = new Rec(); rec.lang = "en-" + S.accent; rec.continuous = rec.interimResults = true;
       rec.onstart = () => { on.state?.({ state: "listening" }); res(); };
       rec.onresult = e => { let live = ""; for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript.trim(); if (e.results[i].isFinal) on.final?.({ text: t }); else live += (live ? " " : "") + t; } if (live) on.partial?.({ text: live }); };
       rec.onerror = e => { if (e.error !== "no-speech") want = false; rej({ code: e.error === "not-allowed" || e.error === "service-not-allowed" ? "not_granted" : e.error }); };
@@ -81,8 +81,8 @@ let speaking = false;
 const synth = window.speechSynthesis; synth?.getVoices();
 function stopSay() { speaking = false; synth?.cancel(); }
 function voiceFor(name) {
-  const all = synth.getVoices().filter(v => /^en/i.test(v.lang)).sort((a, b) => /GB/i.test(b.lang) - /GB/i.test(a.lang)), she = /female|zira|samantha|hazel|susan|sonia|libby|karen|moira|tessa|aria|jenny|serena|kate|martha/i;
-  const women = all.filter(v => she.test(v.name)), others = all.filter(v => !she.test(v.name)), woman = name === "airy" || name === "glassy", pool = woman ? (women.length ? women : others) : (others.length ? others : women);
+  const all = synth.getVoices().filter(v => /^en/i.test(v.lang)).sort((a, b) => b.lang.toUpperCase().includes(S.accent) - a.lang.toUpperCase().includes(S.accent)), she = /female|zira|samantha|hazel|susan|sonia|libby|karen|moira|tessa|aria|jenny|serena|kate|martha/i;
+  const mine = all.filter(v => v.lang.toUpperCase().includes(S.accent)), all2 = mine.length ? mine : all, women = all2.filter(v => she.test(v.name)), others = all2.filter(v => !she.test(v.name)), woman = name === "airy" || name === "glassy", pool = woman ? (women.length ? women : others) : (others.length ? others : women);
   return { voice: pool[(name === "glassy" || name === "rounded" ? 1 : 0) % (pool.length || 1)], pitch: { airy: 1.12, glassy: 1.05, rounded: .85 }[name] || .97 };
 }
 async function say(lines, rate = 1) {
@@ -92,7 +92,7 @@ async function say(lines, rate = 1) {
   return new Promise(res => {
     const quiet = setTimeout(() => { if (!synth.speaking) res(false); }, 5000);
     bits.forEach(([v, text], i) => {
-      const u = new SpeechSynthesisUtterance(text), c = voiceFor(v); u.lang = "en-GB"; u.rate = rate * .95; u.pitch = c.pitch; if (c.voice) u.voice = c.voice;
+      const u = new SpeechSynthesisUtterance(text), c = voiceFor(v); u.lang = "en-" + S.accent; u.rate = rate * .95 * S.rate; u.pitch = c.pitch; if (c.voice) u.voice = c.voice;
       u.onerror = () => { clearTimeout(quiet); res(false); }; if (i === bits.length - 1) u.onend = () => { clearTimeout(quiet); res(true); };
       synth.speak(u);
     });
@@ -140,9 +140,9 @@ function badges() {
     tier("medal", "u4", "Perfectionist", S.perfect, [1, 10, 50, 100], n => `Finish ${plural(n, "lesson")} with no mistakes`), tier("grammar", "u5", "Rule master", GRAMMAR.filter(g => S.best["g-" + g.id] != null).length, [1, 7, 14], n => `Finish ${plural(n, "grammar unit")}`), tier("exams", "u0", "Exam ready", S.hist.length, [1, 3, 5], n => `Finish ${plural(n, "mock exam")}`)];
 }
 function plan() {
-  if (!S.date) return `<p class="soft">Set your exam date below to see your study plan.</p>`;
+  if (!S.date) return `<p class="soft"><a href="#settings">Set your exam date</a> <span>to see your study plan.</span></p>`;
   const days = Math.round((new Date(S.date + "T12:00") - new Date(today() + "T12:00")) / DAY);
-  if (days < 1) return `<p>${days === 0 ? "Your exam is today. Eat well, arrive early and trust your work." : "That date has passed. Choose your next exam date."}</p>`;
+  if (days < 1) return `<p>${days === 0 ? "Your exam is today. Eat well, arrive early and trust your work." : "That date has passed. Choose your next exam date in Settings."}</p>`;
   let left = days; const P = [["Foundations", .35, "Two lessons on the path every day."], ["Exam skills", .35, "One skill a week, with its practice sets."], ["Timed practice", .2, "One full official practice test each week. Study every mistake."], ["Final review", .1, "Only review: flashcards, your errors and good sleep."]];
   return `<div class="row">${ic("calendar", 44)}<p><b class="big">${days}</b> ${days === 1 ? "day" : "days"} until ${esc(exam(S.exam).name)}</p></div><div class="phase">${P.map(([n, f, d], i) => { const k = i === 3 ? left : Math.min(left, Math.max(days > 3 ? 1 : 0, Math.round(days * f))); left -= k; return k ? `<div class="u${[0, 1, 3, 2][i]}"><strong>${n}, ${plural(k, "day")}</strong><p>${d}</p></div>` : ""; }).join("")}</div>`;
 }
@@ -210,17 +210,15 @@ const VIEWS = {
     const x = xpToday(), wk = weekRow();
     return `<div class="home"><div class="path"><a class="card mini gold" href="#me">${ic(x >= S.goal ? "medal" : "bolt", 38)}<span class="bar1"><span>${x >= S.goal ? "Daily goal reached. Well done!" : `Daily goal: ${x} of ${S.goal} XP`}</span>${meter(x, S.goal, "", "Daily goal")}</span></a>${pathHTML()}</div>
 <aside class="rail"><div class="card"><h2>${streak().now ? `${streak().now}-day streak` : "Start a streak today"}</h2>${wk}</div><div class="card"><h2>Daily quests</h2>${questHTML()}</div>
-<div class="card">${S.date && S.date >= today() ? `<div class="row">${ic("calendar", 44)}<p><b class="big">${Math.round((new Date(S.date + "T12:00") - new Date(today() + "T12:00")) / DAY)}</b> days to ${esc(exam(S.exam).name)}</p></div><a href="#me">See your study plan</a>` : `<h2>When is your exam?</h2><p class="soft">Set the date to get a study plan.</p><a class="btn" href="#me">Set exam date</a>`}</div>
+<div class="card">${S.date && S.date >= today() ? `<div class="row">${ic("calendar", 44)}<p><b class="big">${Math.round((new Date(S.date + "T12:00") - new Date(today() + "T12:00")) / DAY)}</b> days to ${esc(exam(S.exam).name)}</p></div><a href="#me">See your study plan</a>` : `<h2>When is your exam?</h2><p class="soft">Set the date to get a study plan.</p><a class="btn" href="#settings">Set exam date</a>`}</div>
 <div class="card"><h2>${S.level ? `Your level: ${S.level}` : "Find your level"}</h2><p class="soft">16 questions, about 8 minutes.</p><a class="btn" href="#level-check">${S.level ? "Check again" : "Take the test"}</a></div></aside></div>`;
   },
   me() {
-    const s = streak(), wk = Array.from({ length: 7 }, (_, i) => { const d = today(i - 6); return [new Date(d + "T12:00").toLocaleDateString("en", { weekday: "short" }), S.xp[d] || 0]; }), top = Math.max(...wk.map(w => w[1]), 10);
-    return hero("u1", "Your progress", TIPS[new Date().getDate() % TIPS.length], "hi") +
-      band(`<div class="statgrid">${[["flame", s.now, "day streak"], ["bolt", xpAll(), "total XP"], ["words", studied(), `of ${VOCAB.length} words studied`], ["exams", S.level || "–", "level, by last check"]].map(([i, v, t]) => `<div class="stat">${ic(i, 36)}<p><b>${v}</b><span>${t}</span></p></div>`).join("")}</div>
+    const s = streak(), wk = Array.from({ length: 7 }, (_, i) => { const d = today(i - 6); return [new Date(d + "T12:00").toLocaleDateString(S.ui, { weekday: "short" }), S.xp[d] || 0]; }), top = Math.max(...wk.map(w => w[1]), 10);
+    return band(`<div class="card profile"><div class="cover ${S.avC}"></div><a href="#me-edit" class="pic" aria-label="Edit profile">${avatar(112)}</a><div class="ptext"><h1>${userName()}</h1>${S.about ? `<p class="raw" dir="auto">${esc(S.about)}</p>` : ""}<p class="small soft">${S.joined ? `<span>Learning since</span> <span class="raw">${new Date(S.joined + "T12:00").toLocaleDateString(S.ui, { month: "long", year: "numeric" })}</span>` : TIPS[new Date().getDate() % TIPS.length]}</p></div><div class="row pbtn"><a class="btn" href="#me-edit">${ic("pencil", 20)}<span>Edit profile</span></a><a class="btn" href="#settings">${ic("cog", 20)}<span>Settings</span></a></div></div>`) + band(`<div class="statgrid">${[["flame", s.now, "day streak"], ["bolt", xpAll(), "total XP"], ["words", studied(), `of ${VOCAB.length} words studied`], ["exams", S.level || "–", "level, by last check"]].map(([i, v, t]) => `<div class="stat">${ic(i, 36)}<p><b>${v}</b><span>${t}</span></p></div>`).join("")}</div>
 <div class="cols"><div class="card"><h2>Daily quests</h2>${questHTML()}</div><div class="card"><h2>XP this week</h2><div class="wk" role="img" aria-label="${wk.map(w => w.join(" ")).join(", ")}">${wk.map(([d, v]) => `<div><div class="col">${v ? `<span>${v}</span><i style="height:${Math.max(6, Math.round(v / top * 82))}%"></i>` : `<i class="z"></i>`}</div>${d}</div>`).join("")}</div></div></div>
 <div class="card"><h2>Badges</h2><div class="ach">${badges().map(b => `<div class="${b.lv ? "" : "off"} ${b.u}"><span class="badge">${ic(b.icon, 38)}</span><div class="in"><h3>${b.name}</h3><span class="small soft">${b.lv === b.of ? "Complete" : b.text}</span>${b.lv === b.of ? "" : `<span class="row small soft" style="gap:8px;flex-wrap:nowrap">${meter(b.v, b.n, "s gold", b.name)}${Math.min(b.v, b.n)}/${b.n}</span>`}</div></div>`).join("")}</div></div>
-<div class="cols"><div class="card"><h2>Study plan</h2><div id="plan" class="stackv">${plan()}</div></div><div class="card"><h2>More to explore</h2><div class="stackv" style="gap:12px">${[["coach", "Coach", "Writing and speaking tasks"], ["skills", "Skills", "Four step-by-step methods"], ["exams", "Exams", "Compare seven exams and scores"]].map(([k, t, d]) => `<a class="tile" href="#${k}">${ic(k, 40)}<div><h3>${t}</h3><span class="small soft">${d}</span></div></a>`).join("")}</div></div></div>
-<div class="card"><h2>Settings</h2><div class="set"><label class="field">Translate to<select data-set="lang" id="set-lang">${options(Object.entries(LANGS), S.lang)}</select></label><label class="field">Exam<select data-set="exam" id="set-exam">${options(EXAMS.map(e => [e.id, e.name]), S.exam)}</select></label><label class="field">Exam date<input data-set="date" id="set-date" type="date" value="${esc(S.date)}"></label><label class="field">Target level<select data-set="target" id="set-target">${options(LEVELS.map(l => [l, l]), S.target)}</select></label><label class="field">Daily goal<select data-set="goal" id="set-goal">${options(GOALS.map(([v, t]) => [v, `${v} XP, ${t}`]), S.goal)}</select></label></div><div class="row"><button type="button" data-th></button><button type="button" data-sound>${S.sound ? "Turn sounds off" : "Turn sounds on"}</button></div><h3>Move your progress</h3><p class="small soft">Save a file here, send it to your other device, and load it there. Both sets of progress are combined.</p><div class="row"><button type="button" data-backup>Save progress file</button><label class="btn" for="copy-in">Load progress file</label><input class="sr" type="file" id="copy-in" accept=".json,application/json"><span id="copy-msg" role="status"></span></div></div>`);
+<div class="cols"><div class="card"><h2>Study plan</h2><div id="plan" class="stackv">${plan()}</div></div><div class="card"><h2>More to explore</h2><div class="stackv" style="gap:12px">${[["coach", "Coach", "Writing and speaking tasks"], ["skills", "Skills", "Four step-by-step methods"], ["exams", "Exams", "Compare seven exams and scores"]].map(([k, t, d]) => `<a class="tile" href="#${k}">${ic(k, 40)}<div><h3>${t}</h3><span class="small soft">${d}</span></div></a>`).join("")}</div></div></div>`);
   },
   exams() {
     return hero("u1", "Choose the right exam", "First read your scholarship's rules: which exams it accepts, and the score you need in each skill.", "grad") +
@@ -308,14 +306,80 @@ function listWords() {
 }
 function weekRow() {
   const mon = -((new Date().getDay() + 6) % 7);
-  return `<div class="week">${["M", "T", "W", "T", "F", "S", "S"].map((n, i) => { const d = today(mon + i), on = S.xp[d]; return `<span class="${on ? "on" : ""} ${d === today() ? "t" : ""}">${n}<i>${ic("check", 18)}</i></span>`; }).join("")}</div>`;
+  return `<div class="week">${Array.from({ length: 7 }, (_, i) => { const d = today(mon + i), n = new Date(d + "T12:00").toLocaleDateString(S.ui, { weekday: "narrow" }), on = S.xp[d]; return `<span class="${on ? "on" : ""} ${d === today() ? "t" : ""}">${n}<i>${ic("check", 18)}</i></span>`; }).join("")}</div>`;
+}
+
+/* ---------- profile and settings ---------- */
+const AV_POSES = ["hi", "cheer", "think", "read", "grad", "sleep"], AV_COLOURS = ["u0", "u1", "u2", "u3", "u4", "u5"];
+const PHOTO = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/;
+const avatar = (size, p = S) => `<span class="avatar ${p.photo ? "" : p.avC}" style="--s:${size}px">${p.photo ? `<img src="${p.photo}" alt="">` : fenn(p.avP, size)}</span>`;
+const userName = () => S.name ? `<span class="raw" dir="auto">${esc(S.name)}</span>` : "Your profile";
+const toggle = (key, title, text) => `<div class="srow"><div><h3 id="t-${key}">${title}</h3><p class="small soft">${text}</p></div><button type="button" class="switch" role="switch" id="set-${key}" data-toggle="${key}" aria-checked="${!!S[key]}" aria-labelledby="t-${key}"><i></i></button></div>`;
+const pickRow = (key, title, text, list, val) => `<div class="srow"><label for="set-${key}"><h3>${title}</h3><p class="small soft">${text}</p></label><select data-set="${key}" id="set-${key}">${options(list, val)}</select></div>`;
+const segRow = (key, title, text, list, val) => `<div class="srow"><div><h3 id="t-${key}">${title}</h3><p class="small soft">${text}</p></div><div class="seg" role="group" aria-labelledby="t-${key}">${list.map(([v, t]) => `<button type="button" data-seg="${key}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div></div>`;
+const themeNow = () => document.documentElement.dataset.theme || "system";
+function setTheme(v) { if (v === "system") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = v; try { v === "system" ? localStorage.removeItem("examhall-theme") : localStorage.setItem("examhall-theme", v); } catch (e) {} label(); }
+function applyPrefs() { const r = document.documentElement; r.dataset.size = S.size; r.toggleAttribute("data-calm", !S.motion); setUI(S.ui); }
+const group = (icon, title, rows) => `<section class="card sgroup"><h2>${ic(icon, 32)}${title}</h2>${rows}</section>`;
+function settingsView() {
+  return band(`<h1>Settings</h1><a class="card who" href="#me-edit">${avatar(64)}<div><h2>${userName()}</h2><span class="soft small">Edit your name, picture and goal</span></div>${ic("next", 24)}</a>`) + band(
+    group("gear", "App", pickRow("ui", "App language", "Menus, buttons and messages. Lessons stay in English.", Object.entries(UI_LANGS), S.ui) + pickRow("lang", "Translate words to", "The language of word meanings in lessons.", Object.entries(LANGS).map(([k, v]) => [k, v.split(" ")[0]]), S.lang)
+      + segRow("theme", "Appearance", "System follows your phone or computer.", [["system", "System"], ["light", "Light"], ["dark", "Dark"]], themeNow()) + segRow("size", "Text size", "Makes everything on the page bigger.", [["m", "Normal"], ["l", "Large"], ["xl", "Largest"]], S.size) + toggle("motion", "Animations", "Confetti, moving buttons and transitions."))
+    + group("ears", "Sound and voice", toggle("sound", "Sound effects", "Short sounds for right and wrong answers.") + toggle("auto", "Say words automatically", "Hear each word when it appears in a lesson.") + toggle("hearq", "Listening questions", "Turn this off when you cannot listen.")
+      + segRow("accent", "Voice accent", "Used when your device has that voice.", [["GB", "British"], ["US", "American"]], S.accent) + segRow("rate", "Voice speed", "For words, sentences and recordings.", [["0.8", "Slow"], ["1", "Normal"], ["1.15", "Fast"]], S.rate) + `<div class="row"><button type="button" data-try>${ic("sound", 22)}<span>Test the voice</span></button></div>`)
+    + group("target", "Learning", pickRow("exam", "Exam", "Shown on your home page and study plan.", EXAMS.map(e => [e.id, e.name]), S.exam) + `<div class="srow"><label for="set-date"><h3>Exam date</h3><p class="small soft">Needed for your study plan.</p></label><input data-set="date" id="set-date" type="date" value="${esc(S.date)}"></div>`
+      + pickRow("target", "Target level", "The level your scholarship asks for.", LEVELS.map(l => [l, l]), S.target) + pickRow("goal", "Daily goal", "How much you want to do each day.", GOALS.map(([v, t]) => [v, `${v} XP, ${t}`]), S.goal))
+    + group("chest", "Your data", `<div class="srow"><div><h3>Move your progress</h3><p class="small soft">Save a file here, send it to your other device, and load it there. Both sets of progress are combined.</p></div><div class="row"><button type="button" data-backup>Save progress file</button><label class="btn" for="copy-in">Load progress file</label><input class="sr" type="file" id="copy-in" accept=".json,application/json"></div></div><p id="copy-msg" role="status"></p>
+<div class="srow"><div><h3>Reset progress</h3><p class="small soft">Clears lessons, words, XP and streak. Keeps your profile and settings.</p></div><button type="button" class="warn" data-wipe="progress">Reset</button></div>
+<div class="srow"><div><h3>Delete everything</h3><p class="small soft">Removes your profile, settings and progress from this device.</p></div><button type="button" class="warn" data-wipe="all">Delete</button></div>`)
+    + `<p class="small soft">Your profile and progress stay on this device. There is no account, and nobody else can see them.</p>`);
+}
+let draftMe = null;
+function editView() {
+  draftMe ||= { photo: S.photo, avP: S.avP, avC: S.avC };
+  return band(`${crumb("#me", "Profile")}<h1>Edit profile</h1><form class="card editme" id="edit-form"><div class="avpick"><div id="av-now">${avatar(132, draftMe)}</div><div class="row"><label class="btn" for="av-file">Use my photo</label><input class="sr" type="file" id="av-file" accept="image/*"><button type="button" class="quiet" data-nophoto ${draftMe.photo ? "" : "hidden"}>Remove photo</button></div><p id="av-msg" role="status" class="small soft"></p></div>
+<fieldset><legend>Character</legend><div class="avs">${AV_POSES.map((p, i) => `<button type="button" class="av" data-av="avP" data-v="${p}" aria-label="Fenn ${i + 1}" aria-pressed="${!draftMe.photo && draftMe.avP === p}">${fenn(p, 64)}</button>`).join("")}</div></fieldset>
+<fieldset><legend>Colour</legend><div class="avs">${AV_COLOURS.map((c, i) => `<button type="button" class="dot ${c}" data-av="avC" data-v="${c}" aria-label="Colour ${i + 1}" aria-pressed="${!draftMe.photo && draftMe.avC === c}"></button>`).join("")}</div></fieldset>
+<label class="field" for="me-name">Name<input id="me-name" maxlength="30" autocomplete="nickname" dir="auto" placeholder="What should Fenn call you?" value="${esc(draftMe.name ?? S.name)}"></label>
+<label class="field" for="me-about">My goal<input id="me-about" maxlength="90" dir="auto" autocomplete="off" placeholder="For example: a master's scholarship in 2027" value="${esc(draftMe.about ?? S.about)}"></label>
+<div class="row"><button type="submit" class="main">Save changes</button><a class="btn quiet" href="#me">Cancel</a></div></form>`);
+}
+const keepText = () => { if ($("#me-name")) { draftMe.name = $("#me-name").value; draftMe.about = $("#me-about").value; } };
+async function readPhoto(file) {
+  const m = $("#av-msg");
+  try {
+    const img = await createImageBitmap(file), n = Math.min(img.width, img.height), c = document.createElement("canvas"); c.width = c.height = 240;
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, 240, 240); x.drawImage(img, (img.width - n) / 2, (img.height - n) / 2, n, n, 0, 0, 240, 240);
+    keepText(); draftMe.photo = c.toDataURL("image/jpeg", .85); show(false);
+  } catch (e) { if (m) m.textContent = "This picture could not be opened. Try a JPG or PNG."; }
+}
+function wipe(all) {
+  ask("sad", all ? "Delete everything?" : "Reset your progress?", all ? "Your profile, settings and progress will be removed from this device. This cannot be undone." : "Your lessons, words, XP and streak will be cleared. This cannot be undone.", "Keep it", all ? "Delete everything" : "Reset progress", async () => {
+    const keep = ["ui", "lang", "exam", "target", "date", "goal", "sound", "auto", "hearq", "motion", "size", "accent", "rate", "name", "about", "photo", "avP", "avC", "joined", "ready"], old = S;
+    S = structuredClone(fresh); if (all) { S.ui = old.ui; S.lang = old.lang; setTheme("system"); ob = 0; } else for (const k of keep) S[k] = old[k];
+    deck = null; draftMe = null; save(); applyPrefs(); clearTimeout(timer); if (cloud) push();
+    if (location.hash !== "#home" && location.hash) location.hash = "home"; else show();
+  });
+}
+// a progress file can come from anywhere, so keep only values of the right shape
+function clean(c) {
+  const map = x => x && typeof x === "object" && !Array.isArray(x), one = (k, list) => { if (!list.includes(c[k])) c[k] = fresh[k]; };
+  if (!map(c) || typeof c.t !== "number" || !map(c.srs)) throw 0;
+  for (const k in fresh) { if (map(fresh[k]) && !map(c[k])) c[k] = {}; if (typeof fresh[k] === "boolean") c[k] = c[k] === undefined ? fresh[k] : !!c[k]; if (typeof fresh[k] === "string") c[k] = typeof c[k] === "string" ? c[k] : fresh[k]; }
+  if (!Array.isArray(c.hist)) c.hist = []; if (!map(c.mock)) c.mock = null; if (!map(c.day)) c.day = null;
+  c.xp = Object.fromEntries(Object.entries(c.xp).filter(([d, n]) => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(n) && n >= 0));
+  c.srs = Object.fromEntries(Object.entries(c.srs).filter(([, v]) => map(v) && Number.isFinite(v.b) && /^\d{4}-\d\d-\d\d$/.test(v.d)));
+  c.perfect = +c.perfect || 0; one("goal", GOALS.map(g => g[0])); one("exam", EXAMS.map(e => e.id)); one("target", LEVELS); one("level", ["", "A1", "A2", ...LEVELS]); one("avP", AV_POSES); one("avC", AV_COLOURS); one("size", ["m", "l", "xl"]); one("accent", ["GB", "US"]); one("rate", ["0.8", "1", "1.15"]);
+  if (!UI_LANGS[c.ui]) c.ui = S.ui; if (!LANGS[c.lang]) c.lang = S.lang; if (!PHOTO.test(c.photo) || c.photo.length > 2e5) c.photo = ""; for (const k of ["date", "joined"]) if (!/^\d{4}-\d\d-\d\d$/.test(c[k])) c[k] = "";
+  c.name = c.name.slice(0, 30); c.about = c.about.slice(0, 90); return c;
 }
 
 /* ---------- first visit ---------- */
 let ob = 0;
 const OB = [
-  () => ["Hi! I'm Fenn. I'll help you get the English score you need.", ""],
-  () => ["Which language should I translate into?", choiceSet("lang", Object.entries(LANGS).map(([k, v]) => [k, v]), S.lang)],
+  () => ["Hi! I'm Fenn. I'll help you get the English score you need.", `<div class="langs">${Object.entries(UI_LANGS).map(([k, v]) => `<button type="button" class="choice raw" lang="${k}" data-pickset="ui" data-v="${k}" aria-pressed="${k === S.ui}">${v}</button>`).join("")}</div>`],
+  () => ["What should I call you?", `<label class="field" for="ob-name">Name<input id="ob-name" maxlength="30" autocomplete="nickname" dir="auto" data-set="name" value="${esc(S.name)}"></label><p class="soft small">It stays on this device. You can leave it empty.</p>`],
+  () => ["Which language should I translate into?", choiceSet("lang", Object.entries(LANGS).map(([k, v]) => [k, v.split(" ")[0]]), S.lang)],
   () => ["Which exam will you take?", choiceSet("exam", EXAMS.map(e => [e.id, e.name]), S.exam)],
   () => ["Which level does your scholarship ask for?", choiceSet("target", [["B1", "B1, everyday English"], ["B2", "B2, many bachelor's degrees"], ["C1", "C1, most master's degrees"], ["C2", "C2, near-native"]], S.target)],
   () => ["How much will you study each day?", choiceSet("goal", GOALS.map(([v, t]) => [v, `${v} XP a day, ${t}`]), S.goal)],
@@ -324,7 +388,7 @@ const OB = [
 const choiceSet = (key, list, val) => `<div class="choices ${list.length > 4 ? "two" : ""}">${list.map(([v, t]) => `<button type="button" class="choice" data-pickset="${key}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div>`;
 function startView() {
   const [say1, body] = OB[ob]();
-  return `<div class="lesson"><div class="ltop">${ob ? `<button type="button" data-ob="-1" aria-label="Back">${ic("back", 26)}</button>` : ""}${meter(ob + 1, OB.length + 1, "", "Setup")}</div><div class="lbody">${ob ? `<div class="scene">${fenn("read", 130)}<div class="bubble"><h1 style="font-size:21px">${say1}</h1></div></div>${body}` : `<div class="end stackv">${fenn("hi", 230)}<h1 style="color:var(--ink)">${say1}</h1></div>`}</div><div class="lfoot"><div><span></span><button type="button" class="main" data-ob="1">${ob === OB.length - 1 ? "Start learning" : "Continue"}</button></div></div></div>`;
+  return `<div class="lesson"><div class="ltop">${ob ? `<button type="button" data-ob="-1" aria-label="Back">${ic("back", 26)}</button>` : ""}${meter(ob + 1, OB.length + 1, "", "Setup")}</div><div class="lbody">${ob ? `<div class="scene">${fenn("read", 130)}<div class="bubble"><h1 style="font-size:21px">${say1}</h1></div></div>${body}` : `<div class="end stackv">${fenn("hi", 230)}<h1 style="color:var(--ink)">${say1}</h1>${body}</div>`}</div><div class="lfoot"><div><span></span><button type="button" class="main" data-ob="1">${ob === OB.length - 1 ? "Start learning" : "Continue"}</button></div></div></div>`;
 }
 
 /* ---------- lesson player ---------- */
@@ -345,6 +409,7 @@ function buildLesson(id) {
 function lessonView(id) {
   if (!L || L.id !== id) {
     const b = buildLesson(id); if (!b?.steps.length) { L = null; return `<div class="lbody end">${fenn("hi", 180)}<h1>Nothing to do here</h1><a class="btn main" href="#home">Go to your path</a></div>`; }
+    if (!S.hearq) b.steps = b.steps.filter(s => !s.listen);
     L = { ...b, id, i: 0, total: b.steps.length, ok: 0, first: 0, asked: 0, res: [], miss: new Set(), wordsSeen: new Map(), t0: Date.now(), sel: null, done: false };
   }
   return `<div class="lesson" id="lesson"></div>`;
@@ -366,7 +431,7 @@ function drawStep() {
   $("#lesson").innerHTML = `<div class="ltop"><button type="button" data-l="leave" aria-label="Leave the lesson">${ic("close", 24)}</button>${meter(L.ok, L.total, "", "Lesson progress")}</div><div class="lbody">${stepHTML(s)}</div><div class="lfoot"></div>`;
   footer("", info ? `<span></span><button type="button" class="main" data-l="next">Continue</button>` : s.k === "match" ? `<button type="button" class="quiet" data-l="skip">Skip</button><span></span>` : `<button type="button" class="quiet" data-l="${s.listen ? "mute" : "skip"}">${s.listen ? "Can't listen now" : "Skip"}</button><button type="button" class="main" data-l="check" disabled>Check</button>`);
   scrollTo(0, 0); if (s.k === "type") $("#l-in").focus({ preventScroll: true }); else if (info) $("[data-l=next]").focus({ preventScroll: true }); else main.focus({ preventScroll: true });
-  if (s.k === "learn" || s.listen) say([["buttery", s.v.w]]); else if (s.say) say([["buttery", s.say]]); else stopSay();
+  if (s.listen || s.k === "learn" && S.auto) say([["buttery", s.v.w]]); else if (s.say && S.auto) say([["buttery", s.say]]); else stopSay();
 }
 function settle(ok) {
   if (L.done) return; L.done = true; const s = L.steps[L.i], f = L.id === "level";
@@ -376,7 +441,7 @@ function settle(ok) {
   document.querySelectorAll("[data-choice]").forEach((b, i) => { b.disabled = true; if (s.o[i] === s.a) b.classList.add("good"); else if (i === L.sel) b.classList.add("bad"); }); const inp = $("#l-in"); if (inp) inp.disabled = true;
   document.querySelectorAll("[data-pair]").forEach(b => { b.disabled = true; });
   const bar = $(".ltop .meter"); bar.firstChild.style.width = L.ok / L.total * 100 + "%"; bar.setAttribute("aria-valuenow", L.ok); chime(ok ? "ok" : "no");
-  const why = s.e ? `<p ${s.el ? `lang="${s.el}" dir="auto"` : ""}>${esc(s.e)}</p>` : "", sayIt = s.v && !s.listen && !s.say; if (sayIt) say([["buttery", s.v.w]]);
+  const why = s.e ? `<p ${s.el ? `lang="${s.el}" dir="auto"` : ""}>${esc(s.e)}</p>` : "", sayIt = S.auto && s.v && !s.listen && !s.say; if (sayIt) say([["buttery", s.v.w]]);
   footer(ok ? "good" : "bad", `<div class="say" role="status"><span>${ic(ok ? "check" : "close", 34)}</span><div><h2>${ok ? PRAISE[L.i % PRAISE.length] : "Correct answer:"}</h2>${ok ? "" : `<p ${s.tl && s.k === "pick" ? `lang="${s.tl}" dir="auto"` : ""}>${s.k === "match" ? "You will see these pairs again." : esc(s.a)}</p>`}${why}</div></div><button type="button" class="main ${ok ? "" : "r"}" data-l="next">Continue</button>`);
   $("[data-l=next]").focus({ preventScroll: true });
 }
@@ -419,14 +484,14 @@ function streakScreen() {
   const n = streak().now; $("#lesson").innerHTML = `<div></div><div class="lbody end st"><div class="flamebig">${ic("flame", 170)}</div><h1>${n}-day streak!</h1><div class="card" style="width:min(360px,100%)">${weekRow()}</div><p>${n === 1 ? "Come back tomorrow to keep it going." : "You are building a real habit. Keep it going tomorrow."}</p></div><div class="lfoot"><div><span></span><button type="button" class="main" data-l="end">Continue</button></div></div>`;
   $("[data-l=end]").focus({ preventScroll: true });
 }
-const confetti = () => `<div class="confetti" aria-hidden="true">${Array.from({ length: 36 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${["#58cc02", "#1cb0f6", "#ffc800", "#ff4b4b", "#ce82ff", "#ff9600"][i % 6]};--t:${2 + Math.random() * 2}s;--d:${Math.random() * .7}s;--m:${Math.random() * 160 - 80}px;--r:${Math.random() * 900 - 450}deg"></i>`).join("")}</div>`;
+const confetti = () => !S.motion ? "" : `<div class="confetti" aria-hidden="true">${Array.from({ length: 36 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${["#58cc02", "#1cb0f6", "#ffc800", "#ff4b4b", "#ce82ff", "#ff9600"][i % 6]};--t:${2 + Math.random() * 2}s;--d:${Math.random() * .7}s;--m:${Math.random() * 160 - 80}px;--r:${Math.random() * 900 - 450}deg"></i>`).join("")}</div>`;
 function ask(pose, title, text, stay, go, then) {
   const d = $("#ask"); d.innerHTML = `${fenn(pose, 130)}<h2>${title}</h2><p>${text}</p><button type="button" class="main b" data-stay>${stay}</button><button type="button" class="quiet" data-go2 style="color:var(--redT)">${go}</button>`;
   d.showModal(); $("[data-stay]", d).onclick = () => d.close(); $("[data-go2]", d).onclick = () => { d.close(); then(); };
 }
 
 /* ---------- routing ---------- */
-const NAV = [["home", "Learn"], ["words", "Words"], ["grammar", "Grammar"], ["practice", "Practice"], ["coach", "Coach"], ["skills", "Skills"], ["exams", "Exams"], ["me", "Me"]];
+const NAV = [["home", "Learn"], ["words", "Words"], ["grammar", "Grammar"], ["practice", "Practice"], ["coach", "Coach"], ["skills", "Skills"], ["exams", "Exams"], ["me", "Profile"], ["settings", "Settings"]];
 function route() {
   const h = location.hash.slice(1) || "home", i = h.indexOf("-"), a = i < 0 ? h : h.slice(0, i), b = i < 0 ? "" : h.slice(i + 1);
   if (!S.ready && !S.mock?.run) return ["", startView, true];
@@ -439,21 +504,24 @@ function route() {
   if (a === "skill") return ["skills", () => VIEWS.skill(b)];
   if (a === "practice") return USE.some(u => u.id === b) ? ["", () => lessonView("u-" + b), true] : ["practice", () => b ? VIEWS.set(b) : VIEWS.practice()];
   if (a === "coach") return ["coach", () => b ? VIEWS.task(b) : VIEWS.coach()];
+  if (a === "settings") return ["settings", settingsView];
+  if (h === "me-edit") return ["me", editView];
   return ["exams", "skills", "me"].includes(a) ? [a, VIEWS[a]] : ["home", VIEWS.home];
 }
 function drawStats() {
   const s = streak().now, w = due().length;
+  $("#meBtn").innerHTML = avatar(44);
   $("#stats").innerHTML = `<a class="chip f ${S.xp[today()] ? "on" : ""}" href="#me" aria-label="${s}-day streak">${ic("flame", 28)}${s}</a><a class="chip x" href="#me" aria-label="${xpAll()} XP">${ic("bolt", 28)}${xpAll()}</a><a class="chip w" href="${w ? "#lesson-due" : "#words"}" aria-label="${plural(w, "word")} to review">${ic("words", 26)}${w}</a>`;
 }
 function show(move = true) {
   clearInterval(mtick); const [nav, view, full] = route(); if (!full) L = null; main.innerHTML = view();
   const running = location.hash === "#mock" && !!S.mock?.run; document.body.toggleAttribute("data-exam", running); document.body.toggleAttribute("data-full", !!full); if (running) mockClock(); drawChart();
-  for (const a of document.querySelectorAll("nav a")) { const k = a.getAttribute("href").slice(1); k === nav || k === "me" && a.closest("#tabs") && ["coach", "skills", "exams"].includes(nav) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); }
-  $("#lang").value = S.lang; drawStats(); label(); listWords(); count(); if ($("[data-mic]")) micReady();
+  for (const a of document.querySelectorAll("nav a")) { const k = a.getAttribute("href").slice(1); k === nav || k === "me" && a.closest("#tabs") && ["coach", "skills", "exams", "settings"].includes(nav) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"); }
+  drawStats(); label(); listWords(); count(); if ($("[data-mic]")) micReady();
   if (L && $("#lesson")) return drawStep();
   if (move) { scrollTo(0, 0); main.focus({ preventScroll: true }); const now = $(".node.now"); if (now && nav === "home" && studied()) { const r = now.getBoundingClientRect(); if (r.bottom > innerHeight - 150) scrollTo(0, r.top - innerHeight / 2); } }
 }
-addEventListener("hashchange", () => { stopSay(); mplay = -1; stopClock(); stopMic(); pop.hidden = true; $("#ask").open && $("#ask").close(); deck = null; flip = false; L = null; ai?.abort(); show(); });
+addEventListener("hashchange", () => { stopSay(); mplay = -1; stopClock(); stopMic(); pop.hidden = true; $("#ask").open && $("#ask").close(); deck = null; flip = false; L = null; draftMe = null; ai?.abort(); show(); });
 
 /* ---------- timer ---------- */
 const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
@@ -680,16 +748,21 @@ function mockClick(b, d) {
 document.addEventListener("click", e => {
   const b = e.target.closest("button,.tw"); if (!e.target.closest(".tip,.node")) closeTip(); if (!b || b.closest("#ask")) return; const d = b.dataset;
   if (b.classList.contains("tw")) { if (getSelection()?.toString()) return; const s = b.closest("p,div").textContent, i = s.indexOf(b.textContent); return look(b.textContent, s.slice(Math.max(0, i - 120), i + 120)); }
-  if ("th" in d) { const n = dark() ? "light" : "dark"; document.documentElement.dataset.theme = n; try { localStorage.setItem("examhall-theme", n); } catch (x) {} return label(); }
+  if ("th" in d) return setTheme(dark() ? "light" : "dark");
+  if (d.toggle) { S[d.toggle] = !S[d.toggle]; save(); b.setAttribute("aria-checked", S[d.toggle]); applyPrefs(); return chime(S[d.toggle] ? "ok" : "tap"); }
+  if (d.seg) { if (d.seg === "theme") setTheme(d.v); else { S[d.seg] = d.v; save(); applyPrefs(); } b.parentNode.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); return chime("tap"); }
+  if ("try" in d) return void say([["buttery", "Hello! This is how I sound. Good luck with your exam."]]).then(ok => { if (!ok && b.isConnected && !speaking) b.lastElementChild.textContent = "No voice on this device"; });
+  if (d.wipe) return wipe(d.wipe === "all");
+  if (d.av) { keepText(); draftMe[d.av] = d.v; draftMe.photo = ""; show(false); chime("tap"); return $(`[data-av="${d.av}"][data-v="${d.v}"]`).focus(); }
+  if ("nophoto" in d) { keepText(); draftMe.photo = ""; show(false); return $("[data-av]").focus(); }
   if (mockClick(b, d)) return;
   if (d.node) return openTip(b);
   if (d.l) return lessonClick(d.l);
   if (d.choice) { if (L.done) return; L.sel = +d.choice; document.querySelectorAll("[data-choice]").forEach((x, i) => x.setAttribute("aria-pressed", i === L.sel)); $("[data-l=check]").disabled = false; return chime("tap"); }
   if (d.pair) return tapPair(b);
-  if (d.ob) { ob += +d.ob; if (ob >= OB.length) { S.ready = true; save(); if (location.hash && location.hash !== "#home") { location.hash = "home"; return; } } return show(); }
-  if (d.pickset) { S[d.pickset] = d.pickset === "goal" ? +d.v : d.v; save(); chime("tap"); document.querySelectorAll("[data-pickset]").forEach(x => x.setAttribute("aria-pressed", x === b)); return; }
+  if (d.ob) { ob += +d.ob; if (ob >= OB.length) { S.ready = true; S.joined ||= today(); save(); if (location.hash && location.hash !== "#home") { location.hash = "home"; return; } } return show(); }
+  if (d.pickset) { S[d.pickset] = d.pickset === "goal" ? +d.v : d.v; save(); if (d.pickset === "ui") { applyPrefs(); shell(); show(false); return $(`[data-v="${d.v}"]`).focus(); } chime("tap"); document.querySelectorAll("[data-pickset]").forEach(x => x.setAttribute("aria-pressed", x === b)); return; }
   if ("backup" in d) return backup();
-  if ("sound" in d) { S.sound = !S.sound; save(); b.textContent = S.sound ? "Turn sounds off" : "Turn sounds on"; return chime("ok"); }
   if (d.learned) {
     const w = d.learned.startsWith("coach-"); if (w && wc($("#draft").value) < 15) { $("#feedback").innerHTML = `<h2>Feedback</h2><p>Write at least 15 words first.</p>`; return; }
     S.seen[d.learned] = 1; payOnce(d.learned, w ? 20 : 5); save(); drawStats(); const det = w && $("main details"); if (det) { det.open = true; return det.scrollIntoView({ block: "center" }); } location.hash = "home"; return;
@@ -726,22 +799,29 @@ document.addEventListener("input", e => {
   else if (t.id === "w-find") { filter.q = t.value; listWords(); }
   else if (t.id === "l-in") $("[data-l=check]").disabled = !t.value.trim();
 });
+document.addEventListener("submit", e => {
+  if (e.target.id !== "edit-form") return; e.preventDefault(); keepText();
+  Object.assign(S, { photo: draftMe.photo, avP: draftMe.avP, avC: draftMe.avC, name: draftMe.name.trim(), about: draftMe.about.trim() }); save(); chime("ok"); location.hash = "me";
+});
 document.addEventListener("change", e => {
   const t = e.target, d = t.dataset;
   if (t.id === "copy-in") { if (t.files[0]) restore(t.files[0]); return; }
-  if (d.set) { S[d.set] = d.set === "goal" ? +t.value : t.value; save(); if (S.ready) { show(false); document.getElementById(t.id)?.focus(); } }
+  if (t.id === "av-file") { if (t.files[0]) readPhoto(t.files[0]); return; }
+  if (d.set) { S[d.set] = d.set === "goal" ? +t.value : t.value.trim(); save(); if (d.set === "ui") { applyPrefs(); shell(); } if (S.ready) { show(false); document.getElementById(t.id)?.focus(); } }
   else if (d.own) { S.mock.bands[d.own] = t.value === "" ? null : +t.value; save(); show(false); $("#own-" + d.own)?.focus(); }
   else if (t.id === "typing") { S.mock.typing = t.checked; save(); $("#sp-min").textContent = t.checked ? 30 : 14; }
   else if ("band" in d) { const v = [...document.querySelectorAll("[data-band]")].reduce((s, x) => s + +x.value, 0) / 4; $("#overall").textContent = Math.floor(v * 2 + .5) / 2; }
 });
 const dark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
-const label = () => { const n = dark() ? "Light" : "Dark"; for (const b of document.querySelectorAll("[data-th]")) { b.innerHTML = ic(dark() ? "sun" : "moon", 24) + (b.id === "theme" ? "" : n + " mode"); b.setAttribute("aria-label", n + " mode"); } };
+const label = () => { const n = dark() ? "Light" : "Dark"; for (const b of document.querySelectorAll("[data-th]")) { b.innerHTML = ic(dark() ? "sun" : "moon", 24); b.setAttribute("aria-label", n + " mode"); } };
 new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", label);
-$("#lang").innerHTML = options(Object.entries(LANGS), S.lang);
-$("#side").innerHTML = NAV.map(([k, t]) => `<a href="#${k}">${ic(k, 34)}${t}</a>`).join("");
-$("#tabs").innerHTML = NAV.filter(([k]) => ["home", "words", "grammar", "practice", "me"].includes(k)).map(([k, t]) => `<a href="#${k}">${ic(k, 31)}${t}</a>`).join("");
-document.querySelectorAll(".brand").forEach(b => { b.innerHTML = fenn("hi", 44).replace('viewBox="0 0 200 200"', 'viewBox="4 4 192 146"') + (b.classList.contains("small") ? "" : "examhall"); });
+function shell() {
+  $("#side").innerHTML = NAV.map(([k, t]) => `<a href="#${k}">${ic(k === "settings" ? "gear" : k, 34)}<span>${t}</span></a>`).join("");
+  $("#tabs").innerHTML = NAV.filter(([k]) => ["home", "words", "grammar", "practice", "me"].includes(k)).map(([k, t]) => `<a href="#${k}">${ic(k, 31)}<span>${t}</span></a>`).join("");
+}
+document.querySelectorAll(".brand").forEach(b => { b.innerHTML = fenn("hi", 44).replace('viewBox="0 0 200 200"', 'viewBox="4 4 192 146"') + (b.classList.contains("small") ? "" : `<span class="raw">examhall</span>`); });
+applyPrefs(); shell();
 show(false);
 if (!LOCAL && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 }

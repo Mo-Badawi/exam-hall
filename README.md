@@ -21,15 +21,22 @@ A free, friendly course for English proficiency exams, with a learning path of s
 - **Mock exam:** a full IELTS-style test with real timing and band estimates
 - **Exam guide:** IELTS, TOEFL iBT, PTE Academic, Duolingo English Test, Cambridge C1 Advanced, Oxford Test of English Advanced and TOEIC
 - **Motivation:** XP, day streak, daily goal, quests and badges
+- **Your profile:** name, goal, and a photo or one of six Fenn characters and colours
+- **Settings:** light, dark or system theme, text size, animations, sounds, voice accent and speed, daily goal and exam date
+- **Five app languages:** English, Arabic (right to left), French, Spanish and Turkish. Lessons and exam tasks stay in English
 - **Works everywhere:** phone and computer, light and dark mode, and offline after the first visit
 
 | Learn | Practise | Remember |
 | :---: | :---: | :---: |
 | <img src=".github/images/phone-path.png" width="240" alt="Learning path on a phone"> | <img src=".github/images/phone-lesson.png" width="240" alt="A lesson question with its explanation"> | <img src=".github/images/phone-words.png" width="240" alt="Word list in dark mode"> |
 
+| Your profile | Your settings |
+| :---: | :---: |
+| <img src=".github/images/phone-profile.png" width="240" alt="Profile with a name, goal, streak and quests"> | <img src=".github/images/phone-settings.png" width="240" alt="Settings for language, appearance and sound"> |
+
 ## Use it on a phone
 
-Open the [app](https://mo-badawi.github.io/exam-hall/) and choose **Add to Home Screen** in the browser menu. Progress stays on that device. To combine two devices, use **Move your progress** in the Me tab.
+Open the [app](https://mo-badawi.github.io/exam-hall/) and choose **Add to Home Screen** in the browser menu. Progress stays on that device. To combine two devices, use **Move your progress** in Settings.
 
 ## Run it on a computer
 
@@ -70,6 +77,7 @@ The app is plain HTML, CSS and JavaScript, with no build step.
 | `docs/vocab.js`, `lessons.js`, `practice.js`, `mock.js` | Course content |
 | `docs/lesson.js` | The path, and how each lesson is built |
 | `docs/app.js`, `app.css`, `art.js` | The app, its design, and its original artwork |
+| `docs/i18n.js` | The app language: one line per text, `English\|Arabic\|French\|Spanish\|Turkish` |
 | `docs/sw.js`, `app.webmanifest` | Offline use and installing on a phone |
 | `server.js` | Optional local server: progress file and Claude marking |
 | `test/` | Checks for the content, lessons and server. Run them with `npm test` |

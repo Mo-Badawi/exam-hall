@@ -49,3 +49,10 @@ test("the phone copy lists every file the app needs", async () => {
   const sw = await readFile(new URL("sw.js", dir), "utf8");
   for (const f of [...await readdir(dir), ...(await readdir(new URL("fonts/", dir))).map(f => "fonts/" + f)]) if (/\.(js|css|woff2)$/.test(f) && f !== "sw.js") if (!sw.includes(`"${f}"`)) throw new Error(f + " is missing in sw.js");
 });
+
+test("every interface text has its four translations", () => {
+  const i18n = readFileSync(new URL("../docs/i18n.js", import.meta.url), "utf8"), slots = t => (t.match(/\{[nx]\}/g) || []).sort().join();
+  const { UI_TEXT, UI_LANGS } = new Function(i18n + ";return {UI_TEXT,UI_LANGS}")(), lines = UI_TEXT.trim().split("\n").map(l => l.split("|"));
+  assert.equal(Object.keys(UI_LANGS).length, 5); assert.equal(new Set(lines.map(l => l[0])).size, lines.length);
+  for (const l of lines) { assert.equal(l.length, 5, l[0]); for (const t of l) { assert.ok(t.trim(), l[0]); assert.equal(slots(t), slots(l[0]), l[0]); } }
+});

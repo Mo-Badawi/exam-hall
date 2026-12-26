@@ -49,6 +49,7 @@ const ART = {
   skills: `<circle cx="16" cy="16" r="14" fill="#ff4b4b"/><circle cx="16" cy="16" r="9.5" fill="#fff"/><circle cx="16" cy="16" r="5" fill="#ff4b4b"/><path d="m16 16 9-9" stroke="#a5571b" stroke-width="2.6" stroke-linecap="round"/><path d="m24 3.5.6 4 4 .6-3.6 3.4-3.8-.6-.6-3.8z" fill="#ffc800"/>`,
   exams: `<path d="M16 5 31 12 16 19 1 12z" fill="#3b82f6"/><path d="M7 15.5V23c5 4 13 4 18 0v-7.5L16 20z" fill="#2563c9"/><path d="M28 13.5V22" stroke="#ffc800" stroke-width="2.2" stroke-linecap="round"/><circle cx="28" cy="24" r="2.5" fill="#ffc800"/>`,
   me: `<circle cx="16" cy="16" r="14" fill="#a5e3ff"/><path d="M6.5 26.2C8 21.5 11.5 20 16 20s8 1.5 9.5 6.2A14 14 0 0 1 16 30a14 14 0 0 1-9.5-3.8z" fill="#1899d6"/><circle cx="16" cy="13" r="6" fill="#1899d6"/>`,
+  gear: `<path d="M13.7 3h4.6l.8 3.6 2.4 1 3.1-2 3.3 3.3-2 3.1 1 2.4 3.6.8v4.6l-3.6.8-1 2.4 2 3.1-3.3 3.3-3.1-2-2.4 1-.8 3.6h-4.6l-.8-3.6-2.4-1-3.1 2-3.3-3.3 2-3.1-1-2.4-3.6-.8v-4.6l3.6-.8 1-2.4-2-3.1 3.3-3.3 3.1 2 2.4-1z" fill="#8fa3b0" stroke="#8fa3b0" stroke-width="2" stroke-linejoin="round" transform="translate(0 -1.5)"/><circle cx="16" cy="16" r="5.6" fill="#fff"/><circle cx="16" cy="16" r="2.6" fill="#1cb0f6"/>`,
   flame: `<path d="M16.8 2c1 5 8.7 8.2 8.7 16.3A9.6 9.6 0 0 1 16 28.8a9.6 9.6 0 0 1-9.5-10.3c0-3.5 1.5-6 3-7.8.6-.7 1.5-.4 1.7.5l.6 2.3C14.5 11.5 15.2 6 15.2 2.6c0-.9 1.4-1.5 1.6-.6z" fill="#ff9600"/><path d="M16.2 14.5c.5 2.5 4.3 3.8 4.3 7.7a4.5 4.5 0 0 1-9 0c0-3.2 3-4 3.4-7.5.1-.8 1.2-.9 1.3-.2z" fill="#ffc800"/>`,
   bolt: `<path d="M18.5 2 6 17.5c-.6.8-.1 1.9.9 1.9H14l-1.7 9.3c-.2 1.2 1.2 1.8 2 .9L26 14.3c.6-.8.1-1.9-.9-1.9H18l2-9.3c.2-1.1-.8-1.9-1.5-1.1z" fill="#ffc800"/><path d="M18.5 2 6 17.5c-.6.8-.1 1.9.9 1.9H14L20 3.1c.2-1.1-.8-1.9-1.5-1.1z" fill="#ffdc4a"/>`,
   medal: `<path d="m9 2 5 10M23 2l-5 10" stroke="#ff4b4b" stroke-width="6"/><circle cx="16" cy="19" r="11" fill="#ffc800"/><circle cx="16" cy="19" r="7.5" fill="#ffdc4a"/><path d="m16 14 1.5 3.2 3.5.4-2.6 2.4.7 3.5-3.1-1.8-3.1 1.8.7-3.5-2.6-2.4 3.5-.4z" fill="#e5a000"/>`,
@@ -60,6 +61,8 @@ const ART = {
   pen: `<path d="m6 20 14-14 6 6-14 14-8 2z" fill="#ffc800"/><path d="m20 6 2.5-2.5a3 3 0 0 1 4.2 0l1.8 1.8a3 3 0 0 1 0 4.2L26 12z" fill="#ff86d0"/><path d="m6 20 6 6-8 2z" fill="#ffe3b8"/><path d="m4.7 25 2.3 2.3L4 28z" fill="#4b4b4b"/>`,
   mouth: `<rect x="11" y="2" width="10" height="17" rx="5" fill="#ce82ff"/><path d="M6 14a10 10 0 0 0 20 0M16 24v5M11 29.5h10" fill="none" stroke="#a568cc" stroke-width="3" stroke-linecap="round"/>`,
   // plain icons, drawn in the text colour
+  cog: `<path fill-rule="evenodd" d="M13.7 3h4.6l.8 3.6 2.4 1 3.1-2 3.3 3.3-2 3.1 1 2.4 3.6.8v4.6l-3.6.8-1 2.4 2 3.1-3.3 3.3-3.1-2-2.4 1-.8 3.6h-4.6l-.8-3.6-2.4-1-3.1 2-3.3-3.3 2-3.1-1-2.4-3.6-.8v-4.6l3.6-.8 1-2.4-2-3.1 3.3-3.3 3.1 2 2.4-1zM16 11.3a5.3 5.3 0 1 0 0 10.6 5.3 5.3 0 0 0 0-10.6z" transform="translate(0 -1.5)" fill="currentColor"/>`,
+  next: `<path d="m12 6 10 10-10 10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`,
   star: `<path d="M16 3.5c.7 0 1.3.4 1.6 1l3 6.3 6.8 1c1.5.2 2 2 1 3l-5 4.9 1.2 6.9c.2 1.5-1.3 2.5-2.6 1.9L16 25.3l-6 3.2c-1.3.7-2.9-.4-2.6-1.9l1.2-6.9-5-4.9c-1-1-.5-2.8 1-3l6.8-1 3-6.3c.3-.6.9-1 1.6-1z" fill="currentColor"/>`,
   check: `<path d="m6 17 7 7L26 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`,
   cards: `<path d="M11 4h13a4 4 0 0 1 4 4v13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".75"/><rect x="4" y="8" width="19" height="20" rx="4" fill="currentColor"/>`,
@@ -79,4 +82,4 @@ const ART = {
   clock: `<circle cx="16" cy="17" r="11" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M16 11v6.5l4 2.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`,
   search: `<circle cx="14" cy="14" r="8.5" fill="none" stroke="currentColor" stroke-width="4"/><path d="m21 21 7 7" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/>`
 };
-const ic = (n, s = 32, c = "") => `<svg class="ic ${c}" viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true">${ART[n]}</svg>`;
+const ic = (n, s = 32, c = "") => `<svg class="ic ${c}${n === "back" || n === "next" ? " flip" : ""}" viewBox="0 0 32 32" width="${s}" height="${s}" aria-hidden="true">${ART[n]}</svg>`;

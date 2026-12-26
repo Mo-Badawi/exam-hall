@@ -1,0 +1,572 @@
+// The app language: menus, buttons and messages. Lessons, texts and exam tasks stay in English, because this is an English course.
+// One line each: English | Arabic | French | Spanish | Turkish. {n} is a number, {x} is any text and is translated too.
+const UI_LANGS = { en: "English", ar: "العربية", fr: "Français", es: "Español", tr: "Türkçe" };
+const UI_TEXT = `
+Learn|تعلّم|Apprendre|Aprender|Öğren
+Words|الكلمات|Mots|Palabras|Kelimeler
+Grammar|القواعد|Grammaire|Gramática|Dil bilgisi
+Practice|تدريب|Pratique|Práctica|Alıştırma
+Coach|المدرّب|Coach|Entrenador|Koç
+Skills|المهارات|Compétences|Destrezas|Beceriler
+Exams|الاختبارات|Examens|Exámenes|Sınavlar
+Profile|ملفي|Profil|Perfil|Profil
+Settings|الإعدادات|Réglages|Ajustes|Ayarlar
+Main|القائمة الرئيسية|Menu principal|Menú principal|Ana menü
+Exam Hall, home|Exam Hall، الرئيسية|Exam Hall, accueil|Exam Hall, inicio|Exam Hall, ana sayfa
+Dark mode|الوضع الداكن|Mode sombre|Modo oscuro|Koyu mod
+Light mode|الوضع الفاتح|Mode clair|Modo claro|Açık mod
+Word translation|ترجمة الكلمة|Traduction du mot|Traducción de la palabra|Kelime çevirisi
+Close|إغلاق|Fermer|Cerrar|Kapat
+Back|رجوع|Retour|Atrás|Geri
+Setup|الإعداد|Configuration|Configuración|Kurulum
+Progress|التقدّم|Progression|Progreso|İlerleme
+Listen|استمع|Écouter|Escuchar|Dinle
+Listen slowly|استمع ببطء|Écouter lentement|Escuchar despacio|Yavaş dinle
+Hear {x}|استمع إلى {x}|Écouter {x}|Escuchar {x}|Dinle: {x}
+{n}-day streak|سلسلة الأيام: {n}|Série : {n} j|Racha de {n} d|{n} günlük seri
+{n}-day streak!|سلسلة الأيام: {n}!|Série de {n} j !|¡Racha de {n} d!|{n} günlük seri!
+{n} XP|{n} نقطة|{n} XP|{n} XP|{n} XP
++{n} XP|+{n} نقطة|+{n} XP|+{n} XP|+{n} XP
++{n} XP. Daily goal reached!|+{n} نقطة. حقّقت هدف اليوم!|+{n} XP. Objectif du jour atteint !|+{n} XP. ¡Meta diaria cumplida!|+{n} XP. Günlük hedefe ulaştın!
+{n} word to review|كلمات للمراجعة: {n}|{n} mot à réviser|{n} palabra para repasar|Tekrar edilecek kelime: {n}
+{n} words to review|كلمات للمراجعة: {n}|{n} mots à réviser|{n} palabras para repasar|Tekrar edilecek kelime: {n}
+Exam Hall is an independent study course. It is not connected with or approved by Cambridge, Oxford, ETS, IELTS, Pearson or Duolingo. All practice material here is original. Exam details were compiled in December 2026 from published guides, and score equivalents are approximate, so confirm requirements with the exam board and your scholarship office.|Exam Hall دورة دراسية مستقلة، لا ترتبط بـ Cambridge أو Oxford أو ETS أو IELTS أو Pearson أو Duolingo وليست معتمدة منها. كل مواد التدريب هنا أصلية. جُمعت معلومات الاختبارات في ديسمبر 2026 من أدلة منشورة، ومعادلات الدرجات تقريبية، لذا تأكّد من الشروط لدى جهة الاختبار ومكتب المنحة.|Exam Hall est un cours indépendant. Il n'est ni lié à Cambridge, Oxford, ETS, IELTS, Pearson ou Duolingo, ni approuvé par eux. Tous les exercices sont originaux. Les informations sur les examens datent de décembre 2026 et les équivalences de scores sont approximatives : vérifiez les exigences auprès de l'organisme d'examen et du bureau des bourses.|Exam Hall es un curso independiente. No está vinculado a Cambridge, Oxford, ETS, IELTS, Pearson ni Duolingo, ni aprobado por ellos. Todo el material es original. Los datos de los exámenes se recopilaron en diciembre de 2026 y las equivalencias son aproximadas, así que confirma los requisitos con la entidad examinadora y la oficina de becas.|Exam Hall bağımsız bir kurstur. Cambridge, Oxford, ETS, IELTS, Pearson veya Duolingo ile bağlantılı ya da onlar tarafından onaylı değildir. Tüm alıştırmalar özgündür. Sınav bilgileri Aralık 2026'da yayımlanmış kılavuzlardan derlenmiştir ve puan karşılıkları yaklaşıktır; koşulları sınav kurumundan ve burs ofisinden doğrula.
+Hi! I'm Fenn. I'll help you get the English score you need.|مرحبًا! أنا فِن. سأساعدك على تحقيق درجة الإنجليزية التي تحتاجها.|Salut ! Je suis Fenn. Je vais t'aider à obtenir le score d'anglais qu'il te faut.|¡Hola! Soy Fenn. Te ayudaré a conseguir la nota de inglés que necesitas.|Merhaba! Ben Fenn. İhtiyacın olan İngilizce puanını almana yardım edeceğim.
+Continue|متابعة|Continuer|Continuar|Devam
+What should I call you?|ماذا أناديك؟|Comment dois-je t'appeler ?|¿Cómo te llamo?|Sana nasıl hitap edeyim?
+Name|الاسم|Nom|Nombre|Ad
+It stays on this device. You can leave it empty.|يبقى الاسم على هذا الجهاز. يمكنك تركه فارغًا.|Il reste sur cet appareil. Tu peux laisser ce champ vide.|Se queda en este dispositivo. Puedes dejarlo vacío.|Bu cihazda kalır. Boş bırakabilirsin.
+Which language should I translate into?|إلى أي لغة أترجم؟|Dans quelle langue dois-je traduire ?|¿A qué idioma traduzco?|Hangi dile çevireyim?
+Arabic|العربية|Arabe|Árabe|Arapça
+French|الفرنسية|Français|Francés|Fransızca
+Spanish|الإسبانية|Espagnol|Español|İspanyolca
+Turkish|التركية|Turc|Turco|Türkçe
+Which exam will you take?|أي اختبار ستقدّم؟|Quel examen vas-tu passer ?|¿Qué examen vas a hacer?|Hangi sınava gireceksin?
+Which level does your scholarship ask for?|ما المستوى الذي تطلبه منحتك؟|Quel niveau demande ta bourse ?|¿Qué nivel pide tu beca?|Bursun hangi seviyeyi istiyor?
+B1, everyday English|B1، إنجليزية الحياة اليومية|B1, anglais courant|B1, inglés cotidiano|B1, günlük İngilizce
+B2, many bachelor's degrees|B2، كثير من برامج البكالوريوس|B2, beaucoup de licences|B2, muchos grados|B2, birçok lisans programı
+C1, most master's degrees|C1، معظم برامج الماجستير|C1, la plupart des masters|C1, la mayoría de los másteres|C1, çoğu yüksek lisans programı
+C2, near-native|C2، قريب من المتحدث الأصلي|C2, presque natif|C2, casi nativo|C2, ana dile yakın
+How much will you study each day?|كم ستدرس كل يوم؟|Combien vas-tu étudier chaque jour ?|¿Cuánto estudiarás cada día?|Her gün ne kadar çalışacaksın?
+{n} XP a day, {x}|{n} نقطة في اليوم، {x}|{n} XP par jour, {x}|{n} XP al día, {x}|Günde {n} XP, {x}
+{n} XP, {x}|{n} نقطة، {x}|{n} XP, {x}|{n} XP, {x}|{n} XP, {x}
+casual|خفيف|tranquille|tranquilo|rahat
+regular|منتظم|régulier|constante|düzenli
+serious|جاد|sérieux|serio|ciddi
+intense|مكثّف|intense|intenso|yoğun
+When is your exam?|متى اختبارك؟|Quand est ton examen ?|¿Cuándo es tu examen?|Sınavın ne zaman?
+Exam date, if you know it|تاريخ الاختبار، إن كنت تعرفه|Date de l'examen, si tu la connais|Fecha del examen, si la sabes|Biliyorsan sınav tarihi
+Start learning|ابدأ التعلّم|Commencer|Empezar a aprender|Öğrenmeye başla
+Daily goal: {n} of {n} XP|هدف اليوم: {n} من {n} نقطة|Objectif du jour : {n} XP sur {n}|Meta diaria: {n} de {n} XP|Günlük hedef: {n} / {n} XP
+Daily goal reached. Well done!|حقّقت هدف اليوم. أحسنت!|Objectif du jour atteint. Bravo !|Meta diaria cumplida. ¡Bien hecho!|Günlük hedefe ulaştın. Aferin!
+Daily goal|هدف اليوم|Objectif du jour|Meta diaria|Günlük hedef
+Unit {n}|الوحدة {n}|Unité {n}|Unidad {n}|Ünite {n}
+Start|ابدأ|Commencer|Empezar|Başla
+Start a streak today|ابدأ سلسلة أيامك اليوم|Commence une série aujourd'hui|Empieza una racha hoy|Bugün seriye başla
+Daily quests|مهام اليوم|Quêtes du jour|Desafíos del día|Günlük görevler
+Earn {n} XP|اجمع {n} نقطة|Gagne {n} XP|Gana {n} XP|{n} XP kazan
+Finish 2 lessons|أكمل درسين|Termine 2 leçons|Termina 2 lecciones|2 ders bitir
+Practise 15 words|تدرّب على 15 كلمة|Révise 15 mots|Practica 15 palabras|15 kelime çalış
+Done|تم|Fait|Hecho|Tamam
+{n} days to {x}|{n} يومًا حتى {x}|{n} jours avant {x}|{n} días para {x}|{x} için {n} gün
+days to {x}|يوم حتى {x}|jours avant {x}|días para {x}|gün kaldı: {x}
+days until {x}|يوم حتى {x}|jours avant {x}|días para {x}|gün kaldı: {x}
+day until {x}|يوم حتى {x}|jour avant {x}|día para {x}|gün kaldı: {x}
+See your study plan|اعرض خطة دراستك|Voir ton plan d'étude|Ver tu plan de estudio|Çalışma planını gör
+Set the date to get a study plan.|حدّد التاريخ لتحصل على خطة دراسة.|Indique la date pour obtenir un plan d'étude.|Pon la fecha para tener un plan de estudio.|Çalışma planı için tarihi gir.
+Set exam date|حدّد تاريخ الاختبار|Choisir la date|Poner la fecha|Sınav tarihini gir
+Your level: {x}|مستواك: {x}|Ton niveau : {x}|Tu nivel: {x}|Seviyen: {x}
+Find your level|اعرف مستواك|Trouve ton niveau|Descubre tu nivel|Seviyeni öğren
+16 questions, about 8 minutes.|16 سؤالًا، نحو 8 دقائق.|16 questions, environ 8 minutes.|16 preguntas, unos 8 minutos.|16 soru, yaklaşık 8 dakika.
+Check again|اختبر من جديد|Refaire le test|Repetir la prueba|Yeniden ölç
+Take the test|ابدأ الاختبار|Faire le test|Hacer la prueba|Teste gir
+{x}, done|{x}، مكتمل|{x}, terminé|{x}, hecho|{x}, tamamlandı
+{x}, next lesson|{x}، الدرس التالي|{x}, prochaine leçon|{x}, próxima lección|{x}, sıradaki ders
+Words: {x}|الكلمات: {x}|Mots : {x}|Palabras: {x}|Kelimeler: {x}
+Grammar: {x}|القواعد: {x}|Grammaire : {x}|Gramática: {x}|Dil bilgisi: {x}
+Reading: {x}|القراءة: {x}|Lecture : {x}|Lectura: {x}|Okuma: {x}
+Listening: {x}|الاستماع: {x}|Écoute : {x}|Escucha: {x}|Dinleme: {x}
+Writing: {x}|الكتابة: {x}|Écriture : {x}|Escritura: {x}|Yazma: {x}
+Speaking: {x}|المحادثة: {x}|Expression orale : {x}|Expresión oral: {x}|Konuşma: {x}
+Skill guide: {x}|دليل المهارة: {x}|Guide : {x}|Guía: {x}|Beceri rehberi: {x}
+Unit review: {x}|مراجعة الوحدة: {x}|Révision de l'unité : {x}|Repaso de la unidad: {x}|Ünite tekrarı: {x}
+Use of English: {x}|استخدام اللغة: {x}|Usage de l'anglais : {x}|Uso del inglés: {x}|İngilizce kullanımı: {x}
+Final exam: {x}|الاختبار النهائي: {x}|Examen final : {x}|Examen final: {x}|Final sınavı: {x}
+Education and climate|التعليم والمناخ|Éducation et climat|Educación y clima|Eğitim ve iklim
+Technology and health|التكنولوجيا والصحة|Technologie et santé|Tecnología y salud|Teknoloji ve sağlık
+Work and society|العمل والمجتمع|Travail et société|Trabajo y sociedad|İş ve toplum
+Research and data|البحث والبيانات|Recherche et données|Investigación y datos|Araştırma ve veri
+Building an argument|بناء الحجة|Construire un argument|Construir un argumento|Argüman kurmak
+Law and media|القانون والإعلام|Droit et médias|Ley y medios|Hukuk ve medya
+Travel and food|السفر والطعام|Voyage et alimentation|Viajes y comida|Seyahat ve yemek
+Home and family|المنزل والعائلة|Maison et famille|Hogar y familia|Ev ve aile
+People and feelings|الناس والمشاعر|Les gens et les émotions|Personas y sentimientos|İnsanlar ve duygular
+Arts and science|الفنون والعلوم|Arts et sciences|Artes y ciencia|Sanat ve bilim
+Government and money|الحكومة والمال|État et argent|Gobierno y dinero|Devlet ve para
+Academic style|الأسلوب الأكاديمي|Style académique|Estilo académico|Akademik üslup
+The final push|الدفعة الأخيرة|La dernière ligne droite|El último esfuerzo|Son hamle
+Education and scholarships|التعليم والمنح|Éducation et bourses|Educación y becas|Eğitim ve burslar
+Environment and climate|البيئة والمناخ|Environnement et climat|Medio ambiente y clima|Çevre ve iklim
+Technology and innovation|التكنولوجيا والابتكار|Technologie et innovation|Tecnología e innovación|Teknoloji ve yenilik
+Health and medicine|الصحة والطب|Santé et médecine|Salud y medicina|Sağlık ve tıp
+Work and economy|العمل والاقتصاد|Travail et économie|Trabajo y economía|İş ve ekonomi
+Society and culture|المجتمع والثقافة|Société et culture|Sociedad y cultura|Toplum ve kültür
+Research and science|البحث والعلم|Recherche et science|Investigación y ciencia|Araştırma ve bilim
+Describing data|وصف البيانات|Décrire des données|Describir datos|Veri betimleme
+Academic verbs and arguments|الأفعال الأكاديمية والحجج|Verbes académiques et arguments|Verbos académicos y argumentos|Akademik fiiller ve argümanlar
+Linking words and phrases|أدوات الربط وعباراته|Mots et expressions de liaison|Conectores y expresiones|Bağlaçlar ve bağlama ifadeleri
+Crime and law|الجريمة والقانون|Crime et droit|Delito y ley|Suç ve hukuk
+Media and advertising|الإعلام والإعلان|Médias et publicité|Medios y publicidad|Medya ve reklam
+Travel and tourism|السفر والسياحة|Voyage et tourisme|Viajes y turismo|Seyahat ve turizm
+Food and farming|الطعام والزراعة|Alimentation et agriculture|Comida y agricultura|Gıda ve tarım
+Housing and cities|السكن والمدن|Logement et villes|Vivienda y ciudades|Konut ve şehirler
+Family and relationships|العائلة والعلاقات|Famille et relations|Familia y relaciones|Aile ve ilişkiler
+Personality and character|الشخصية والطباع|Personnalité et caractère|Personalidad y carácter|Kişilik ve karakter
+Feelings and reactions|المشاعر وردود الفعل|Émotions et réactions|Sentimientos y reacciones|Duygular ve tepkiler
+Arts and literature|الفنون والأدب|Arts et littérature|Arte y literatura|Sanat ve edebiyat
+Science and space|العلوم والفضاء|Science et espace|Ciencia y espacio|Bilim ve uzay
+Government and politics|الحكومة والسياسة|État et politique|Gobierno y política|Devlet ve siyaset
+Business and money|الأعمال والمال|Affaires et argent|Negocios y dinero|İş dünyası ve para
+Academic nouns|الأسماء الأكاديمية|Noms académiques|Sustantivos académicos|Akademik isimler
+Strong adjectives for essays|صفات قوية للمقالات|Adjectifs forts pour les essais|Adjetivos potentes para ensayos|Kompozisyon için güçlü sıfatlar
+Phrasal verbs for exams|أفعال مركّبة للاختبارات|Verbes à particule pour les examens|Phrasal verbs para exámenes|Sınavlar için öbek fiiller
+{n} exam words with {x} translations. You have studied {n}.|{n} كلمة للاختبارات مع ترجمتها إلى {x}. درست منها {n}.|{n} mots d'examen avec traduction ({x}). Tu en as étudié {n}.|{n} palabras de examen con traducción ({x}). Has estudiado {n}.|{n} sınav kelimesi ve çevirisi ({x}). Çalıştığın: {n}.
+Review {n} word|راجع الكلمات ({n})|Réviser {n} mot|Repasar {n} palabra|{n} kelime tekrar et
+Review {n} words|راجع الكلمات ({n})|Réviser {n} mots|Repasar {n} palabras|{n} kelime tekrar et
+Study flashcards|ادرس بالبطاقات|Étudier les cartes|Estudiar tarjetas|Kartlarla çalış
+Flashcards|البطاقات|Cartes mémoire|Tarjetas|Bilgi kartları
+Flip, check, remember|اقلب، تحقّق، تذكّر|Retourne, vérifie, retiens|Gira, comprueba, recuerda|Çevir, kontrol et, hatırla
+Quick quiz|اختبار سريع|Quiz rapide|Prueba rápida|Hızlı test
+Mixed words from every topic|كلمات منوّعة من كل المواضيع|Des mots de tous les thèmes|Palabras de todos los temas|Her konudan karışık kelimeler
+Search words|ابحث في الكلمات|Chercher des mots|Buscar palabras|Kelime ara
+Search in English or {x}|ابحث بالإنجليزية أو {x}|Chercher en anglais ou : {x}|Buscar en inglés o: {x}|İngilizce veya {x} ara
+Topics|المواضيع|Thèmes|Temas|Konular
+All words|كل الكلمات|Tous les mots|Todas las palabras|Tüm kelimeler
+{n} of {n} words studied|درست {n} من {n} كلمة|{n} mots étudiés sur {n}|{n} de {n} palabras estudiadas|Çalışılan kelime: {n} / {n}
+Start lesson|ابدأ الدرس|Commencer la leçon|Empezar la lección|Derse başla
+Practise|تدرّب|S'entraîner|Practicar|Çalış
+{n} left|المتبقي: {n}|Reste : {n}|Quedan {n}|Kalan: {n}
+Review, {x}|مراجعة، {x}|Révision, {x}|Repaso, {x}|Tekrar, {x}
+New word, {x}|كلمة جديدة، {x}|Nouveau mot, {x}|Palabra nueva, {x}|Yeni kelime, {x}
+Show translation|أظهر الترجمة|Voir la traduction|Ver la traducción|Çeviriyi göster
+Say the meaning aloud, then check.|قل المعنى بصوت عالٍ ثم تحقّق.|Dis le sens à voix haute, puis vérifie.|Di el significado en voz alta y comprueba.|Anlamını sesli söyle, sonra kontrol et.
+Words you know come back after 1, 3, 7, 16 and 35 days.|الكلمات التي تعرفها تعود بعد 1 و3 و7 و16 و35 يومًا.|Les mots connus reviennent après 1, 3, 7, 16 et 35 jours.|Las palabras que sabes vuelven a los 1, 3, 7, 16 y 35 días.|Bildiğin kelimeler 1, 3, 7, 16 ve 35 gün sonra geri gelir.
+Cards done|البطاقات المنجزة|Cartes faites|Tarjetas hechas|Biten kartlar
+Not yet|ليس بعد|Pas encore|Todavía no|Henüz değil
+I knew it|عرفتها|Je le savais|La sabía|Biliyordum
+Session complete!|اكتملت الجلسة!|Session terminée !|¡Sesión completada!|Oturum tamamlandı!
+Nothing to review|لا شيء للمراجعة|Rien à réviser|Nada que repasar|Tekrar edilecek bir şey yok
+Come back tomorrow for your reviews.|عُد غدًا لمراجعاتك.|Reviens demain pour tes révisions.|Vuelve mañana para repasar.|Tekrarların için yarın gel.
+You have studied every word. Come back when reviews are due.|درست كل الكلمات. عُد عندما يحين موعد المراجعة.|Tu as étudié tous les mots. Reviens quand il y aura des révisions.|Has estudiado todas las palabras. Vuelve cuando toque repasar.|Tüm kelimeleri çalıştın. Tekrar zamanı gelince dön.
+Learn 10 more|تعلّم 10 أخرى|10 de plus|Aprender 10 más|10 tane daha öğren
+This word is not in the course list.|هذه الكلمة ليست في قائمة الدورة.|Ce mot n'est pas dans la liste du cours.|Esta palabra no está en la lista del curso.|Bu kelime kurs listesinde yok.
+Translate “{x}” with Claude|ترجم «{x}» باستخدام Claude|Traduire « {x} » avec Claude|Traducir «{x}» con Claude|“{x}” kelimesini Claude ile çevir
+{n} word|الكلمات: {n}|{n} mot|{n} palabra|{n} kelime
+{n} words|الكلمات: {n}|{n} mots|{n} palabras|{n} kelime
+Strength {n} of 5|القوة {n} من 5|Maîtrise {n} sur 5|Dominio {n} de 5|Güç {n} / 5
+The 14 rules that raise your score most. You have finished {n}.|14 قاعدة هي الأكثر رفعًا لدرجتك. أكملت منها {n}.|Les 14 règles qui font le plus monter ton score. Terminées : {n}.|Las 14 reglas que más suben tu nota. Terminadas: {n}.|Puanını en çok yükselten 14 kural. Bitirdiğin: {n}.
+All grammar|كل القواعد|Toute la grammaire|Toda la gramática|Tüm dil bilgisi
+The rule|القاعدة|La règle|La regla|Kural
+In use|في الاستخدام|En pratique|En uso|Kullanımda
+Common mistake|خطأ شائع|Erreur fréquente|Error frecuente|Yaygın hata
+Next: {x}|التالي: {x}|Suivant : {x}|Siguiente: {x}|Sonraki: {x}
+Four methods that work in every exam, because every exam tests the same abilities.|أربع طرق تنجح في كل اختبار، لأن كل الاختبارات تقيس القدرات نفسها.|Quatre méthodes valables pour tous les examens, car ils évaluent les mêmes capacités.|Cuatro métodos que sirven en todos los exámenes, porque todos miden lo mismo.|Her sınavda işe yarayan dört yöntem; çünkü her sınav aynı becerileri ölçer.
+Reading|القراءة|Lecture|Lectura|Okuma
+Listening|الاستماع|Écoute|Escucha|Dinleme
+Writing|الكتابة|Écriture|Escritura|Yazma
+Speaking|المحادثة|Expression orale|Expresión oral|Konuşma
+Use of English|استخدام اللغة|Usage de l'anglais|Uso del inglés|İngilizce kullanımı
+Find the answer in the text, prove it, move on.|جد الإجابة في النص، أثبتها، ثم انتقل.|Trouve la réponse dans le texte, prouve-la, avance.|Encuentra la respuesta en el texto, demuéstrala y sigue.|Cevabı metinde bul, kanıtla, devam et.
+Predict before you hear, then follow the signposts.|توقّع قبل أن تسمع، ثم اتبع الإشارات.|Anticipe avant d'écouter, puis suis les repères.|Predice antes de oír y sigue las señales.|Dinlemeden önce tahmin et, sonra işaretleri izle.
+Answer the question fully with one clear idea per paragraph.|أجب عن السؤال كاملًا بفكرة واضحة في كل فقرة.|Réponds à toute la question, avec une idée claire par paragraphe.|Responde a toda la pregunta con una idea clara por párrafo.|Soruyu tam yanıtla, her paragrafta tek net fikir olsun.
+Speak smoothly, give reasons, and correct yourself calmly.|تحدّث بسلاسة، اذكر الأسباب، وصحّح نفسك بهدوء.|Parle avec fluidité, justifie-toi et corrige-toi calmement.|Habla con fluidez, da razones y corrígete con calma.|Akıcı konuş, neden göster ve hatanı sakince düzelt.
+What examiners reward|ما يكافئه المصحّحون|Ce que les examinateurs récompensent|Lo que premian los examinadores|Sınav görevlileri neye puan verir
+Answering the task|الإجابة عن المطلوب|Répondre au sujet|Responder a la tarea|Görevi yanıtlamak
+Organisation|التنظيم|Organisation|Organización|Düzen
+Vocabulary|المفردات|Vocabulaire|Vocabulario|Kelime bilgisi
+Fluency and pronunciation|الطلاقة والنطق|Aisance et prononciation|Fluidez y pronunciación|Akıcılık ve telaffuz
+Cover every part of the question and keep to the topic.|غطِّ كل أجزاء السؤال والتزم بالموضوع.|Traite chaque partie de la question sans sortir du sujet.|Cubre cada parte de la pregunta sin salirte del tema.|Sorunun her bölümünü yanıtla ve konudan sapma.
+One idea per paragraph, linked logically, without a linking word in every sentence.|فكرة واحدة لكل فقرة، مترابطة منطقيًا، دون أداة ربط في كل جملة.|Une idée par paragraphe, bien reliée, sans mot de liaison dans chaque phrase.|Una idea por párrafo, con lógica y sin un conector en cada frase.|Her paragrafta tek fikir, mantıklı bağ, her cümlede bağlaç yok.
+Precise words in natural combinations: 'a sharp rise', not 'a strong rise'.|كلمات دقيقة في تراكيب طبيعية: 'a sharp rise' وليس 'a strong rise'.|Des mots précis bien associés : 'a sharp rise', pas 'a strong rise'.|Palabras precisas en combinaciones naturales: 'a sharp rise', no 'a strong rise'.|Doğal birleşimlerde kesin kelimeler: 'a strong rise' değil, 'a sharp rise'.
+A mix of simple and complex sentences, most of them free of errors.|مزيج من الجمل البسيطة والمركّبة، معظمها بلا أخطاء.|Des phrases simples et complexes, pour la plupart sans erreur.|Mezcla de frases simples y complejas, casi todas sin errores.|Çoğu hatasız, basit ve karmaşık cümlelerin karışımı.
+In speaking, a steady pace, clear word stress and few long pauses.|في المحادثة: سرعة ثابتة، ونبر واضح، ووقفات طويلة قليلة.|À l'oral, un rythme régulier, un accent tonique clair et peu de longues pauses.|Al hablar, ritmo constante, acentuación clara y pocas pausas largas.|Konuşurken sabit hız, net vurgu ve az sayıda uzun duraklama.
+All skills|كل المهارات|Toutes les compétences|Todas las destrezas|Tüm beceriler
+The method|الطريقة|La méthode|El método|Yöntem
+Traps|أفخاخ|Pièges|Trampas|Tuzaklar
+Daily habit|عادة يومية|Habitude quotidienne|Hábito diario|Günlük alışkanlık
+Essay frame|هيكل المقال|Plan d'essai|Esquema de ensayo|Kompozisyon iskeleti
+Useful phrases|عبارات مفيدة|Expressions utiles|Frases útiles|Yararlı ifadeler
+Use the structure, but always write your own sentences.|استخدم الهيكل، لكن اكتب جملك بنفسك دائمًا.|Utilise la structure, mais écris toujours tes propres phrases.|Usa la estructura, pero escribe siempre tus propias frases.|Yapıyı kullan ama cümleleri hep kendin yaz.
+Learn two a week until they feel natural.|تعلّم عبارتين أسبوعيًا حتى تصبحا طبيعيتين.|Apprends-en deux par semaine jusqu'à ce qu'elles soient naturelles.|Aprende dos por semana hasta que te salgan solas.|Doğal gelene kadar haftada iki tane öğren.
+I've read it|قرأته|J'ai lu|Ya lo leí|Okudum
+Practise reading|تدرّب على القراءة|S'entraîner à lire|Practicar la lectura|Okuma çalış
+Practise listening|تدرّب على الاستماع|S'entraîner à écouter|Practicar la escucha|Dinleme çalış
+Practise writing|تدرّب على الكتابة|S'entraîner à écrire|Practicar la escritura|Yazma çalış
+Practise speaking|تدرّب على المحادثة|S'entraîner à parler|Practicar la expresión oral|Konuşma çalış
+Full IELTS mock exam|اختبار IELTS تجريبي كامل|Examen blanc IELTS complet|Simulacro completo de IELTS|Tam IELTS deneme sınavı
+80 questions, 2 essays and an interview, with real timing. About 2 h 45 min.|80 سؤالًا ومقالان ومقابلة، بتوقيت حقيقي. نحو ساعتين و45 دقيقة.|80 questions, 2 essais et un entretien, en temps réel. Environ 2 h 45.|80 preguntas, 2 ensayos y una entrevista, con tiempo real. Unas 2 h 45 min.|80 soru, 2 kompozisyon ve bir mülakat, gerçek sürelerle. Yaklaşık 2 sa 45 dk.
+Open the exam|افتح الاختبار|Ouvrir l'examen|Abrir el examen|Sınavı aç
+Continue your exam|تابع اختبارك|Reprendre l'examen|Continuar el examen|Sınava devam et
+Tap any word in a text to translate it.|اضغط على أي كلمة في النص لترجمتها.|Touche un mot du texte pour le traduire.|Toca una palabra del texto para traducirla.|Çevirmek için metindeki bir kelimeye dokun.
+Play the recording, answer, then read the script.|شغّل التسجيل، أجب، ثم اقرأ النص.|Lance l'enregistrement, réponds, puis lis le texte.|Pon la grabación, responde y lee el guion.|Kaydı çal, yanıtla, sonra metni oku.
+Cambridge-style tasks that sharpen every exam.|تمارين بأسلوب Cambridge تفيدك في كل اختبار.|Des exercices de style Cambridge, utiles à tous les examens.|Ejercicios tipo Cambridge, útiles para cualquier examen.|Her sınava yarayan Cambridge tarzı görevler.
+Best: {x}|الأفضل: {x}|Record : {x}|Mejor: {x}|En iyi: {x}
+All practice|كل التدريبات|Tous les exercices|Todas las prácticas|Tüm alıştırmalar
+Start timer|شغّل المؤقّت|Lancer le chrono|Iniciar el tiempo|Süreyi başlat
+Time is up|انتهى الوقت|Temps écoulé|Se acabó el tiempo|Süre doldu
+Tap any word to translate it.|اضغط على أي كلمة لترجمتها.|Touche un mot pour le traduire.|Toca una palabra para traducirla.|Çevirmek için bir kelimeye dokun.
+Check answers|تحقّق من الإجابات|Vérifier les réponses|Comprobar respuestas|Yanıtları kontrol et
+Words from the text|كلمات من النص|Mots du texte|Palabras del texto|Metindeki kelimeler
+Type your answer|اكتب إجابتك|Écris ta réponse|Escribe tu respuesta|Yanıtını yaz
+Answer {n}|الإجابة {n}|Réponse {n}|Respuesta {n}|Yanıt {n}
+Read the questions first, then play the recording.|اقرأ الأسئلة أولًا، ثم شغّل التسجيل.|Lis d'abord les questions, puis lance l'enregistrement.|Lee primero las preguntas y luego pon la grabación.|Önce soruları oku, sonra kaydı çal.
+Stop|إيقاف|Arrêter|Parar|Durdur
+Show the script|أظهر النص|Voir le texte|Ver el guion|Metni göster
+Play recording|شغّل التسجيل|Lire l'enregistrement|Reproducir la grabación|Kaydı çal
+Play slowly|شغّل ببطء|Lire lentement|Reproducir despacio|Yavaş çal
+Playing…|جارٍ التشغيل…|Lecture…|Reproduciendo…|Çalıyor…
+Finished.|انتهى.|Terminé.|Terminado.|Bitti.
+Stopped.|توقّف.|Arrêté.|Parado.|Durduruldu.
+Audio is not available in this browser. Open the script and read it aloud instead.|الصوت غير متاح في هذا المتصفّح. افتح النص واقرأه بصوت عالٍ.|Le son n'est pas disponible dans ce navigateur. Ouvre le texte et lis-le à voix haute.|El audio no está disponible en este navegador. Abre el guion y léelo en voz alta.|Bu tarayıcıda ses kullanılamıyor. Metni açıp sesli oku.
+Perfect. Every answer is right.|ممتاز. كل الإجابات صحيحة.|Parfait. Toutes les réponses sont justes.|Perfecto. Todas las respuestas son correctas.|Mükemmel. Tüm yanıtlar doğru.
+Good work. Read the explanations below.|عمل جيد. اقرأ الشرح أدناه.|Bon travail. Lis les explications ci-dessous.|Buen trabajo. Lee las explicaciones.|İyi iş. Aşağıdaki açıklamaları oku.
+Read the explanations, then try again.|اقرأ الشرح ثم حاول من جديد.|Lis les explications, puis réessaie.|Lee las explicaciones e inténtalo otra vez.|Açıklamaları oku, sonra tekrar dene.
+Try again|حاول من جديد|Réessayer|Intentar otra vez|Tekrar dene
+Answer real exam-style questions, then get marked by Claude or compare with a model answer.|أجب عن أسئلة بأسلوب الاختبار، ثم صحّحها مع Claude أو قارنها بإجابة نموذجية.|Réponds à des questions d'examen, puis fais-toi corriger par Claude ou compare avec un modèle.|Responde a preguntas tipo examen y corrígelas con Claude o compáralas con un modelo.|Sınav tarzı soruları yanıtla, sonra Claude'a değerlendirt ya da örnek yanıtla karşılaştır.
+{n} min|{n} د|{n} min|{n} min|{n} dk
+{n} seconds|{n} ثانية|{n} secondes|{n} segundos|{n} saniye
+minutes|دقيقة|minutes|minutos|dakika
+All tasks|كل المهام|Toutes les tâches|Todas las tareas|Tüm görevler
+Aim for at least {n} words.|اكتب {n} كلمة على الأقل.|Vise au moins {n} mots.|Escribe al menos {n} palabras.|En az {n} kelime yaz.
+Your answer|إجابتك|Ta réponse|Tu respuesta|Yanıtın
+Mark my answer|صحّح إجابتي|Corriger ma réponse|Corregir mi respuesta|Yanıtımı değerlendir
+I'm finished|انتهيت|J'ai terminé|He terminado|Bitirdim
+Feedback|الملاحظات|Commentaires|Comentarios|Geri bildirim
+Finish your answer, then press “Mark my answer”. It needs Claude, which is optional. Without it, press “I'm finished” and compare with the model answer.|أكمل إجابتك ثم اضغط «صحّح إجابتي». يحتاج ذلك إلى Claude وهو اختياري. من دونه اضغط «انتهيت» وقارن بالإجابة النموذجية.|Termine ta réponse, puis touche « Corriger ma réponse ». Cela demande Claude, qui est facultatif. Sinon, touche « J'ai terminé » et compare avec le modèle.|Termina tu respuesta y pulsa «Corregir mi respuesta». Necesita Claude, que es opcional. Sin él, pulsa «He terminado» y compara con el modelo.|Yanıtını bitir, sonra “Yanıtımı değerlendir”e bas. Bunun için isteğe bağlı olan Claude gerekir. Yoksa “Bitirdim”e bas ve örnek yanıtla karşılaştır.
+Finish your answer, then press “Mark my answer”. It needs Claude, which is optional. Without it, press “I'm finished”.|أكمل إجابتك ثم اضغط «صحّح إجابتي». يحتاج ذلك إلى Claude وهو اختياري. من دونه اضغط «انتهيت».|Termine ta réponse, puis touche « Corriger ma réponse ». Cela demande Claude, qui est facultatif. Sinon, touche « J'ai terminé ».|Termina tu respuesta y pulsa «Corregir mi respuesta». Necesita Claude, que es opcional. Sin él, pulsa «He terminado».|Yanıtını bitir, sonra “Yanıtımı değerlendir”e bas. Bunun için isteğe bağlı olan Claude gerekir. Yoksa “Bitirdim”e bas.
+Model answer|إجابة نموذجية|Réponse modèle|Respuesta modelo|Örnek yanıt
+Write here. Your draft is saved as you type.|اكتب هنا. تُحفظ مسودتك أثناء الكتابة.|Écris ici. Ton brouillon est enregistré au fur et à mesure.|Escribe aquí. Tu borrador se guarda mientras escribes.|Buraya yaz. Taslağın yazarken kaydedilir.
+Write at least 15 words first.|اكتب 15 كلمة على الأقل أولًا.|Écris d'abord au moins 15 mots.|Escribe primero al menos 15 palabras.|Önce en az 15 kelime yaz.
+Start speaking time|ابدأ وقت التحدّث|Lancer le temps de parole|Iniciar el tiempo de habla|Konuşma süresini başlat
+Prepare for {n} s|استعد {n} ثانية|Préparation : {n} s|Prepárate {n} s|{n} sn hazırlan
+Your spoken answer, as text|إجابتك المنطوقة كنص|Ta réponse orale, en texte|Tu respuesta hablada, en texto|Sözlü yanıtın, metin olarak
+Speak now|تحدّث الآن|Parler|Hablar ahora|Şimdi konuş
+Press “Speak now”, or type what you said.|اضغط «تحدّث الآن» أو اكتب ما قلته.|Touche « Parler » ou écris ce que tu as dit.|Pulsa «Hablar ahora» o escribe lo que dijiste.|“Şimdi konuş”a bas ya da söylediğini yaz.
+Allow the microphone, then try again|اسمح باستخدام الميكروفون ثم حاول من جديد|Autorise le micro, puis réessaie|Permite el micrófono e inténtalo otra vez|Mikrofona izin ver, sonra tekrar dene
+Dictation did not start. Try again, or type|لم يبدأ الإملاء. حاول من جديد أو اكتب|La dictée n'a pas démarré. Réessaie ou écris|El dictado no empezó. Reinténtalo o escribe|Dikte başlamadı. Tekrar dene ya da yaz
+Claude works only when you run the app on your computer. Everything else works here.|يعمل Claude فقط عند تشغيل التطبيق على حاسوبك. كل شيء آخر يعمل هنا.|Claude ne fonctionne que si tu lances l'application sur ton ordinateur. Tout le reste fonctionne ici.|Claude solo funciona cuando ejecutas la aplicación en tu ordenador. Todo lo demás funciona aquí.|Claude yalnızca uygulamayı bilgisayarında çalıştırdığında çalışır. Diğer her şey burada çalışır.
+Claude works only when you run the app on your computer. Everything else works here. Your draft is saved.|يعمل Claude فقط عند تشغيل التطبيق على حاسوبك. كل شيء آخر يعمل هنا. مسودتك محفوظة.|Claude ne fonctionne que si tu lances l'application sur ton ordinateur. Tout le reste fonctionne ici. Ton brouillon est enregistré.|Claude solo funciona cuando ejecutas la aplicación en tu ordenador. Todo lo demás funciona aquí. Tu borrador está guardado.|Claude yalnızca uygulamayı bilgisayarında çalıştırdığında çalışır. Diğer her şey burada çalışır. Taslağın kaydedildi.
+Choose the right exam|اختر الاختبار المناسب|Choisis le bon examen|Elige el examen adecuado|Doğru sınavı seç
+First read your scholarship's rules: which exams it accepts, and the score you need in each skill.|اقرأ شروط منحتك أولًا: أي الاختبارات تقبل، والدرجة المطلوبة في كل مهارة.|Lis d'abord le règlement de ta bourse : examens acceptés et score exigé dans chaque compétence.|Lee primero las bases de tu beca: qué exámenes acepta y qué nota pide en cada destreza.|Önce bursunun kurallarını oku: hangi sınavları kabul ediyor ve her beceride kaç puan istiyor.
+about {n} h {n} min|نحو {n} س {n} د|environ {n} h {n} min|unas {n} h {n} min|yaklaşık {n} sa {n} dk
+about {n} h|نحو {n} س|environ {n} h|unas {n} h|yaklaşık {n} sa
+about {n} min|نحو {n} د|environ {n} min|unos {n} min|yaklaşık {n} dk
+{n} h {n} min|{n} س {n} د|{n} h {n} min|{n} h {n} min|{n} sa {n} dk
+{n} h|{n} س|{n} h|{n} h|{n} sa
+four separate modules|أربع وحدات منفصلة|quatre modules séparés|cuatro módulos separados|dört ayrı modül
+What score do you need?|ما الدرجة التي تحتاجها؟|De quel score as-tu besoin ?|¿Qué nota necesitas?|Hangi puana ihtiyacın var?
+Tap the level your scholarship asks for.|اضغط على المستوى الذي تطلبه منحتك.|Touche le niveau demandé par ta bourse.|Toca el nivel que pide tu beca.|Bursunun istediği seviyeye dokun.
+Exam|الاختبار|Examen|Examen|Sınav
+Approximate equivalents. A dash means the exam does not report that level.|معادلات تقريبية. الشرطة تعني أن الاختبار لا يغطي هذا المستوى.|Équivalences approximatives. Un tiret signifie que l'examen ne couvre pas ce niveau.|Equivalencias aproximadas. Un guion significa que el examen no informa de ese nivel.|Yaklaşık karşılıklar. Tire, sınavın o seviyeyi raporlamadığını gösterir.
+IELTS band calculator|حاسبة درجات IELTS|Calculateur de score IELTS|Calculadora de banda IELTS|IELTS puan hesaplayıcı
+The average is rounded to the nearest half band, and .25 and .75 round up.|يُقرّب المتوسط إلى أقرب نصف درجة، و‎.25 و‎.75 يُقرّبان للأعلى.|La moyenne est arrondie à la demi-bande la plus proche ; ,25 et ,75 montent.|La media se redondea a la media banda más cercana; ,25 y ,75 suben.|Ortalama en yakın yarım banda yuvarlanır; ,25 ve ,75 yukarı yuvarlanır.
+Overall band|الدرجة الكلية|Score global|Banda global|Genel puan
+Before you book|قبل أن تحجز|Avant de réserver|Antes de reservar|Kayıttan önce
+Ask the scholarship office in writing which exams and versions they accept.|اسأل مكتب المنحة كتابيًا عن الاختبارات والنسخ المقبولة.|Demande par écrit au bureau des bourses quels examens et versions il accepte.|Pregunta por escrito a la oficina de becas qué exámenes y versiones acepta.|Burs ofisine hangi sınav ve sürümleri kabul ettiklerini yazılı olarak sor.
+Take the test at least two months before the deadline, so that you have time for a retake.|قدّم الاختبار قبل الموعد النهائي بشهرين على الأقل، لتتمكن من الإعادة.|Passe le test au moins deux mois avant la date limite, pour pouvoir le repasser.|Haz el examen al menos dos meses antes del plazo, por si tienes que repetirlo.|Tekrar girebilmek için sınava son tarihten en az iki ay önce gir.
+Check that your name on the booking matches your passport exactly.|تأكّد أن اسمك في الحجز يطابق جواز سفرك تمامًا.|Vérifie que ton nom correspond exactement à ton passeport.|Comprueba que tu nombre coincide exactamente con el pasaporte.|Kayıttaki adının pasaportunla birebir aynı olduğunu kontrol et.
+Take one full official practice test before you pay.|جرّب اختبارًا رسميًا كاملًا قبل الدفع.|Fais un test blanc officiel complet avant de payer.|Haz una prueba oficial completa antes de pagar.|Ödemeden önce tam bir resmî deneme sınavı çöz.
+Ask about fee waivers. Some universities and boards offer them.|اسأل عن الإعفاء من الرسوم. بعض الجامعات والجهات تقدّمه.|Renseigne-toi sur les exonérations de frais : certaines universités en proposent.|Pregunta por exenciones de tasas. Algunas universidades y entidades las ofrecen.|Ücret muafiyetini sor. Bazı üniversiteler ve kurumlar sunuyor.
+All exams|كل الاختبارات|Tous les examens|Todos los exámenes|Tüm sınavlar
+What is in the test|محتوى الاختبار|Contenu du test|Qué hay en el examen|Sınavda neler var
+Key facts|معلومات أساسية|L'essentiel|Datos clave|Temel bilgiler
+Made by|الجهة|Organisme|Organiza|Hazırlayan
+Scores|الدرجات|Scores|Puntuación|Puanlar
+Length|المدة|Durée|Duración|Süre
+Valid for|الصلاحية|Validité|Validez|Geçerlilik
+2 years|سنتان|2 ans|2 años|2 yıl
+Official website|الموقع الرسمي|Site officiel|Web oficial|Resmî site
+How to score high|كيف تحصل على درجة عالية|Comment obtenir un bon score|Cómo sacar buena nota|Nasıl yüksek puan alınır
+Take the mock exam|ابدأ الاختبار التجريبي|Passer l'examen blanc|Hacer el simulacro|Deneme sınavına gir
+Start practising|ابدأ التدريب|Commencer l'entraînement|Empezar a practicar|Çalışmaya başla
+Your profile|ملفك الشخصي|Ton profil|Tu perfil|Profilin
+Learning since|يتعلّم منذ|Apprend depuis|Aprendiendo desde|Öğrenmeye başlama:
+Edit profile|تعديل الملف|Modifier le profil|Editar perfil|Profili düzenle
+day streak|أيام متتالية|jours de suite|días de racha|günlük seri
+total XP|مجموع النقاط|XP au total|XP en total|toplam XP
+of {n} words studied|من {n} كلمة دُرست|mots étudiés sur {n}|de {n} palabras estudiadas|/ {n} kelime çalışıldı
+level, by last check|المستوى حسب آخر اختبار|niveau, au dernier test|nivel, según la última prueba|son teste göre seviye
+XP this week|نقاط هذا الأسبوع|XP cette semaine|XP esta semana|Bu haftaki XP
+Badges|الأوسمة|Badges|Insignias|Rozetler
+On fire|متوهّج|En feu|En llamas|Alev alev
+High voltage|طاقة عالية|Haute tension|Alto voltaje|Yüksek voltaj
+Word collector|جامع الكلمات|Collectionneur de mots|Coleccionista de palabras|Kelime koleksiyoncusu
+Perfectionist|باحث عن الكمال|Perfectionniste|Perfeccionista|Mükemmeliyetçi
+Rule master|خبير القواعد|Maître des règles|Maestro de las reglas|Kural ustası
+Exam ready|جاهز للاختبار|Prêt pour l'examen|Listo para el examen|Sınava hazır
+Complete|مكتمل|Complet|Completa|Tamamlandı
+Reach a {n}-day streak|حقّق سلسلة من {n} أيام|Atteins une série de {n} jours|Consigue una racha de {n} días|{n} günlük seriye ulaş
+Study {n} words|ادرس {n} كلمة|Étudie {n} mots|Estudia {n} palabras|{n} kelime çalış
+Finish {n} lesson with no mistakes|أكمل {n} درس بلا أخطاء|Termine {n} leçon sans erreur|Termina {n} lección sin errores|{n} dersi hatasız bitir
+Finish {n} lessons with no mistakes|دروس بلا أخطاء: {n}|Termine {n} leçons sans erreur|Termina {n} lecciones sin errores|{n} dersi hatasız bitir
+Finish {n} grammar unit|أكمل وحدات القواعد: {n}|Termine {n} unité de grammaire|Termina {n} unidad de gramática|{n} dil bilgisi ünitesi bitir
+Finish {n} grammar units|أكمل وحدات القواعد: {n}|Termine {n} unités de grammaire|Termina {n} unidades de gramática|{n} dil bilgisi ünitesi bitir
+Finish {n} mock exam|أكمل اختبارات تجريبية: {n}|Termine {n} examen blanc|Termina {n} simulacro|{n} deneme sınavı bitir
+Finish {n} mock exams|أكمل اختبارات تجريبية: {n}|Termine {n} examens blancs|Termina {n} simulacros|{n} deneme sınavı bitir
+Study plan|خطة الدراسة|Plan d'étude|Plan de estudio|Çalışma planı
+Set your exam date|حدّد تاريخ اختبارك|Indique la date de ton examen|Pon la fecha de tu examen|Sınav tarihini gir
+to see your study plan.|لترى خطة دراستك.|pour voir ton plan d'étude.|para ver tu plan de estudio.|ve çalışma planını gör.
+Your exam is today. Eat well, arrive early and trust your work.|اختبارك اليوم. كُل جيدًا، واحضر مبكرًا، وثق بعملك.|Ton examen est aujourd'hui. Mange bien, arrive tôt et fais-toi confiance.|Tu examen es hoy. Come bien, llega pronto y confía en tu trabajo.|Sınavın bugün. İyi beslen, erken git ve emeğine güven.
+That date has passed. Choose your next exam date in Settings.|مضى هذا التاريخ. اختر موعد اختبارك القادم من الإعدادات.|Cette date est passée. Choisis la prochaine dans les Réglages.|Esa fecha ya pasó. Elige la próxima en Ajustes.|Bu tarih geçti. Ayarlar'dan yeni sınav tarihini seç.
+Foundations, {x}|الأساسيات، {x}|Bases, {x}|Bases, {x}|Temeller, {x}
+Exam skills, {x}|مهارات الاختبار، {x}|Compétences d'examen, {x}|Destrezas de examen, {x}|Sınav becerileri, {x}
+Timed practice, {x}|تدريب بتوقيت، {x}|Entraînement chronométré, {x}|Práctica con tiempo, {x}|Süreli alıştırma, {x}
+Final review, {x}|المراجعة النهائية، {x}|Révision finale, {x}|Repaso final, {x}|Son tekrar, {x}
+{n} day|{n} يوم|{n} jour|{n} día|{n} gün
+{n} days|{n} يومًا|{n} jours|{n} días|{n} gün
+Two lessons on the path every day.|درسان من المسار كل يوم.|Deux leçons du parcours chaque jour.|Dos lecciones del camino cada día.|Her gün yoldan iki ders.
+One skill a week, with its practice sets.|مهارة كل أسبوع مع تدريباتها.|Une compétence par semaine, avec ses exercices.|Una destreza por semana, con sus prácticas.|Haftada bir beceri ve alıştırmaları.
+One full official practice test each week. Study every mistake.|اختبار رسمي كامل كل أسبوع. ادرس كل خطأ.|Un test blanc officiel par semaine. Étudie chaque erreur.|Una prueba oficial completa por semana. Estudia cada error.|Her hafta tam bir resmî deneme. Her hatayı incele.
+Only review: flashcards, your errors and good sleep.|مراجعة فقط: البطاقات وأخطاؤك ونوم جيد.|Révisions seulement : cartes, erreurs et bon sommeil.|Solo repaso: tarjetas, tus errores y dormir bien.|Yalnızca tekrar: kartlar, hataların ve iyi uyku.
+More to explore|المزيد لاستكشافه|À explorer aussi|Más para explorar|Keşfedilecek daha çok şey
+Writing and speaking tasks|مهام الكتابة والمحادثة|Tâches d'écriture et d'oral|Tareas de escritura y habla|Yazma ve konuşma görevleri
+Four step-by-step methods|أربع طرق خطوة بخطوة|Quatre méthodes pas à pas|Cuatro métodos paso a paso|Dört adım adım yöntem
+Compare seven exams and scores|قارن سبعة اختبارات ودرجاتها|Compare sept examens et leurs scores|Compara siete exámenes y notas|Yedi sınavı ve puanlarını karşılaştır
+Ten minutes every day beats two hours on Sunday.|عشر دقائق كل يوم أفضل من ساعتين يوم الأحد.|Dix minutes par jour valent mieux que deux heures le dimanche.|Diez minutos al día valen más que dos horas el domingo.|Her gün on dakika, pazar günü iki saatten iyidir.
+Say each new word aloud. Your mouth learns too.|قل كل كلمة جديدة بصوت عالٍ. فمك يتعلّم أيضًا.|Dis chaque nouveau mot à voix haute. Ta bouche apprend aussi.|Di cada palabra nueva en voz alta. Tu boca también aprende.|Her yeni kelimeyi sesli söyle. Ağzın da öğrenir.
+Mistakes show you what to study next.|الأخطاء تدلّك على ما تدرسه بعد ذلك.|Les erreurs te montrent quoi étudier ensuite.|Los errores te dicen qué estudiar después.|Hatalar sana sırada neyi çalışacağını gösterir.
+Read one short article in English today.|اقرأ اليوم مقالًا قصيرًا بالإنجليزية.|Lis un court article en anglais aujourd'hui.|Lee hoy un artículo corto en inglés.|Bugün İngilizce kısa bir makale oku.
+Use my photo|استخدم صورتي|Utiliser ma photo|Usar mi foto|Fotoğrafımı kullan
+Remove photo|أزل الصورة|Supprimer la photo|Quitar la foto|Fotoğrafı kaldır
+Character|الشخصية|Personnage|Personaje|Karakter
+Colour|اللون|Couleur|Color|Renk
+Colour {n}|اللون {n}|Couleur {n}|Color {n}|Renk {n}
+My goal|هدفي|Mon objectif|Mi meta|Hedefim
+What should Fenn call you?|بماذا يناديك فِن؟|Comment Fenn doit-il t'appeler ?|¿Cómo te llama Fenn?|Fenn sana ne desin?
+For example: a master's scholarship in 2027|مثلًا: منحة ماجستير في 2027|Par exemple : une bourse de master en 2027|Por ejemplo: una beca de máster en 2027|Örneğin: 2027'de yüksek lisans bursu
+Save changes|احفظ التغييرات|Enregistrer|Guardar cambios|Değişiklikleri kaydet
+Cancel|إلغاء|Annuler|Cancelar|İptal
+This picture could not be opened. Try a JPG or PNG.|تعذّر فتح هذه الصورة. جرّب JPG أو PNG.|Impossible d'ouvrir cette image. Essaie un JPG ou un PNG.|No se pudo abrir esta imagen. Prueba con JPG o PNG.|Bu resim açılamadı. JPG veya PNG dene.
+Edit your name, picture and goal|عدّل اسمك وصورتك وهدفك|Modifie ton nom, ton image et ton objectif|Edita tu nombre, imagen y meta|Adını, resmini ve hedefini düzenle
+App|التطبيق|Application|Aplicación|Uygulama
+App language|لغة التطبيق|Langue de l'application|Idioma de la aplicación|Uygulama dili
+Menus, buttons and messages. Lessons stay in English.|القوائم والأزرار والرسائل. تبقى الدروس بالإنجليزية.|Menus, boutons et messages. Les leçons restent en anglais.|Menús, botones y mensajes. Las lecciones siguen en inglés.|Menüler, düğmeler ve mesajlar. Dersler İngilizce kalır.
+Translate words to|ترجمة الكلمات إلى|Traduire les mots en|Traducir palabras al|Kelimeleri şu dile çevir
+The language of word meanings in lessons.|لغة معاني الكلمات في الدروس.|La langue des traductions dans les leçons.|El idioma de los significados en las lecciones.|Derslerdeki kelime anlamlarının dili.
+Appearance|المظهر|Apparence|Apariencia|Görünüm
+System follows your phone or computer.|«النظام» يتبع إعداد هاتفك أو حاسوبك.|« Système » suit ton téléphone ou ton ordinateur.|«Sistema» sigue tu teléfono u ordenador.|“Sistem”, telefonuna veya bilgisayarına uyar.
+System|النظام|Système|Sistema|Sistem
+Light|فاتح|Clair|Claro|Açık
+Dark|داكن|Sombre|Oscuro|Koyu
+Text size|حجم النص|Taille du texte|Tamaño del texto|Yazı boyutu
+Makes everything on the page bigger.|يكبّر كل ما في الصفحة.|Agrandit toute la page.|Agranda toda la página.|Sayfadaki her şeyi büyütür.
+Normal|عادي|Normal|Normal|Normal
+Large|كبير|Grand|Grande|Büyük
+Largest|الأكبر|Très grand|Muy grande|En büyük
+Animations|الحركات|Animations|Animaciones|Animasyonlar
+Confetti, moving buttons and transitions.|القصاصات الملوّنة وحركة الأزرار والانتقالات.|Confettis, boutons animés et transitions.|Confeti, botones animados y transiciones.|Konfeti, hareketli düğmeler ve geçişler.
+Sound and voice|الصوت والنطق|Son et voix|Sonido y voz|Ses ve konuşma
+Sound effects|المؤثرات الصوتية|Effets sonores|Efectos de sonido|Ses efektleri
+Short sounds for right and wrong answers.|أصوات قصيرة للإجابات الصحيحة والخاطئة.|Petits sons pour les bonnes et mauvaises réponses.|Sonidos cortos para aciertos y errores.|Doğru ve yanlış yanıtlar için kısa sesler.
+Say words automatically|نطق الكلمات تلقائيًا|Prononcer les mots automatiquement|Pronunciar palabras automáticamente|Kelimeleri otomatik söyle
+Hear each word when it appears in a lesson.|استمع إلى كل كلمة عند ظهورها في الدرس.|Entends chaque mot quand il apparaît dans une leçon.|Oye cada palabra cuando aparece en una lección.|Derste çıkan her kelimeyi duy.
+Listening questions|أسئلة الاستماع|Questions d'écoute|Preguntas de escucha|Dinleme soruları
+Turn this off when you cannot listen.|أوقفها عندما لا تستطيع الاستماع.|Désactive-les quand tu ne peux pas écouter.|Desactívalas cuando no puedas escuchar.|Dinleyemediğin zaman kapat.
+Voice accent|لهجة الصوت|Accent de la voix|Acento de la voz|Ses aksanı
+Used when your device has that voice.|تُستخدم إذا كان الصوت متاحًا على جهازك.|Utilisé si ton appareil a cette voix.|Se usa si tu dispositivo tiene esa voz.|Cihazında o ses varsa kullanılır.
+British|بريطانية|Britannique|Británico|İngiliz
+American|أمريكية|Américain|Americano|Amerikan
+Voice speed|سرعة الصوت|Vitesse de la voix|Velocidad de la voz|Ses hızı
+For words, sentences and recordings.|للكلمات والجمل والتسجيلات.|Pour les mots, phrases et enregistrements.|Para palabras, frases y grabaciones.|Kelimeler, cümleler ve kayıtlar için.
+Slow|بطيء|Lente|Lenta|Yavaş
+Fast|سريع|Rapide|Rápida|Hızlı
+Test the voice|جرّب الصوت|Tester la voix|Probar la voz|Sesi dene
+No voice on this device|لا يوجد صوت على هذا الجهاز|Aucune voix sur cet appareil|No hay voz en este dispositivo|Bu cihazda ses yok
+Learning|التعلّم|Apprentissage|Aprendizaje|Öğrenme
+Shown on your home page and study plan.|يظهر في صفحتك الرئيسية وخطة دراستك.|Affiché sur ton accueil et ton plan d'étude.|Aparece en tu inicio y tu plan de estudio.|Ana sayfanda ve çalışma planında görünür.
+Exam date|تاريخ الاختبار|Date de l'examen|Fecha del examen|Sınav tarihi
+Needed for your study plan.|مطلوب لخطة دراستك.|Nécessaire pour ton plan d'étude.|Necesaria para tu plan de estudio.|Çalışma planın için gerekli.
+Target level|المستوى المستهدف|Niveau visé|Nivel objetivo|Hedef seviye
+The level your scholarship asks for.|المستوى الذي تطلبه منحتك.|Le niveau demandé par ta bourse.|El nivel que pide tu beca.|Bursunun istediği seviye.
+How much you want to do each day.|مقدار ما تريد إنجازه كل يوم.|Ce que tu veux faire chaque jour.|Cuánto quieres hacer cada día.|Her gün ne kadar yapmak istediğin.
+Your data|بياناتك|Tes données|Tus datos|Verilerin
+Move your progress|انقل تقدّمك|Transférer ta progression|Mover tu progreso|İlerlemeni taşı
+Save a file here, send it to your other device, and load it there. Both sets of progress are combined.|احفظ ملفًا هنا، أرسله إلى جهازك الآخر، وحمّله هناك. يُدمج تقدّم الجهازين.|Enregistre un fichier ici, envoie-le à ton autre appareil et charge-le là-bas. Les deux progressions sont réunies.|Guarda un archivo aquí, envíalo a tu otro dispositivo y cárgalo allí. Se combinan ambos progresos.|Burada bir dosya kaydet, diğer cihazına gönder ve orada yükle. İki ilerleme birleştirilir.
+Save progress file|احفظ ملف التقدّم|Enregistrer le fichier|Guardar archivo|İlerleme dosyasını kaydet
+Load progress file|حمّل ملف التقدّم|Charger un fichier|Cargar archivo|İlerleme dosyası yükle
+Progress loaded.|تم تحميل التقدّم.|Progression chargée.|Progreso cargado.|İlerleme yüklendi.
+This is not an Exam Hall progress file.|هذا ليس ملف تقدّم من Exam Hall.|Ce n'est pas un fichier de progression Exam Hall.|Este no es un archivo de progreso de Exam Hall.|Bu bir Exam Hall ilerleme dosyası değil.
+Reset progress|إعادة ضبط التقدّم|Réinitialiser la progression|Restablecer el progreso|İlerlemeyi sıfırla
+Clears lessons, words, XP and streak. Keeps your profile and settings.|يمسح الدروس والكلمات والنقاط والسلسلة. يبقي ملفك وإعداداتك.|Efface leçons, mots, XP et série. Garde ton profil et tes réglages.|Borra lecciones, palabras, XP y racha. Conserva tu perfil y ajustes.|Dersleri, kelimeleri, XP'yi ve seriyi siler. Profilin ve ayarların kalır.
+Reset|إعادة ضبط|Réinitialiser|Restablecer|Sıfırla
+Delete everything|حذف كل شيء|Tout supprimer|Borrar todo|Her şeyi sil
+Removes your profile, settings and progress from this device.|يحذف ملفك وإعداداتك وتقدّمك من هذا الجهاز.|Supprime ton profil, tes réglages et ta progression de cet appareil.|Elimina tu perfil, ajustes y progreso de este dispositivo.|Profilini, ayarlarını ve ilerlemeni bu cihazdan siler.
+Delete|حذف|Supprimer|Borrar|Sil
+Your profile and progress stay on this device. There is no account, and nobody else can see them.|يبقى ملفك وتقدّمك على هذا الجهاز. لا يوجد حساب، ولا يراهما أحد غيرك.|Ton profil et ta progression restent sur cet appareil. Il n'y a pas de compte et personne d'autre ne peut les voir.|Tu perfil y progreso se quedan en este dispositivo. No hay cuenta y nadie más puede verlos.|Profilin ve ilerlemen bu cihazda kalır. Hesap yoktur ve başka kimse göremez.
+Reset your progress?|إعادة ضبط تقدّمك؟|Réinitialiser ta progression ?|¿Restablecer tu progreso?|İlerlemen sıfırlansın mı?
+Your lessons, words, XP and streak will be cleared. This cannot be undone.|ستُمسح دروسك وكلماتك ونقاطك وسلسلتك. لا يمكن التراجع عن ذلك.|Tes leçons, mots, XP et ta série seront effacés. C'est irréversible.|Se borrarán tus lecciones, palabras, XP y racha. No se puede deshacer.|Derslerin, kelimelerin, XP'n ve serin silinecek. Bu geri alınamaz.
+Keep it|احتفظ بها|Garder|Conservar|Kalsın
+Delete everything?|حذف كل شيء؟|Tout supprimer ?|¿Borrar todo?|Her şey silinsin mi?
+Your profile, settings and progress will be removed from this device. This cannot be undone.|سيُحذف ملفك وإعداداتك وتقدّمك من هذا الجهاز. لا يمكن التراجع عن ذلك.|Ton profil, tes réglages et ta progression seront supprimés de cet appareil. C'est irréversible.|Se eliminarán tu perfil, ajustes y progreso de este dispositivo. No se puede deshacer.|Profilin, ayarların ve ilerlemen bu cihazdan silinecek. Bu geri alınamaz.
+Sixteen questions, about eight minutes. If you do not know an answer, press Skip and do not guess. It is a quick estimate of grammar and vocabulary only.|ستة عشر سؤالًا، نحو ثماني دقائق. إن لم تعرف الإجابة فاضغط «تخطَّ» ولا تخمّن. هذا تقدير سريع للقواعد والمفردات فقط.|Seize questions, environ huit minutes. Si tu ne sais pas, touche « Passer » sans deviner. C'est une estimation rapide de la grammaire et du vocabulaire.|Dieciséis preguntas, unos ocho minutos. Si no sabes una, pulsa «Saltar» y no adivines. Es solo una estimación rápida de gramática y vocabulario.|On altı soru, yaklaşık sekiz dakika. Yanıtı bilmiyorsan tahmin etme, “Atla”ya bas. Bu yalnızca dil bilgisi ve kelime için hızlı bir tahmindir.
+Your last result was|نتيجتك الأخيرة:|Ton dernier résultat :|Tu último resultado:|Son sonucun:
+Start with unit 1 of the path and take your time with the words.|ابدأ بالوحدة 1 من المسار وخذ وقتك مع الكلمات.|Commence par l'unité 1 et prends ton temps avec les mots.|Empieza por la unidad 1 y tómate tu tiempo con las palabras.|Yolun 1. ünitesiyle başla ve kelimelere zaman ayır.
+Follow the path and do two lessons a day.|اتبع المسار وأنجز درسين يوميًا.|Suis le parcours et fais deux leçons par jour.|Sigue el camino y haz dos lecciones al día.|Yolu izle ve günde iki ders yap.
+You are close to most scholarship requirements. Add practice sets every week.|أنت قريب من متطلبات معظم المنح. أضف تدريبات كل أسبوع.|Tu es proche des exigences de la plupart des bourses. Ajoute des exercices chaque semaine.|Estás cerca de lo que pide la mayoría de las becas. Añade prácticas cada semana.|Çoğu bursun koşullarına yakınsın. Her hafta alıştırma ekle.
+Focus on timed practice, accuracy and precise vocabulary.|ركّز على التدريب بتوقيت والدقة والمفردات المحكمة.|Concentre-toi sur le chronomètre, l'exactitude et un vocabulaire précis.|Céntrate en practicar con tiempo, la corrección y un vocabulario preciso.|Süreli alıştırmaya, doğruluğa ve kesin kelimelere odaklan.
+Start the test|ابدأ الاختبار|Commencer le test|Empezar la prueba|Teste başla
+Not now|ليس الآن|Pas maintenant|Ahora no|Şimdi değil
+A complete Academic-style test with real timing. Rest between sections if you need to, but a running clock does not stop.|اختبار أكاديمي كامل بتوقيت حقيقي. استرح بين الأقسام إن احتجت، لكن الوقت لا يتوقف بعد بدئه.|Un test complet de type Academic, en temps réel. Repose-toi entre les sections, mais le chrono lancé ne s'arrête pas.|Una prueba completa tipo Academic con tiempo real. Descansa entre secciones, pero el reloj no se detiene una vez iniciado.|Gerçek süreli tam bir Academic tarzı sınav. Bölümler arasında dinlenebilirsin ama başlayan süre durmaz.
+Start the mock exam|ابدأ الاختبار التجريبي|Commencer l'examen blanc|Empezar el simulacro|Deneme sınavına başla
+Four sections|أربعة أقسام|Quatre sections|Cuatro secciones|Dört bölüm
+Four recordings, 40 questions.|أربعة تسجيلات، 40 سؤالًا.|Quatre enregistrements, 40 questions.|Cuatro grabaciones, 40 preguntas.|Dört kayıt, 40 soru.
+Three passages, 40 questions.|ثلاثة نصوص، 40 سؤالًا.|Trois textes, 40 questions.|Tres textos, 40 preguntas.|Üç metin, 40 soru.
+Two tasks. Task 2 counts twice as much as Task 1.|مهمتان. تُحتسب المهمة 2 ضعف المهمة 1.|Deux tâches. La tâche 2 compte double.|Dos tareas. La tarea 2 vale el doble que la 1.|İki görev. 2. görev, 1. görevin iki katı sayılır.
+A three-part interview. Answer aloud.|مقابلة من ثلاثة أجزاء. أجب بصوت عالٍ.|Un entretien en trois parties. Réponds à voix haute.|Una entrevista en tres partes. Responde en voz alta.|Üç bölümlü mülakat. Sesli yanıtla.
+Before you start|قبل أن تبدأ|Avant de commencer|Antes de empezar|Başlamadan önce
+Find a quiet room and about 2 hours 45 minutes. You can also do one section a day.|جد غرفة هادئة ونحو ساعتين و45 دقيقة. يمكنك أيضًا إنجاز قسم كل يوم.|Trouve une pièce calme et environ 2 h 45. Tu peux aussi faire une section par jour.|Busca un lugar tranquilo y unas 2 h 45 min. También puedes hacer una sección al día.|Sessiz bir oda ve yaklaşık 2 saat 45 dakika ayarla. Günde bir bölüm de yapabilirsin.
+Use headphones, and test your sound on a practice recording first.|استخدم سماعات، وجرّب الصوت على تسجيل تدريبي أولًا.|Mets un casque et teste d'abord le son sur un exercice.|Usa auriculares y prueba antes el sonido con una práctica.|Kulaklık kullan ve sesi önce bir alıştırmada dene.
+Put your phone away and keep paper and a pencil beside you.|أبعد هاتفك واحتفظ بورقة وقلم بجانبك.|Range ton téléphone et garde papier et crayon à portée.|Guarda el teléfono y ten papel y lápiz a mano.|Telefonunu kaldır, yanında kâğıt kalem bulundur.
+Afterwards you get your bands, every answer explained, and the hard words translated.|بعد ذلك تحصل على درجاتك وشرح كل إجابة وترجمة الكلمات الصعبة.|Ensuite, tu obtiens tes scores, chaque réponse expliquée et les mots difficiles traduits.|Después tendrás tus bandas, cada respuesta explicada y las palabras difíciles traducidas.|Sonunda puanlarını, her yanıtın açıklamasını ve zor kelimelerin çevirisini alırsın.
+Section {n} of 4|القسم {n} من 4|Section {n} sur 4|Sección {n} de 4|Bölüm {n} / 4
+Start Listening|ابدأ الاستماع|Commencer l'écoute|Empezar la escucha|Dinlemeye başla
+Start Reading|ابدأ القراءة|Commencer la lecture|Empezar la lectura|Okumaya başla
+Start Writing|ابدأ الكتابة|Commencer l'écriture|Empezar la escritura|Yazmaya başla
+Start Speaking|ابدأ المحادثة|Commencer l'oral|Empezar a hablar|Konuşmaya başla
+Skip this section|تخطَّ هذا القسم|Passer cette section|Saltar esta sección|Bu bölümü atla
+Cancel this mock exam|ألغِ هذا الاختبار|Annuler cet examen blanc|Cancelar este simulacro|Bu denemeyi iptal et
+Your mock exam results|نتائج اختبارك التجريبي|Résultats de ton examen blanc|Resultados de tu simulacro|Deneme sınavı sonuçların
+estimated overall band|الدرجة الكلية التقديرية|score global estimé|banda global estimada|tahmini genel puan
+Estimated band|درجة تقديرية|Score estimé|Banda estimada|Tahmini puan
+{n} of {n} correct|{n} من {n} صحيحة|{n} bonnes réponses sur {n}|{n} de {n} correctas|{n} / {n} doğru
+Not marked yet|لم يُصحّح بعد|Pas encore corrigé|Aún sin corregir|Henüz değerlendirilmedi
+Mark my writing|صحّح كتابتي|Corriger mon écrit|Corregir mi escritura|Yazımı değerlendir
+Mark my speaking|صحّح محادثتي|Corriger mon oral|Corregir mi expresión oral|Konuşmamı değerlendir
+Mark again|صحّح من جديد|Corriger à nouveau|Corregir otra vez|Yeniden değerlendir
+Or set the band yourself|أو حدّد الدرجة بنفسك|Ou fixe le score toi-même|O pon la banda tú|Ya da puanı kendin gir
+Not set|غير محدّد|Non défini|Sin definir|Girilmedi
+Your answers|إجاباتك|Tes réponses|Tus respuestas|Yanıtların
+No answer.|لا توجد إجابة.|Pas de réponse.|Sin respuesta.|Yanıt yok.
+Listening and Reading review|مراجعة الاستماع والقراءة|Correction de l'écoute et de la lecture|Revisión de escucha y lectura|Dinleme ve okuma incelemesi
+Open each part to see every answer explained. Tap any word to translate it.|افتح كل جزء لترى شرح كل إجابة. اضغط على أي كلمة لترجمتها.|Ouvre chaque partie pour voir les explications. Touche un mot pour le traduire.|Abre cada parte para ver las explicaciones. Toca una palabra para traducirla.|Her yanıtın açıklaması için bölümleri aç. Çevirmek için kelimeye dokun.
+Words to learn|كلمات للتعلّم|Mots à apprendre|Palabras para aprender|Öğrenilecek kelimeler
+Bands are approximate, because each real test has its own conversion table. This is an original practice test, not an official IELTS paper.|الدرجات تقريبية لأن لكل اختبار حقيقي جدول تحويل خاصًا. هذا اختبار تدريبي أصلي وليس اختبار IELTS رسميًا.|Les scores sont approximatifs, car chaque test a son propre barème. Ceci est un test original, pas un sujet IELTS officiel.|Las bandas son aproximadas, porque cada examen real tiene su propia tabla. Es una práctica original, no un examen oficial de IELTS.|Puanlar yaklaşıktır, çünkü her gerçek sınavın kendi dönüşüm tablosu vardır. Bu özgün bir denemedir, resmî IELTS sınavı değildir.
+Save results and close this exam|احفظ النتائج وأغلق الاختبار|Enregistrer et fermer l'examen|Guardar resultados y cerrar|Sonuçları kaydet ve sınavı kapat
+Words. All 20 words studied. Practise the weakest ones.|الكلمات. درست الكلمات العشرين كلها. تدرّب على الأضعف.|Mots. Les 20 mots sont étudiés. Revois les plus faibles.|Palabras. Has estudiado las 20. Practica las más flojas.|Kelimeler. 20 kelimenin hepsi çalışıldı. En zayıfları çalış.
+Words. Lesson {n} of 4, five new words|الكلمات. الدرس {n} من 4، خمس كلمات جديدة|Mots. Leçon {n} sur 4, cinq nouveaux mots|Palabras. Lección {n} de 4, cinco palabras nuevas|Kelimeler. Ders {n} / 4, beş yeni kelime
+Grammar. Learn the rule, then use it|القواعد. تعلّم القاعدة ثم استخدمها|Grammaire. Apprends la règle, puis utilise-la|Gramática. Aprende la regla y úsala|Dil bilgisi. Kuralı öğren, sonra kullan
+Skill guide. A step-by-step method|دليل المهارة. طريقة خطوة بخطوة|Guide. Une méthode pas à pas|Guía. Un método paso a paso|Beceri rehberi. Adım adım bir yöntem
+Speaking. Answer a real exam question|المحادثة. أجب عن سؤال بأسلوب الاختبار|Oral. Réponds à une question d'examen|Expresión oral. Responde a una pregunta de examen|Konuşma. Bir sınav sorusunu yanıtla
+Writing. Write a real exam answer|الكتابة. اكتب إجابة بأسلوب الاختبار|Écriture. Rédige une réponse d'examen|Escritura. Escribe una respuesta de examen|Yazma. Bir sınav yanıtı yaz
+Reading. One text with questions|القراءة. نص واحد مع أسئلة|Lecture. Un texte avec des questions|Lectura. Un texto con preguntas|Okuma. Soruları olan bir metin
+Listening. One recording with questions|الاستماع. تسجيل واحد مع أسئلة|Écoute. Un enregistrement avec des questions|Escucha. Una grabación con preguntas|Dinleme. Soruları olan bir kayıt
+Use of English. Cambridge-style questions|استخدام اللغة. أسئلة بأسلوب Cambridge|Usage de l'anglais. Questions de style Cambridge|Uso del inglés. Preguntas tipo Cambridge|İngilizce kullanımı. Cambridge tarzı sorular
+Unit review. Mixed words from this unit|مراجعة الوحدة. كلمات منوّعة من هذه الوحدة|Révision. Des mots variés de cette unité|Repaso. Palabras variadas de esta unidad|Ünite tekrarı. Bu üniteden karışık kelimeler
+Final exam. All four sections, with real timing|الاختبار النهائي. الأقسام الأربعة بتوقيت حقيقي|Examen final. Les quatre sections, en temps réel|Examen final. Las cuatro secciones, con tiempo real|Final sınavı. Gerçek süreyle dört bölüm
+Show what you know|أظهر ما تعرفه|Montre ce que tu sais|Demuestra lo que sabes|Bildiklerini göster
+Practise again|تدرّب من جديد|S'entraîner encore|Practicar otra vez|Tekrar çalış
+Jump here|انتقل إلى هنا|Aller ici|Saltar aquí|Buraya atla
+See the words|اعرض الكلمات|Voir les mots|Ver las palabras|Kelimeleri gör
+Read the rule first|اقرأ القاعدة أولًا|Lire d'abord la règle|Leer primero la regla|Önce kuralı oku
+New word|كلمة جديدة|Nouveau mot|Palabra nueva|Yeni kelime
+Leave the lesson|اترك الدرس|Quitter la leçon|Salir de la lección|Dersten çık
+Lesson progress|تقدّم الدرس|Progression de la leçon|Progreso de la lección|Ders ilerlemesi
+What does this word mean?|ما معنى هذه الكلمة؟|Que signifie ce mot ?|¿Qué significa esta palabra?|Bu kelime ne demek?
+Choose the English word|اختر الكلمة الإنجليزية|Choisis le mot anglais|Elige la palabra en inglés|İngilizce kelimeyi seç
+Tap what you hear|اضغط على ما تسمعه|Touche ce que tu entends|Toca lo que oyes|Duyduğuna dokun
+Complete the sentence|أكمل الجملة|Complète la phrase|Completa la frase|Cümleyi tamamla
+Write this in English|اكتب هذا بالإنجليزية|Écris ceci en anglais|Escribe esto en inglés|Bunu İngilizce yaz
+Tap the matching pairs|اضغط على الأزواج المتطابقة|Touche les paires|Toca las parejas|Eşleşen çiftlere dokun
+Choose the best answer|اختر أفضل إجابة|Choisis la meilleure réponse|Elige la mejor respuesta|En iyi yanıtı seç
+Which sentence is correct?|أي جملة صحيحة؟|Quelle phrase est correcte ?|¿Qué frase es correcta?|Hangi cümle doğru?
+Missing word:|الكلمة الناقصة:|Mot manquant :|Palabra que falta:|Eksik kelime:
+Previous mistake|خطأ سابق|Erreur précédente|Error anterior|Önceki hata
+Starts with “{x}”|تبدأ بـ “{x}”|Commence par « {x} »|Empieza por «{x}»|“{x}” ile başlar
+Skip|تخطَّ|Passer|Saltar|Atla
+Check|تحقّق|Vérifier|Comprobar|Kontrol et
+Can't listen now|لا أستطيع الاستماع الآن|Je ne peux pas écouter|Ahora no puedo escuchar|Şu an dinleyemem
+Correct answer:|الإجابة الصحيحة:|Bonne réponse :|Respuesta correcta:|Doğru yanıt:
+You will see these pairs again.|سترى هذه الأزواج مرة أخرى.|Tu reverras ces paires.|Volverás a ver estas parejas.|Bu çiftleri yeniden göreceksin.
+Nice!|جميل!|Super !|¡Muy bien!|Güzel!
+Correct!|صحيح!|Correct !|¡Correcto!|Doğru!
+Great work!|عمل رائع!|Excellent travail !|¡Gran trabajo!|Harika iş!
+Exactly right!|صحيح تمامًا!|Tout à fait !|¡Exacto!|Aynen öyle!
+Well done!|أحسنت!|Bravo !|¡Bien hecho!|Aferin!
+Leave this lesson?|تترك هذا الدرس؟|Quitter cette leçon ?|¿Salir de esta lección?|Bu dersten çıkılsın mı?
+You will lose your progress in it.|ستفقد تقدّمك فيه.|Tu perdras ta progression dans celle-ci.|Perderás tu progreso en ella.|Bu dersteki ilerlemen silinir.
+Keep learning|واصل التعلّم|Continuer la leçon|Seguir aprendiendo|Öğrenmeye devam et
+Leave|اترك|Quitter|Salir|Çık
+Your level is {x}|مستواك هو {x}|Ton niveau est {x}|Tu nivel es {x}|Seviyen {x}
+Perfect lesson!|درس مثالي!|Leçon parfaite !|¡Lección perfecta!|Kusursuz ders!
+Lesson complete!|اكتمل الدرس!|Leçon terminée !|¡Lección completada!|Ders tamamlandı!
+XP earned|النقاط|XP gagnés|XP ganados|Kazanılan XP
+Amazing|مذهل|Incroyable|Increíble|Muhteşem
+Great|رائع|Super|Genial|Harika
+Good|جيد|Bien|Bien|İyi
+Time|الوقت|Temps|Tiempo|Süre
+Come back tomorrow to keep it going.|عُد غدًا لتواصل السلسلة.|Reviens demain pour la continuer.|Vuelve mañana para mantenerla.|Sürdürmek için yarın yine gel.
+You are building a real habit. Keep it going tomorrow.|أنت تبني عادة حقيقية. واصل غدًا.|Tu construis une vraie habitude. Continue demain.|Estás creando un hábito de verdad. Sigue mañana.|Gerçek bir alışkanlık kuruyorsun. Yarın da devam et.
+Nothing to do here|لا شيء هنا الآن|Rien à faire ici|Nada que hacer aquí|Burada yapılacak bir şey yok
+Go to your path|اذهب إلى مسارك|Aller à ton parcours|Ir a tu camino|Yoluna git
+Each recording plays once. Read the questions first, then press Play.|يُشغَّل كل تسجيل مرة واحدة. اقرأ الأسئلة أولًا ثم اضغط Play.|Chaque enregistrement est lu une seule fois. Lis d'abord les questions, puis touche Play.|Cada grabación suena una sola vez. Lee primero las preguntas y pulsa Play.|Her kayıt bir kez çalar. Önce soruları oku, sonra Play'e bas.
+The 32 minutes include 2 minutes at the end to check your answers.|تشمل الدقائق الـ32 دقيقتين في النهاية لمراجعة إجاباتك.|Les 32 minutes comprennent 2 minutes à la fin pour vérifier tes réponses.|Los 32 minutos incluyen 2 al final para revisar tus respuestas.|32 dakikanın son 2 dakikası yanıtlarını kontrol etmen içindir.
+Word translation is off until you finish, as in the real exam.|ترجمة الكلمات متوقفة حتى تنتهي، كما في الاختبار الحقيقي.|La traduction des mots est désactivée jusqu'à la fin, comme au vrai examen.|La traducción está desactivada hasta que termines, como en el examen real.|Gerçek sınavdaki gibi, bitirene kadar kelime çevirisi kapalıdır.
+Leave no gaps: a wrong answer costs nothing.|لا تترك فراغًا: الإجابة الخاطئة لا تخصم شيئًا.|Ne laisse aucun blanc : une erreur ne coûte rien.|No dejes huecos: un error no resta.|Boş bırakma: yanlış yanıt puan götürmez.
+Aim for 20 minutes on Task 1 and 40 minutes on Task 2.|خصّص 20 دقيقة للمهمة 1 و40 دقيقة للمهمة 2.|Prévois 20 minutes pour la tâche 1 et 40 pour la tâche 2.|Dedica 20 minutos a la tarea 1 y 40 a la tarea 2.|1. göreve 20, 2. göreve 40 dakika ayır.
+Spelling help is off, as in the real exam.|التدقيق الإملائي متوقف، كما في الاختبار الحقيقي.|L'aide à l'orthographe est désactivée, comme au vrai examen.|La ayuda ortográfica está desactivada, como en el examen real.|Gerçek sınavdaki gibi yazım yardımı kapalıdır.
+Where your browser allows it, “Speak now” turns your speech into text, so that it can be marked. Otherwise, type what you say.|إذا سمح متصفّحك، يحوّل زر “Speak now” كلامك إلى نص ليُصحّح. وإلا فاكتب ما تقوله.|Si ton navigateur le permet, « Speak now » transforme ta voix en texte pour la correction. Sinon, écris ce que tu dis.|Si tu navegador lo permite, «Speak now» convierte tu voz en texto para corregirla. Si no, escribe lo que dices.|Tarayıcın izin veriyorsa “Speak now” konuşmanı değerlendirilmek üzere metne çevirir. Yoksa söylediğini yaz.
+Speak in full answers: give a reason and an example.|تحدّث بإجابات كاملة: اذكر سببًا ومثالًا.|Fais des réponses complètes : une raison et un exemple.|Da respuestas completas: una razón y un ejemplo.|Tam yanıtlar ver: bir neden ve bir örnek söyle.
+Your overall band appears when all four sections have a band. Still missing: {x}.|تظهر درجتك الكلية عندما تحصل الأقسام الأربعة على درجة. المتبقي: {x}.|Ton score global apparaît quand les quatre sections ont un score. Il manque : {x}.|Tu banda global aparece cuando las cuatro secciones tienen banda. Falta: {x}.|Genel puanın dört bölümün de puanı olunca görünür. Eksik: {x}.
+Task {n}: your answer and a model answer|المهمة {n}: إجابتك وإجابة نموذجية|Tâche {n} : ta réponse et un modèle|Tarea {n}: tu respuesta y un modelo|Görev {n}: yanıtın ve örnek yanıt
+Your answer, {n} words|إجابتك، عدد الكلمات: {n}|Ta réponse, {n} mots|Tu respuesta, {n} palabras|Yanıtın, {n} kelime
+Model answer for Part 2|إجابة نموذجية للجزء 2|Modèle pour la partie 2|Modelo para la parte 2|2. bölüm için örnek yanıt
+This reaches {x}, the target level you chose.|هذا يحقّق {x}، المستوى الذي اخترته.|Cela atteint {x}, le niveau que tu vises.|Esto alcanza {x}, el nivel que elegiste.|Bu, seçtiğin hedef seviye {x} için yeterli.
+Your target, {x}, starts at about band {x}. You need {x} more.|هدفك {x} يبدأ من نحو {x}. تحتاج إلى {x} إضافية.|Ton objectif, {x}, commence vers {x}. Il te manque {x}.|Tu meta, {x}, empieza hacia la banda {x}. Te falta {x}.|Hedefin {x}, yaklaşık {x} puandan başlar. {x} puan daha gerekiyor.
+Keep working|واصل العمل|Continuer à travailler|Seguir trabajando|Çalışmaya devam et
+Go back|رجوع|Retour|Volver|Geri dön
+`;
+const UI_SKIP = "[data-choice],[data-pair],.sent,.passage,.newword .w,.ipa,.wlist,.tw,.tpl,.raw,.q legend,.opt,.nsteps,.pair,.why,.say p,.chart,script,style,svg,body[data-exam] main";
+const UI_BACK = new WeakMap();
+let uiLang = "en", uiMap = new Map(), uiPatterns = [], uiWatch = null;
+function uiLoad(lang) {
+  const col = ["ar", "fr", "es", "tr"].indexOf(lang) + 1, map = new Map(), pats = [];
+  for (const line of UI_TEXT.trim().split("\n")) {
+    const c = line.split("|"); if (!/\{[nx]\}/.test(c[0])) { map.set(c[0], c[col]); continue; }
+    pats.push([new RegExp("^" + c[0].replace(/[.*+?^$()[\]\\]/g, "\\$&").replace(/\{n\}/g, "(\\d+)").replace(/\{x\}/g, "(.+)") + "$"), c[col], c[0].match(/\{[nx]\}/g)]);
+  }
+  return [map, pats];
+}
+function uiText(s, map = uiMap, pats = uiPatterns) {
+  if (map.has(s)) return map.get(s);
+  for (const [re, out, kinds] of pats) {
+    const m = re.exec(s); if (!m) continue; const n = [], x = []; kinds.forEach((k, i) => (k === "{n}" ? n : x).push(m[i + 1]));
+    return out.replace(/\{n\}/g, () => n.shift()).replace(/\{x\}/g, () => { const t = x.shift(); return uiText(t, map, pats) ?? t; });
+  }
+}
+function uiNode(n) {
+  const raw = n.data, s = raw.replace(/\s+/g, " ").trim(); if (!/[A-Za-z]/.test(s) || !n.parentElement || n.parentElement.closest(UI_SKIP) || n.parentElement.closest("[lang]") !== document.documentElement) return;
+  // a text can start with a full stop when a bold word comes before it
+  const dot = s.startsWith(". ") ? ". " : "", t = uiText(dot ? s.slice(2) : s); if (t) n.data = raw.match(/^\s*/)[0] + dot + t + raw.match(/\s*$/)[0];
+}
+function uiAttrs(e) {
+  if (e.closest("body[data-exam] main")) return;
+  for (const a of ["placeholder", "aria-label"]) { const v = e.getAttribute(a), t = v && uiText(v); if (t && t !== v) e.setAttribute(a, t); }
+}
+function uiTree(root) {
+  if (root.nodeType === 3) return uiNode(root); if (root.nodeType !== 1) return;
+  uiAttrs(root); for (const e of root.querySelectorAll("[placeholder],[aria-label]")) uiAttrs(e);
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), all = []; while (w.nextNode()) all.push(w.currentNode); all.forEach(uiNode);
+  // English paragraphs, lists and tables read from left to right inside the Arabic page
+  if (uiLang === "ar") for (const e of root.querySelectorAll("p,ul,ol,table,fieldset,blockquote,.passage,.sent"))
+    if (!e.dir && e.textContent.trim().split(/\s+/).length > 3 && !/[\u0600-\u06ff]/.test(e.textContent) && getComputedStyle(e).textAlign !== "center") e.dir = "ltr";
+}
+// the fixed parts of the page remember their English text, so that the language can change at any time
+function setUI(lang) {
+  if (lang === uiLang && uiWatch) return;
+  uiWatch?.disconnect(); uiLang = lang; const root = document.documentElement; root.lang = lang; root.dir = lang === "ar" ? "rtl" : "ltr";
+  for (const p of document.querySelectorAll("footer p")) { if (!UI_BACK.has(p)) UI_BACK.set(p, p.textContent); p.textContent = UI_BACK.get(p); }
+  for (const [e, a] of [["#side", "Main"], ["#tabs", "Main"], [".brand.small", "Exam Hall, home"], ["#meBtn", "Profile"], ["#pop", "Word translation"]]) document.querySelector(e)?.setAttribute("aria-label", a);
+  uiWatch = new MutationObserver(list => { for (const m of list) if (m.type === "childList") m.addedNodes.forEach(uiTree); else if (m.type === "attributes") uiAttrs(m.target); else uiNode(m.target); uiWatch.takeRecords(); }); // takeRecords: do not react to our own changes
+  if (lang === "en") return; [uiMap, uiPatterns] = uiLoad(lang); uiTree(document.body);
+  uiWatch.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["aria-label", "placeholder"] });
+}
