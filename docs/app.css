@@ -244,3 +244,9 @@ details table{display:block;overflow-x:auto;max-width:100%}details th,details td
 .miss summary .mt{display:grid;gap:7px;flex:1;max-width:420px}.miss summary .meter{display:block;--c:var(--red);flex:none}.miss summary .n{margin-inline-start:auto}
 button.tile{font:inherit;font-weight:600;text-align:start;text-transform:none;letter-spacing:0;width:100%;min-height:0;cursor:pointer}
 .legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700;font-size:15px}.legend span{display:inline-flex;align-items:center;gap:8px}.legend i{width:14px;height:14px;border-radius:4px}.datat td{text-align:center}.datat td:first-child{text-align:start}@media(max-width:480px){.datat table{width:100%;min-width:0;font-size:14px}.sheet.datat table th,.sheet.datat table td{padding:9px 3px;white-space:normal;min-width:0}.sheet.datat table td:first-child{width:30%}}
+
+/* shadowing */
+.shline{font-size:clamp(23px,4.2vw,32px);line-height:1.65;font-weight:500}.shline b,.shall b{font-weight:900}.shall{display:grid;gap:12px;font-size:19px;line-height:1.7;font-weight:500}
+.ps{display:inline-block;width:4px;height:.85em;border-radius:9px;background:var(--blue);vertical-align:-.08em;margin-inline:3px}
+.sw{border-radius:8px;padding:1px 2px}.sw.ok{color:var(--greenT)}.sw.no{background:var(--redB);color:var(--redT);text-decoration:underline wavy;text-underline-offset:6px;text-decoration-thickness:1.5px}
+.how{padding-inline-start:24px;display:grid;gap:8px}.end1{justify-content:space-between}

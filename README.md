@@ -16,6 +16,7 @@ A free, friendly course for English proficiency exams, with a learning path of s
 
 - **Learning path:** 13 units and 78 steps, with one question at a time and an explanation after every answer
 - **Today's plan:** a short list for each day, made from your exam date, daily goal, weakest skill and what you have finished. Miss a day and the next one adjusts
+- **Shadowing:** eight short talks to say after the voice, with stress and pauses marked. The browser shows which words it understood, and you can record yourself and compare
 - **Mistakes notebook:** every wrong answer from lessons, practice sets and mock exams comes back until you get it right three times, on different days. It also shows where you lose the most points
 - **Vocabulary:** 500 exam words with pronunciation, examples and translations in Arabic, French, Spanish and Turkish, plus flashcards with spaced review
 - **Grammar and skills:** 14 grammar units and 4 step-by-step guides for reading, listening, writing and speaking
@@ -86,6 +87,7 @@ The app is plain HTML, CSS and JavaScript, with no build step.
 | `docs/toefl.js`, `toefl2.js`, `toefl3.js`, `toeflmini.js` | The TOEFL mock exams and mini mocks |
 | `docs/det.js`, `det2.js`, `det3.js`, `detmini.js` | The Duolingo-style mock exams, mini mocks and their pictures |
 | `docs/lesson.js` | The path, and how each lesson is built |
+| `docs/shadow.js` | The shadowing talks, and how speech is compared with a sentence |
 | `docs/plan.js` | The daily plan and the mistakes notebook |
 | `docs/app.js`, `app.css`, `art.js` | The app, its design, and its original artwork |
 | `docs/i18n.js` | The app language: one line per text, `English\|Arabic\|French\|Spanish\|Turkish` |

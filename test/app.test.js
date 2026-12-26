@@ -159,10 +159,10 @@ test("the plan phases always add up to the days left", () => {
 
 // a student who does the whole plan every day they study
 function study(days, goal, skip = () => false, weak = "") {
-  const from = "2026-01-01", date = P.dayAfter(from, days), done = {}, log = []; let last, lastMini;
+  const from = "2026-01-01", date = P.dayAfter(from, days), done = {}, log = []; let last, lastMini, lastSh;
   for (let i = 0; i < days; i++) {
-    const now = P.dayAfter(from, i), p = P.planDay({ now, date, from, goal, progress: k => done[k] || 0, due: i ? 12 : 0, miss: i > 2 ? 4 : 0, weak, mini: { on: false, last: lastMini }, mock: { href: "#mock", on: false, last }, again: "practice-r1" }); log.push(p);
-    if (!skip(i)) for (const t of p.tasks) { if (t.k === "mock") last = now; if (t.k === "mini") lastMini = now; if (t.k === "path") done[t.key] = t.key.startsWith("words-") ? Math.min(1, (done[t.key] || 0) + t.x / 4) : 1; }
+    const now = P.dayAfter(from, i), p = P.planDay({ now, date, from, goal, progress: k => done[k] || 0, due: i ? 12 : 0, miss: i > 2 ? 4 : 0, weak, mini: { on: false, last: lastMini }, mock: { href: "#mock", on: false, last }, shadow: i > 3 && { last: lastSh }, again: "practice-r1" }); log.push(p);
+    if (!skip(i)) for (const t of p.tasks) { if (t.k === "mock") last = now; if (t.k === "mini") lastMini = now; if (t.k === "shadow") lastSh = now; if (t.k === "path") done[t.key] = t.key.startsWith("words-") ? Math.min(1, (done[t.key] || 0) + t.x / 4) : 1; }
   }
   return { log, left: P.PATH.flatMap(u => u.nodes).filter(k => k !== "mock" && (done[k] || 0) < 1) };
 }
@@ -174,10 +174,29 @@ test("the daily plan is never empty or too long, and finishes the path in time",
   assert.deepEqual(study(90, 80, i => i % 7 === 6).left, [], "one free day a week");
   const s = study(60, 80, () => false, "listening"), mocks = s.log.map((p, i) => p.tasks.some(t => t.k === "mock") ? i : -1).filter(i => i >= 0);
   assert.ok(mocks.length >= 2 && mocks.every((x, i) => !i || x - mocks[i - 1] >= 7), mocks.join()); assert.ok(s.log.slice(0, 3).some(p => p.tasks.some(t => t.weak)));
+  const sh = s.log.map((p, i) => p.tasks.some(t => t.k === "shadow") ? i : -1).filter(i => i >= 0); assert.ok(sh.length >= 8 && sh.every((x, i) => !i || x - sh[i - 1] >= 3), sh.join());
 });
 
 test("the plan works without a date, on the exam day and after it", () => {
   const f = { now: "2026-05-01", from: "2026-05-01", goal: 50, progress: () => 0, due: 0, miss: 0, weak: "", mock: { href: "#mock", on: false } };
   assert.ok(P.planDay({ ...f, date: "" }).tasks.length >= 2); assert.deepEqual(P.planDay({ ...f, date: "2026-05-01" }).tasks, []); assert.deepEqual(P.planDay({ ...f, date: "2026-04-01" }).tasks, []);
   assert.ok(P.planDay({ ...f, date: "", progress: () => 1 }).tasks.length >= 2);
+});
+
+test("shadowing talks are complete, and speech is compared fairly", () => {
+  const { SHADOW, plain, spoken, heardOf, isClear } = new Function(readFileSync(new URL("../docs/shadow.js", import.meta.url), "utf8") + ";return {SHADOW,plain,spoken,heardOf,isClear}")();
+  assert.equal(SHADOW.length, 8); assert.equal(new Set(SHADOW.map(t => t.id)).size, 8);
+  for (const t of SHADOW) {
+    assert.equal(t.lines.length, 6, t.id); assert.ok(t.tip && t.focus);
+    for (const l of t.lines) {
+      for (const k of ["en", "ar", "fr", "es", "tr"]) assert.ok(l[k], l.en); assert.equal(l.en.split("*").length % 2, 1, l.en); assert.match(l.en, /\*/);
+      const p = plain(l.en); assert.doesNotMatch(p, /[*\/|]|  /); assert.ok(p.split(" ").length <= 20, p); assert.equal(spoken(p).length, p.split(" ").length, p);
+      assert.ok(heardOf(p, p).every(Boolean)); assert.ok(heardOf(p, p.toLowerCase().replace(/[.,?]/g, "")).every(Boolean)); assert.ok(!heardOf(p, "").some(Boolean));
+    }
+  }
+  const h = (a, b) => heardOf(a, b).map(Number).join("");
+  assert.equal(h("I couldn't come, but it's fine.", "I could not come but it is fine"), "111111"); assert.equal(h("I'm sure you can't.", "i am sure you cannot"), "1111");
+  assert.equal(h("First, send it by email.", "1st send it by e-mail"), "11111"); assert.equal(h("She opened a school", "she open a school"), "1011"); assert.equal(h("They constructor two", "they constructor to"), "111");
+  assert.equal(h("I can see their point", "um I can I can see there point yes"), "11111"); assert.equal(heardOf("cook every day", "day every cook").filter(Boolean).length, 1);
+  assert.ok(isClear([1, 1, 1, 1, 0])); assert.ok(!isClear([1, 1, 1, 0]));
 });

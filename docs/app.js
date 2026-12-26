@@ -5,7 +5,7 @@ const KEY = "examhall1", DAY = 864e5;
 const today = (n = 0) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
 /* ---------- saved state: this browser at once, and the progress file kept by the local server ---------- */
-const fresh = { t: 0, lang: "", exam: "ielts", target: "C1", date: "", srs: {}, ans: {}, checked: {}, best: {}, done: {}, drafts: {}, level: "", mock: null, mini: null, x: {}, miss: {}, minis: {}, plan: null, hist: [], ready: false, xp: {}, goal: 50, sound: true, day: null, perfect: 0, seen: {},
+const fresh = { t: 0, lang: "", exam: "ielts", target: "C1", date: "", srs: {}, ans: {}, checked: {}, best: {}, done: {}, drafts: {}, level: "", mock: null, mini: null, x: {}, miss: {}, minis: {}, shadow: {}, plan: null, hist: [], ready: false, xp: {}, goal: 50, sound: true, day: null, perfect: 0, seen: {},
   ui: "", name: "", about: "", photo: "", avP: "hi", avC: "u1", joined: "", auto: true, hearq: true, motion: true, size: "m", accent: "GB", rate: "1" };
 let S = structuredClone(fresh);
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) {}
@@ -36,7 +36,7 @@ function merge(c) {
       const [old, nu] = c.t > S.t ? [S, c] : [c, S];
       const srs = { ...old.srs }; for (const w in nu.srs) if (!srs[w] || nu.srs[w].t >= srs[w].t) srs[w] = nu.srs[w];
       const miss = { ...old.miss }; for (const k in nu.miss) if (!miss[k] || nu.miss[k].t >= miss[k].t) miss[k] = nu.miss[k];
-      S = { ...fresh, ...old, ...nu, srs, miss, minis: { ...old.minis, ...nu.minis }, best: { ...old.best, ...nu.best }, drafts: { ...old.drafts, ...nu.drafts }, seen: { ...old.seen, ...nu.seen }, xp: { ...old.xp } };
+      S = { ...fresh, ...old, ...nu, srs, miss, minis: { ...old.minis, ...nu.minis }, shadow: { ...old.shadow, ...nu.shadow }, best: { ...old.best, ...nu.best }, drafts: { ...old.drafts, ...nu.drafts }, seen: { ...old.seen, ...nu.seen }, xp: { ...old.xp } };
       for (const k of ["name", "about", "photo"]) S[k] = nu[k] || old[k] || ""; S.joined = [old.joined, nu.joined].filter(Boolean).sort()[0] || "";
       for (const d in nu.xp) S.xp[d] = Math.max(S.xp[d] || 0, nu.xp[d]);
 }
@@ -145,7 +145,7 @@ function planOf() {
   const now = today(), p = S.plan; if (p && p.d === now && p.exam === S.exam && p.date === S.date && p.goal === S.goal) return p;
   const mini = { ielts: [S.mini, "#mini", Object.keys(MINIS)], toefl: [xTests("toefl", true).some(k => S.x[k]), "#mini-toefl", xTests("toefl", true)], det: [xTests("det", true).some(k => S.x[k]), "#mini-det", xTests("det", true)] };
   const from = p && p.date === S.date && p.from <= now ? p.from : now, id = FULL[S.exam] ? S.exam : "ielts", h = xHist(id), sets = [...READING, ...LISTENING, ...USE].filter(x => (S.best[x.id] ?? x.qs.length) < x.qs.length).sort((a, b) => S.best[a.id] / a.qs.length - S.best[b.id] / b.qs.length);
-  return S.plan = { d: now, exam: S.exam, date: S.date, goal: S.goal, from, ...planDay({ now, date: S.date >= now ? S.date : "", from, goal: S.goal, progress, due: due().length, miss: missDue().length, weak: weakest(h[h.length - 1]), mini: mini[id] && { on: !!mini[id][0], href: mini[id][1], last: mini[id][2].map(k => S.minis[k]?.d).filter(Boolean).sort().pop() }, mock: { href: mockHash(id), on: !!(id === "ielts" ? S.mock : xTests(id, false).some(k => S.x[k])), last: h[h.length - 1]?.d }, again: sets[0] && "practice-" + sets[0].id }) };
+  return S.plan = { d: now, exam: S.exam, date: S.date, goal: S.goal, from, ...planDay({ now, date: S.date >= now ? S.date : "", from, goal: S.goal, progress, due: due().length, miss: missDue().length, weak: weakest(h[h.length - 1]), mini: mini[id] && { on: !!mini[id][0], href: mini[id][1], last: mini[id][2].map(k => S.minis[k]?.d).filter(Boolean).sort().pop() }, mock: { href: mockHash(id), on: !!(id === "ielts" ? S.mock : xTests(id, false).some(k => S.x[k])), last: h[h.length - 1]?.d }, shadow: studied() >= 20 && { last: Object.values(S.shadow).map(r => r.d).sort().pop() }, again: sets[0] && "practice-" + sets[0].id }) };
 }
 const taskDone = t => (dayS().did?.[t.h] || 0) >= t.x || t.k === "due" && !due().length || t.k === "miss" && !missDue().length;
 // called when something on the plan is finished; the whole plan pays once a day
@@ -154,7 +154,7 @@ const MINISUB = { "#mini": "IELTS listening and reading", "#mini-toefl": "TOEFL 
 function planCard() {
   const p = planOf(), left = S.date ? daysTo(today(), S.date) : 0, now = p.tasks.find(t => !taskDone(t)), mins = p.tasks.filter(t => !taskDone(t)).reduce((n, t) => n + t.m, 0);
   if (S.date === today()) return `<section class="card today">${fenn("cheer", 96)}<div><h2>Your exam is today!</h2><p>Eat well, arrive early and trust your work.</p></div></section>`;
-  const row = t => { const ok = taskDone(t), f = t.k === "path" ? nodeInfo(t.key, S.exam) : null, [icon, title, sub] = f ? [f.icon, f.title, t.x > 1 ? `${f.type}, ${t.x} lessons` : f.type] : { due: ["cards", `Review ${plural(t.n, "word")}`, "Words you are about to forget"], miss: ["target", `Fix ${plural(t.n, "mistake")}`, "From your mistakes notebook"], mock: ["star", "Mock exam", "One section today"], mini: ["clock", "10-minute mini mock", MINISUB[t.h] || ""], quiz: ["star", "Quick quiz", "Mixed words from every topic"] }[t.k];
+  const row = t => { const ok = taskDone(t), f = t.k === "path" ? nodeInfo(t.key, S.exam) : null, [icon, title, sub] = f ? [f.icon, f.title, t.x > 1 ? `${f.type}, ${t.x} lessons` : f.type] : { due: ["cards", `Review ${plural(t.n, "word")}`, "Words you are about to forget"], miss: ["target", `Fix ${plural(t.n, "mistake")}`, "From your mistakes notebook"], mock: ["star", "Mock exam", "One section today"], mini: ["clock", "10-minute mini mock", MINISUB[t.h] || ""], shadow: ["mic", "Shadowing", "Speak after the voice"], quiz: ["star", "Quick quiz", "Mixed words from every topic"] }[t.k];
     return `<li class="${ok ? "ok" : t === now ? "now" : ""}"><a href="${t.h}"><span class="badge">${ic(ok ? "check" : icon, 26)}</span><span class="tt"><b>${title}</b><span class="small soft">${t.weak ? "Your weakest skill" : sub}</span></span><span class="pill ${ok ? "g" : ""}">${ok ? "Done" : t.m + " min"}</span></a></li>`; };
   return `<section class="card today" aria-label="Today's plan"><div class="row split"><h2>Today's plan</h2>${left > 0 ? `<a class="pill" href="#me">${plural(left, "day")} left</a>` : ""}</div>${now ? `<p class="soft">About ${mins} minutes to go.</p>` : `<p><b>All done for today!</b> <span>You earned 20 extra XP.</span></p>`}<ol>${p.tasks.map(row).join("")}</ol>${S.date && left > 0 ? "" : `<p class="small"><a href="#settings">${left < 0 ? "Choose your next exam date" : "Set your exam date"}</a> <span>to plan every day until the exam.</span></p>`}</section>`;
 }
@@ -312,7 +312,7 @@ ${S.date && S.date >= today() ? "" : `<div class="card"><h2>When is your exam?</
     const T = (t, d, a, u, icon) => `<div class="pagehead"><h2>${t}</h2><p class="soft">${d}</p></div><div class="tiles">${a.map(x => `<a class="tile ${u}" href="${nodeInfo("practice-" + x.id).href}"><span class="badge">${ic(icon, 30)}</span><div><h3>${x.title}</h3>${S.best[x.id] != null ? `<span class="pill g">Best: ${S.best[x.id]}/${x.qs.length}</span>` : `<span class="pill">${x.lv}</span>`}</div></a>`).join("")}</div>`;
     const mocks = [["ielts", "Full IELTS mock exam", "About 2 h 45 min", S.mock], ...["toefl", "det"].map(id => [id, FULL[id].title, FULL[id].time, xTests(id, false).some(k => S.x[k])])].sort((a, b) => (b[0] === S.exam) - (a[0] === S.exam));
     return hero("u2", "Full mock exams", "Real timing, an estimated score, and an explanation for every answer.", "grad") +
-      band(`<div class="tiles">${mocks.map(([id, t, time, on]) => `<a class="tile u2" href="${mockHash(id)}"><span class="badge">${ic("exams", 34)}</span><div><h3>${t}</h3><span class="small soft">${time}</span>${on ? `<span class="pill g">Continue your exam</span>` : ""}</div></a>`).join("")}</div><h2>10-minute mini mocks</h2><div class="tiles">${Object.entries(MINISUB).sort((a, b) => b[0].endsWith(S.exam) - a[0].endsWith(S.exam)).map(([h, t]) => `<a class="tile u1" href="${h}"><span class="badge">${ic("clock", 32)}</span><div><h3>${t}</h3>${(h === "#mini" ? S.mini : xTests(h.slice(6), true).some(k => S.x[k])) ? `<span class="pill g">Continue your exam</span>` : ""}</div></a>`).join("")}</div>`) + band(`<a class="tile u3" href="#mistakes"><span class="badge">${ic("aim", 30)}</span><div><h3>Mistakes notebook</h3><span class="small soft">${missDue().length ? `${plural(missDue().length, "mistake")} ready to fix` : "Every wrong answer comes back until you know it"}</span></div></a>`) + band(T("Reading", "Tap any word in a text to translate it.", READING, "u1", "open") + T("Listening", "Play the recording, answer, then read the script.", LISTENING, "u3", "phones") + T("Use of English", "Cambridge-style tasks that sharpen every exam.", USE, "u5", "star"));
+      band(`<div class="tiles">${mocks.map(([id, t, time, on]) => `<a class="tile u2" href="${mockHash(id)}"><span class="badge">${ic("exams", 34)}</span><div><h3>${t}</h3><span class="small soft">${time}</span>${on ? `<span class="pill g">Continue your exam</span>` : ""}</div></a>`).join("")}</div><h2>10-minute mini mocks</h2><div class="tiles">${Object.entries(MINISUB).sort((a, b) => b[0].endsWith(S.exam) - a[0].endsWith(S.exam)).map(([h, t]) => `<a class="tile u1" href="${h}"><span class="badge">${ic("clock", 32)}</span><div><h3>${t}</h3>${(h === "#mini" ? S.mini : xTests(h.slice(6), true).some(k => S.x[k])) ? `<span class="pill g">Continue your exam</span>` : ""}</div></a>`).join("")}</div>`) + band(`<div class="tiles"><a class="tile u2" href="#shadow"><span class="badge">${ic("mic", 32)}</span><div><h3>Shadowing</h3><span class="small soft">Speak after the voice and see which words were clear</span></div></a><a class="tile u3" href="#mistakes"><span class="badge">${ic("aim", 30)}</span><div><h3>Mistakes notebook</h3><span class="small soft">${missDue().length ? `${plural(missDue().length, "mistake")} ready to fix` : "Every wrong answer comes back until you know it"}</span></div></a></div>`) + band(T("Reading", "Tap any word in a text to translate it.", READING, "u1", "open") + T("Listening", "Play the recording, answer, then read the script.", LISTENING, "u3", "phones") + T("Use of English", "Cambridge-style tasks that sharpen every exam.", USE, "u5", "star"));
   },
   set(id) {
     const r = READING.find(x => x.id === id), l = LISTENING.find(x => x.id === id) || LISTENING[0], head = t => band(`${crumb("#practice", "All practice")}<h1>${t}</h1>`);
@@ -324,7 +324,7 @@ ${S.date && S.date >= today() ? "" : `<div class="card"><h2>When is your exam?</
   },
   coach() {
     const T = (t, a, u, icon) => `<h2>${t}</h2><div class="tiles">${a.map(x => { const ok = S.seen["coach-" + x.id]; return `<a class="tile ${ok ? "u0" : u}" href="#coach-${x.id}"><span class="badge">${ic(ok ? "check" : icon, 30)}</span><div><h3>${x.exam}</h3><span class="small soft">${x.q.length > 84 ? x.q.slice(0, x.q.lastIndexOf(" ", 80)) + "…" : x.q}</span><span class="pill">${x.min ? x.min + " min" : x.talk + " seconds"}</span></div></a>`; }).join("")}</div>`;
-    return hero("u4", "Coach", "Answer real exam-style questions, then get marked by Claude or compare with a model answer.", "cheer") + band(T("Writing", WRITING, "u4", "pencil") + T("Speaking", SPEAKING, "u2", "mic"));
+    return hero("u4", "Coach", "Answer real exam-style questions, then get marked by Claude or compare with a model answer.", "cheer") + band(T("Writing", WRITING, "u4", "pencil") + T("Speaking", SPEAKING, "u2", "mic") + `<a class="tile u1" href="#shadow"><span class="badge">${ic("sound", 32)}</span><div><h3>Shadowing</h3><span class="small soft">Speak after the voice and see which words were clear</span></div></a>`);
   },
   task(id) {
     const w = WRITING.find(x => x.id === id), s = SPEAKING.find(x => x.id === id) || SPEAKING[0], x = w || s, secs = w ? w.min * 60 : s.talk;
@@ -408,11 +408,12 @@ function clean(c) {
   c.hist = (Array.isArray(c.hist) ? c.hist : []).filter(h => map(h) && /^\d{4}-\d\d-\d\d/.test(h.d)).map(h => ({ ...(h.ex === "toefl" || h.ex === "det" ? { ex: h.ex } : {}), d: h.d.slice(0, 10), ...((h.ex ? xTests(h.ex, false).some(k => (FULL[k].test || 1) === h.v) : FULLS.includes(String(h.v))) ? { v: +h.v } : {}), ...Object.fromEntries([...SECS, "overall"].map(k => [k, Number.isFinite(h[k]) ? h[k] : null])) }));
   c.mock = mockOK(c.mock) && !MINIS[c.mock.v] ? c.mock : null; c.mini = mockOK(c.mini) && MINIS[c.mini.v] && c.mini.stage < 3 && !c.mini.part ? c.mini : null;
   c.minis = Object.fromEntries(Object.entries(c.minis).filter(([k, r]) => (Object.hasOwn(MINIS, k) || Object.hasOwn(FULL, k) && FULL[k].mini) && map(r) && whole(r.n, MINIS[k] ? 12 : xRaw0(k)) && /^\d{4}-\d\d-\d\d$/.test(r.d))); c.x = xClean(c.x); c.best = Object.fromEntries(Object.entries(c.best).filter(([, n]) => Number.isFinite(n))); if (!map(c.day) || !["lessons", "cards", "perfect"].every(k => Number.isFinite(c.day[k])) || !map(c.day.paid)) c.day = null;
+  c.shadow = Object.fromEntries(Object.entries(c.shadow).filter(([k, r]) => SHADOW.some(t => t.id === k && map(r) && whole(r.n, t.lines.length)) && /^\d{4}-\d\d-\d\d$/.test(r.d)));
   c.ans = Object.fromEntries(Object.entries(c.ans).filter(([, v]) => v && typeof v === "object")); c.drafts = Object.fromEntries(Object.entries(c.drafts).filter(([, v]) => typeof v === "string"));
   c.xp = Object.fromEntries(Object.entries(c.xp).filter(([d, n]) => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(n) && n >= 0));
   c.srs = Object.fromEntries(Object.entries(c.srs).filter(([, v]) => map(v) && Number.isFinite(v.b) && /^\d{4}-\d\d-\d\d$/.test(v.d)));
   c.miss = Object.fromEntries(Object.entries(c.miss).filter(([k, v]) => bank().has(k) && map(v) && [v.n, v.b, v.t].every(Number.isFinite) && /^\d{4}-\d\d-\d\d$/.test(v.d)));
-  if (c.day && !map(c.day.did)) c.day.did = {}; c.plan = map(c.plan) && ["d", "date", "from", "exam"].every(k => typeof c.plan[k] === "string") && /^\d{4}-\d\d-\d\d$/.test(c.plan.from) && Array.isArray(c.plan.tasks) && c.plan.tasks.every(t => map(t) && ["due", "miss", "mock", "mini", "quiz", "path"].includes(t.k) && /^#[a-z0-9-]+$/.test(t.h) && Number.isFinite(t.m) && Number.isFinite(t.x) && (!["due", "miss"].includes(t.k) || Number.isFinite(t.n)) && (t.k !== "path" || PATH.some(u => u.nodes.includes(t.key)))) && Number.isFinite(c.plan.need) ? c.plan : null;
+  if (c.day && !map(c.day.did)) c.day.did = {}; c.plan = map(c.plan) && ["d", "date", "from", "exam"].every(k => typeof c.plan[k] === "string") && /^\d{4}-\d\d-\d\d$/.test(c.plan.from) && Array.isArray(c.plan.tasks) && c.plan.tasks.every(t => map(t) && ["due", "miss", "mock", "mini", "shadow", "quiz", "path"].includes(t.k) && /^#[a-z0-9-]+$/.test(t.h) && Number.isFinite(t.m) && Number.isFinite(t.x) && (!["due", "miss"].includes(t.k) || Number.isFinite(t.n)) && (t.k !== "path" || PATH.some(u => u.nodes.includes(t.key)))) && Number.isFinite(c.plan.need) ? c.plan : null;
   c.perfect = +c.perfect || 0; one("goal", GOALS.map(g => g[0])); one("exam", EXAMS.map(e => e.id)); one("target", LEVELS); one("level", ["", "A1", "A2", ...LEVELS]); one("avP", AV_POSES); one("avC", AV_COLOURS); one("size", ["m", "l", "xl"]); one("accent", ["GB", "US"]); one("rate", ["0.8", "1", "1.15"]);
   if (!UI_LANGS[c.ui]) c.ui = S.ui; if (!LANGS[c.lang]) c.lang = S.lang; if (!PHOTO.test(c.photo) || c.photo.length > 2e5) c.photo = ""; for (const k of ["date", "joined"]) if (!/^\d{4}-\d\d-\d\d$/.test(c[k])) c[k] = "";
   c.name = c.name.slice(0, 30); c.about = c.about.slice(0, 90); return c;
@@ -553,6 +554,7 @@ function route() {
   if (a === "coach") return ["coach", () => b ? VIEWS.task(b) : VIEWS.coach()];
   if (a === "settings") return ["settings", settingsView];
   if (h === "me-edit") return ["me", editView];
+  if (a === "shadow") return ["practice", () => shadowView(b)];
   if (h === "mistakes") return ["practice", mistakesView];
   return ["exams", "skills", "me"].includes(a) ? [a, VIEWS[a]] : ["home", VIEWS.home];
 }
@@ -571,7 +573,7 @@ function show(move = true) {
   if (xrun) { if (move) { scrollTo(0, 0); main.focus({ preventScroll: true }); } return xAfter(); }
   if (move) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
 }
-addEventListener("hashchange", () => { stopSay(); mplay = -1; xplay = xfail = ""; stopClock(); stopMic(); pop.hidden = true; $("#ask").open && $("#ask").close(); deck = null; flip = false; L = null; draftMe = null; ai?.abort(); show(); });
+addEventListener("hashchange", () => { stopSay(); mplay = -1; xplay = xfail = ""; stopClock(); stopMic(); pop.hidden = true; $("#ask").open && $("#ask").close(); deck = null; flip = false; L = null; draftMe = null; ai?.abort(); shOff(); sh = null; show(); });
 
 /* ---------- timer ---------- */
 const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
@@ -630,6 +632,82 @@ function wire() {
 }
 function startMic(b) { stopSay(); base = $("#draft").value.trim(); dictation.start().catch(x => { b.lastElementChild.textContent = x?.code === "not_granted" ? "Allow the microphone, then try again" : "Dictation did not start. Try again, or type"; }); }
 async function stopMic() { if (mic) { try { await Promise.race([dictation.stop(), new Promise(r => setTimeout(r, 1500))]); } catch (e) {} } }
+
+/* ---------- shadowing: hear a sentence, say it, and see which words were understood ---------- */
+// sh: the talk on the screen. at: the sentence, said: words heard in it, ok: sentences that were clear, on: "ear" or "rec" while the microphone is open
+let sh = null, shStop = null;
+const canRec = !!(navigator.mediaDevices?.getUserMedia && window.MediaRecorder);
+let shAudio = null;
+const shOff = () => { const f = shStop; shStop = null; f?.(); shAudio?.pause(); if (sh) { sh.on = ""; if (sh.mine) URL.revokeObjectURL(sh.mine); sh.mine = ""; } };
+function shadowView(id) {
+  const t = SHADOW.find(t => t.id === id); if (!t) return band(crumb("#practice", "All practice")) + hero("u2", "Shadowing", "Listen to a sentence, then say it in the same rhythm. You will see which words were clear.", "hi") +
+    band(`<div class="tiles">${SHADOW.map(t => { const r = S.shadow[t.id]; return `<a class="tile ${r ? "u0" : "u1"}" href="#shadow-${t.id}"><span class="badge">${ic(r ? "check" : "mic", 30)}</span><div><h3 class="raw" dir="ltr">${t.title}</h3><span class="small soft raw" dir="ltr">${t.focus}</span>${r ? `<span class="pill g">${r.n ? `Best: ${r.n}/${t.lines.length}` : "Done"}</span>` : `<span class="pill">${t.lv}</span>`}</div></a>`; }).join("")}</div>
+    <div class="card"><h2>How it works</h2><ol class="how"><li>Listen first and do not speak.</li><li>Play the sentence again and speak at the same time.</li><li>Press “Say it” and speak alone. Green words were understood.</li></ol><p class="small soft">Your browser turns your speech into text. It shows if you are easy to understand, but it does not judge your accent. Some browsers send your speech to their own service to do this.</p></div>`);
+  if (sh?.id !== id) sh = { id, at: 0, said: null, ok: {}, on: "", mine: "", msg: "", end: false };
+  const n = t.lines.length, all = sh.at === n, l = t.lines[sh.at], top = crumb("#shadow", "All talks");
+  const good = Object.keys(sh.ok).length;
+  if (sh.end) return band(top + `<div class="card" role="status"><div class="row">${fenn("cheer", 110)}<div><h1>${good ? `${good}/${n} sentences clear` : "Talk finished"}</h1><p>${good === n ? "Excellent. Every sentence was easy to understand." : "Repeat this talk tomorrow. It gets easier each time."}</p></div></div><div class="row"><a class="btn main" href="#shadow">Done</a><button type="button" data-sh="again">Repeat the talk</button></div></div>`);
+  // the same words as in the comparison, with stress, pauses and the last result
+  const show1 = (en, res) => { let i = -1; return en.split(" ").map(p => { if (p === "/") return `<i class="ps" aria-hidden="true"></i>`; i++; const w = words(p.replace(/\*/g, "")), k = res ? res[i] ? "ok" : "no" : ""; return `<span class="sw ${k}">${p.includes("*") ? `<b>${w}</b>` : w}</span>`; }).join(" "); };
+  const hearB = `<button type="button" class="main b" data-sh="hear">${ic("sound", 24)}<span>Listen</span></button><button type="button" class="icon" data-sh="slow" aria-label="Listen slowly">${ic("slow", 26)}</button>`;
+  const head = top + `<div class="row split"><h1 class="raw" dir="ltr">${t.title}</h1><span class="soft">${all ? "The whole talk" : `Sentence ${sh.at + 1} of ${n}`}</span></div>${meter(sh.at + (all ? 1 : 0), n + 1, "", "Progress")}`;
+  if (all) return band(head + `<div class="card"><p>Now speak along with the voice, from beginning to end.</p><div class="shall raw" dir="ltr">${t.lines.map(l => `<p>${show1(l.en)}</p>`).join("")}</div><div class="row">${hearB}</div><p class="soft" id="sh-msg" role="status">${sh.msg}</p></div><div class="row end1"><button type="button" class="quiet" data-sh="prev">Back</button><button type="button" class="main" data-sh="finish">Finish</button></div>`);
+  const miss = sh.said ? [...new Set(plain(l.en).split(" ").filter((_, i) => !sh.said[i]).map(w => w.replace(/[^A-Za-z'-]/g, "")))] : [], ear = sh.on === "ear", rec = sh.on === "rec";
+  return band(head + (sh.at ? "" : `<div class="card tip1"><h2 class="raw" dir="ltr">${t.focus}</h2><p class="raw" dir="ltr">${words(t.tip)}</p></div>`) +
+    `<div class="card shcard"><p class="shline raw" dir="ltr">${show1(l.en, sh.said)}</p><p class="soft">${tr(l)}</p><div class="row">${hearB}${Rec ? `<button type="button" class="main ${ear ? "r" : ""}" data-sh="ear" ${rec ? "disabled" : ""}>${ic("mic", 24)}<span>${ear ? "Stop" : sh.said ? "Say it again" : "Say it"}</span></button>` : ""}${canRec ? `<button type="button" data-sh="rec" ${ear ? "disabled" : ""}>${rec ? "Stop recording" : "Record my voice"}</button>` : ""}${sh.mine && !sh.on ? `<button type="button" data-sh="mine">Hear my voice</button>` : ""}</div>
+    <div role="status" class="stackv" style="gap:10px">${ear || rec ? `<p><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span> <span>${ear ? "Speak now. It stops when you finish." : "Recording. It stays on this device."}</span></p>` : ""}${sh.said && !ear ? `<p><b class="${isClear(sh.said) ? "okT" : "badT"}">${isClear(sh.said) ? miss.length ? "Clear!" : "Perfect!" : "Not clear yet."}</b> <span>${sh.said.filter(Boolean).length} of ${sh.said.length} words understood.</span></p>` : ""}${miss.length && !ear ? `<p>Listen to these words, then try again.</p><div class="row raw" dir="ltr">${miss.slice(0, 5).map(w => `<button type="button" data-say="${esc(w)}">${ic("sound", 20)}<span>${esc(w)}</span></button>`).join("")}</div>` : ""}<p class="soft" id="sh-msg">${sh.msg || (!Rec && !sh.mine && !rec ? canRec ? "This browser cannot check your words. Record your voice and compare it with the speaker." : "This browser cannot use your microphone here. Listen and repeat aloud." : "")}</p></div></div>
+    <div class="row end1">${sh.at ? `<button type="button" class="quiet" data-sh="prev">Back</button>` : "<span></span>"}<button type="button" class="${sh.said && isClear(sh.said) || sh.mine ? "main" : ""}" data-sh="next">Next</button></div>`);
+}
+// draws the talk again and keeps the keyboard on the same button
+function shDraw() { const a = document.activeElement?.dataset?.sh; show(false); (a && $(`[data-sh=${a}]:not(:disabled)`))?.focus({ preventScroll: true }); }
+const shMsg = t => { sh.msg = t; const m = $("#sh-msg"); if (m) m.textContent = t; };
+const NOMIC = "Allow the microphone, then try again";
+function shEar() {
+  const me = sh, line = plain(SHADOW.find(t => t.id === me.id).lines[me.at].en), r = new Rec(); let best = null, err = "", over = 0;
+  const count = h => h.filter(Boolean).length, done = () => { clearTimeout(over); if (shStop !== off) return; shStop = null; me.on = ""; if (best) { me.said = best; if (isClear(best)) me.ok[me.at] = 1; chime(isClear(best) ? "ok" : "no"); } me.msg = best ? "" : err || "I did not hear anything. Try again."; shDraw(); };
+  const off = () => { clearTimeout(over); try { r.abort(); } catch (e) {} };
+  stopSay(); shOff(); shStop = off; me.on = "ear"; me.said = null; me.msg = "";
+  r.lang = "en-" + S.accent; r.interimResults = true; r.maxAlternatives = 3; r.continuous = false;
+  r.onresult = e => {
+    if (shStop !== off) return; const res = [...e.results];
+    // the final text can have several versions, and the closest one counts
+    for (let k = 0; k < 3; k++) { const h = heardOf(line, res.map(x => (x[k] || x[0]).transcript).join(" ")); if (h.some(Boolean) && (!best || count(h) > count(best)) || !best) best = h; }
+    if (best.every(Boolean)) try { r.stop(); } catch (e) {}
+  };
+  r.onerror = e => { err = /not-allowed/.test(e.error) || e.error === "service-not-allowed" ? NOMIC : e.error === "no-speech" || e.error === "aborted" ? "" : e.error === "network" ? "Checking words needs the internet. You can still record your voice." : "The word check did not start. You can still record your voice."; };
+  r.onend = done; me.stop = () => { try { r.stop(); } catch (e) {} clearTimeout(over); over = setTimeout(done, 2500); };
+  over = setTimeout(() => me.stop(), 25000);
+  try { r.start(); } catch (e) { err = "The word check did not start. You can still record your voice."; return done(); }
+  shDraw();
+}
+async function shRec() {
+  const me = sh; let live = true, r = null, stream = null, over = 0; const parts = [];
+  const free = () => { clearTimeout(over); stream?.getTracks().forEach(t => t.stop()); }, off = () => { live = false; try { r?.stop(); } catch (e) {} free(); };
+  stopSay(); shOff(); shStop = off; me.on = "rec"; me.msg = ""; me.stop = () => { if (r) { if (r.state !== "inactive") r.stop(); } else { shOff(); shDraw(); } }; shDraw();
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true }); if (!live) return free();
+    r = new MediaRecorder(stream); r.ondataavailable = e => parts.push(e.data);
+    r.onstop = () => { free(); if (!live) return; shStop = null; me.on = ""; me.mine = URL.createObjectURL(new Blob(parts, { type: r.mimeType })); me.msg = "Compare your voice with the speaker."; shDraw(); shPlay(); };
+    r.start(); over = setTimeout(() => me.stop(), 25000);
+  } catch (e) { free(); if (!live) return; shStop = null; me.on = ""; me.msg = e?.name === "NotAllowedError" ? NOMIC : "The recording did not start. Try again."; shDraw(); }
+}
+function shPlay() { stopSay(); shAudio ||= new Audio(); shAudio.src = sh.mine; shAudio.play().catch(() => {}); }
+function shAct(a) {
+  if (!sh) return; const t = SHADOW.find(t => t.id === sh.id), n = t.lines.length; shAudio?.pause();
+  if (a === "hear" || a === "slow") {
+    if (sh.on) { shOff(); shDraw(); } const at = sh.at, me = sh; shMsg("");
+    return void say(at === n ? t.lines.map(l => ["buttery", plain(l.en)]) : [["buttery", plain(t.lines[at].en)]], a === "slow" ? .7 : 1).then(ok => { if (!ok && speaking && sh === me && me.at === at) shMsg("No voice on this device"); });
+  }
+  if (a === "ear" || a === "rec") return sh.on === a ? sh.stop() : a === "ear" ? shEar() : void shRec();
+  if (a === "mine") return shPlay();
+  shOff(); stopSay(); sh.said = null; sh.msg = "";
+  if (a === "again") sh = null;
+  else if (a === "finish") {
+    sh.end = true; const old = S.shadow[t.id]; S.shadow[t.id] = { n: Math.max(old?.n || 0, Object.keys(sh.ok).length), d: today() };
+    payOnce("shadow-" + t.id, 15); didIt("#shadow", true); save(); chime("end");
+  } else { sh.at = Math.max(0, Math.min(n, sh.at + (a === "next" ? 1 : -1))); }
+  show(); if (a === "next" && S.auto) shAct("hear");
+}
 
 /* ---------- full IELTS mock exam ---------- */
 const SECS = ["listening", "reading", "writing", "speaking"], cap1 = s => s[0].toUpperCase() + s.slice(1);
@@ -1113,6 +1191,7 @@ document.addEventListener("click", e => {
   if ("flip" in d) { flip = true; show(false); return $("[data-grade='1']").focus(); }
   if (d.grade) { const v = deck.shift(), o = S.srs[v.w], ok = d.grade === "1", n = ok ? Math.min(5, (o?.b || 0) + 1) : 0; S.srs[v.w] = { b: n, d: today([0, 1, 3, 7, 16, 35][n]), t: Date.now() }; if (!ok) deck.push(v); const y = dayS(); y.cards++; addXP(1, true); if (!deck.length) { y.lessons++; if (!due().length) didIt("#lesson-due"); } save(); flip = false; show(false); return ($("[data-flip]") || $("[data-more]")).focus(); }
   if ("more" in d) { deck = null; return show(false); }
+  if (d.sh) return shAct(d.sh);
   if (d.timer) return startClock(+d.timer);
   if (d.ctx) { say(L.steps[L.i].ctx.lines); return; }
   if (d.play) { const l = LISTENING.find(x => x.id === d.play), m = $("#audio-msg"); m.textContent = "Playing…"; $("[data-stop]").hidden = false; say(l.lines, d.slow ? .8 : 1).then(ok => { if (!m.isConnected || $("[data-stop]").hidden) return; $("[data-stop]").hidden = true; m.textContent = ok ? "Finished." : speaking ? "Audio is not available in this browser. Open the script and read it aloud instead." : "Stopped."; }); return; }

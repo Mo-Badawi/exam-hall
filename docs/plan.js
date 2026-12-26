@@ -75,7 +75,7 @@ function minutesOf(key) {
 }
 const skillOf = key => key.startsWith("skill-") ? key.slice(6) : /^practice-r/.test(key) ? "reading" : /^practice-l/.test(key) ? "listening" : /^coach-w/.test(key) ? "writing" : /^coach-s/.test(key) ? "speaking" : "";
 function weakest(h) { const s = ["reading", "listening", "writing", "speaking"].filter(k => h?.[k] != null).sort((a, b) => h[a] - h[b]); return s.length > 1 && h[s[0]] < h[s[s.length - 1]] ? s[0] : ""; }
-/* f: now, date, from, goal, progress(key) 0-1, due and miss (counts), weak skill, mock {href, on, last}, again (a practice set to repeat)
+/* f: now, date, from, goal, progress(key) 0-1, due and miss (counts), weak skill, mock {href, on, last}, shadow {last}, again (a practice set to repeat)
    gives { tasks: [{ h: address, k: kind, x: times, m: minutes, key, n, weak }], need: minutes a day to finish the path in time } */
 function planDay(f) {
   const left = f.date ? daysTo(f.now, f.date) : null, ph = left > 0 ? phasesOf(f.from, f.date, f.now) : null, at = ph ? ph.at : 0, tasks = [], budget = GOAL_MIN[f.goal] || 20;
@@ -92,6 +92,8 @@ function planDay(f) {
   if (f.mock.on || since >= 7 && (at === 2 || at === 3 && left > 3) || !ph && done && since >= 14 || at < 2 && ph && done && since >= 7) tasks.push({ h: f.mock.href, k: "mock", x: 1, m: 30 });
   // a mini mock once a week, before the weekly full exams begin
   if (f.mini && !tasks.some(t => t.k === "mock") && (f.mini.on || ph && at === 1 && (!f.mini.last || daysTo(f.mini.last, f.now) >= 7))) tasks.push({ h: f.mini.href || "#mini", k: "mini", x: 1, m: 10 });
+  // speaking after the voice, every third day, when there is room for it
+  if (f.shadow && !tasks.some(t => t.k === "mock" || t.k === "mini") && spent() + 5 < budget && (!f.shadow.last || daysTo(f.shadow.last, f.now) >= 3)) tasks.push({ h: "#shadow", k: "shadow", x: 1, m: 5 });
   // the last phase is for review, with one unfinished lesson or two unit reviews a day at most
   const late = at === 3; if (!late || !done) {
     const max = Math.min(Math.max(budget, need), budget * 1.5), words = late && left < 3 ? [] : lessons.slice(); if (late && left < 3) other = other.filter(k => k.startsWith("review-")); let turn = Math.abs(daysTo("2026-01-01", f.now)) % 2, added = 0;

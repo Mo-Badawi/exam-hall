@@ -748,6 +748,45 @@ Mistakes go to your notebook. For a full score, take a full mock exam.|تُضا�
 1 short conversation, 2 minutes and 40 seconds.|محادثة قصيرة واحدة، دقيقتان و40 ثانية.|1 courte conversation, 2 minutes et 40 secondes.|1 conversación breve, 2 minutos y 40 segundos.|1 kısa konuşma, 2 dakika 40 saniye.
 Complete sentences about the situation, and then choose the best reply at each turn.|أكمل جملًا عن الموقف، ثم اختر أفضل رد في كل مرة.|Complète des phrases sur la situation, puis choisis la meilleure réponse à chaque tour.|Completa frases sobre la situación y elige la mejor respuesta en cada turno.|Durumla ilgili cümleleri tamamla, sonra her seferinde en iyi yanıtı seç.
 Duolingo mini mock|اختبار Duolingo المصغّر|Mini-examen Duolingo|Minisimulacro Duolingo|Duolingo mini deneme
+Shadowing|الترديد خلف المتحدث|Répétition en écho|Repetición en eco|Gölgeleme
+Speak after the voice|تحدّث بعد الصوت|Parle après la voix|Habla después de la voz|Sesin ardından konuş
+Speak after the voice and see which words were clear|تحدّث بعد الصوت واعرف أي الكلمات كانت واضحة|Parle après la voix et vois quels mots étaient clairs|Habla después de la voz y mira qué palabras se entendieron|Sesin ardından konuş, hangi kelimelerin anlaşıldığını gör
+Listen to a sentence, then say it in the same rhythm. You will see which words were clear.|استمع إلى جملة ثم قلها بالإيقاع نفسه. سترى أي الكلمات كانت واضحة.|Écoute une phrase, puis dis-la au même rythme. Tu verras quels mots étaient clairs.|Escucha una frase y dila con el mismo ritmo. Verás qué palabras se entendieron.|Bir cümle dinle, sonra aynı ritimle söyle. Hangi kelimelerin anlaşıldığını göreceksin.
+How it works|كيف يعمل|Comment ça marche|Cómo funciona|Nasıl çalışır
+Listen first and do not speak.|استمع أولًا دون أن تتكلم.|Écoute d'abord sans parler.|Primero escucha sin hablar.|Önce konuşmadan dinle.
+Play the sentence again and speak at the same time.|شغّل الجملة مرة أخرى وتحدّث معها في الوقت نفسه.|Réécoute la phrase et parle en même temps.|Vuelve a oír la frase y habla al mismo tiempo.|Cümleyi tekrar oynat ve aynı anda konuş.
+Press “Say it” and speak alone. Green words were understood.|اضغط «قُلها» وتحدّث وحدك. الكلمات الخضراء فُهمت.|Appuie sur « Dis-la » et parle seul. Les mots verts ont été compris.|Pulsa «Dila» y habla tú solo. Las palabras verdes se entendieron.|“Söyle” düğmesine bas ve tek başına konuş. Yeşil kelimeler anlaşıldı.
+Your browser turns your speech into text. It shows if you are easy to understand, but it does not judge your accent. Some browsers send your speech to their own service to do this.|يحوّل متصفحك كلامك إلى نص. يبيّن ذلك إن كان كلامك مفهومًا، لكنه لا يحكم على لهجتك. ترسل بعض المتصفحات كلامك إلى خدمتها الخاصة لهذا الغرض.|Ton navigateur transforme ta voix en texte. Cela montre si on te comprend facilement, mais ne juge pas ton accent. Certains navigateurs envoient ta voix à leur propre service pour cela.|Tu navegador convierte tu voz en texto. Muestra si se te entiende bien, pero no juzga tu acento. Algunos navegadores envían tu voz a su propio servicio para hacerlo.|Tarayıcın konuşmanı yazıya çevirir. Kolay anlaşılıp anlaşılmadığını gösterir ama aksanını değerlendirmez. Bazı tarayıcılar bunun için sesini kendi hizmetlerine gönderir.
+All talks|كل المقاطع|Tous les textes|Todas las charlas|Tüm konuşmalar
+Sentence {n} of {n}|الجملة {n} من {n}|Phrase {n} sur {n}|Frase {n} de {n}|Cümle {n}/{n}
+The whole talk|المقطع كاملًا|Le texte entier|La charla completa|Konuşmanın tamamı
+Now speak along with the voice, from beginning to end.|الآن تحدّث مع الصوت من البداية إلى النهاية.|Maintenant, parle en même temps que la voix, du début à la fin.|Ahora habla al mismo tiempo que la voz, de principio a fin.|Şimdi baştan sona sesle birlikte konuş.
+Say it|قُلها|Dis-la|Dila|Söyle
+Say it again|قُلها مرة أخرى|Redis-la|Dila otra vez|Tekrar söyle
+Record my voice|سجّل صوتي|Enregistrer ma voix|Grabar mi voz|Sesimi kaydet
+Stop recording|أوقف التسجيل|Arrêter l'enregistrement|Parar la grabación|Kaydı durdur
+Hear my voice|استمع إلى صوتي|Écouter ma voix|Oír mi voz|Sesimi dinle
+Speak now. It stops when you finish.|تحدّث الآن. سيتوقف عندما تنتهي.|Parle maintenant. Ça s'arrête quand tu as fini.|Habla ahora. Se detiene cuando terminas.|Şimdi konuş. Bitirince durur.
+Recording. It stays on this device.|جارٍ التسجيل. يبقى على هذا الجهاز.|Enregistrement. Il reste sur cet appareil.|Grabando. Se queda en este dispositivo.|Kaydediliyor. Bu cihazda kalır.
+Perfect!|ممتاز!|Parfait !|¡Perfecto!|Mükemmel!
+Clear!|واضح!|Clair !|¡Se entiende!|Anlaşılır!
+Not clear yet.|ليس واضحًا بعد.|Pas encore clair.|Todavía no se entiende.|Henüz net değil.
+{n} of {n} words understood.|فُهمت {n} من {n} كلمة.|{n} mots compris sur {n}.|{n} de {n} palabras entendidas.|{n}/{n} kelime anlaşıldı.
+Listen to these words, then try again.|استمع إلى هذه الكلمات ثم حاول من جديد.|Écoute ces mots, puis réessaie.|Escucha estas palabras y vuelve a intentarlo.|Bu kelimeleri dinle, sonra tekrar dene.
+I did not hear anything. Try again.|لم أسمع شيئًا. حاول من جديد.|Je n'ai rien entendu. Réessaie.|No he oído nada. Inténtalo otra vez.|Hiçbir şey duymadım. Tekrar dene.
+Compare your voice with the speaker.|قارن صوتك بصوت المتحدث.|Compare ta voix avec celle du modèle.|Compara tu voz con la del modelo.|Sesini konuşmacınınkiyle karşılaştır.
+Checking words needs the internet. You can still record your voice.|فحص الكلمات يحتاج إلى الإنترنت. لا يزال بإمكانك تسجيل صوتك.|La vérification des mots demande Internet. Tu peux quand même enregistrer ta voix.|Para comprobar las palabras hace falta internet. Aun así puedes grabar tu voz.|Kelime kontrolü için internet gerekir. Yine de sesini kaydedebilirsin.
+The word check did not start. You can still record your voice.|لم يبدأ فحص الكلمات. لا يزال بإمكانك تسجيل صوتك.|La vérification n'a pas démarré. Tu peux quand même enregistrer ta voix.|La comprobación no empezó. Aun así puedes grabar tu voz.|Kelime kontrolü başlamadı. Yine de sesini kaydedebilirsin.
+The recording did not start. Try again.|لم يبدأ التسجيل. حاول من جديد.|L'enregistrement n'a pas démarré. Réessaie.|La grabación no empezó. Inténtalo otra vez.|Kayıt başlamadı. Tekrar dene.
+This browser cannot check your words. Record your voice and compare it with the speaker.|لا يستطيع هذا المتصفح فحص كلماتك. سجّل صوتك وقارنه بصوت المتحدث.|Ce navigateur ne peut pas vérifier tes mots. Enregistre ta voix et compare-la avec le modèle.|Este navegador no puede comprobar tus palabras. Graba tu voz y compárala con el modelo.|Bu tarayıcı kelimelerini kontrol edemiyor. Sesini kaydet ve konuşmacıyla karşılaştır.
+This browser cannot use your microphone here. Listen and repeat aloud.|لا يستطيع هذا المتصفح استخدام الميكروفون هنا. استمع وكرّر بصوت عالٍ.|Ce navigateur ne peut pas utiliser le micro ici. Écoute et répète à voix haute.|Este navegador no puede usar el micrófono aquí. Escucha y repite en voz alta.|Bu tarayıcı burada mikrofonu kullanamıyor. Dinle ve yüksek sesle tekrarla.
+{n}/{n} sentences clear|{n}/{n} جمل واضحة|{n}/{n} phrases claires|{n}/{n} frases claras|{n}/{n} cümle anlaşılır
+Talk finished|انتهى المقطع|Texte terminé|Charla terminada|Konuşma bitti
+Excellent. Every sentence was easy to understand.|رائع. كانت كل الجمل سهلة الفهم.|Excellent. Chaque phrase était facile à comprendre.|Excelente. Todas las frases se entendieron bien.|Harika. Her cümle kolayca anlaşıldı.
+Repeat this talk tomorrow. It gets easier each time.|كرّر هذا المقطع غدًا. يصبح أسهل في كل مرة.|Répète ce texte demain. C'est plus facile à chaque fois.|Repite esta charla mañana. Cada vez es más fácil.|Bu konuşmayı yarın tekrarla. Her seferinde kolaylaşır.
+Repeat the talk|كرّر المقطع|Répéter le texte|Repetir la charla|Konuşmayı tekrarla
+Finish|إنهاء|Terminer|Terminar|Bitir
+Next|التالي|Suivant|Siguiente|Sonraki
 `;
 const UI_SKIP = "[data-choice],[data-pair],.sent,.passage,.newword .w,.ipa,.wlist,.tw,.tpl,.raw,.q legend,.q .opt,.nsteps,.pair,.why,.say p,.chart,script,style,svg,body[data-exam] main";
 const UI_BACK = new WeakMap();
