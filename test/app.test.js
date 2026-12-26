@@ -216,3 +216,23 @@ test("the scholarship hub keeps only good data and gives the right advice", () =
   const e = (due, date, p = {}) => H.hubExam({ due, papers: p }, date, "2027-01-01"); assert.deepEqual([e("2027-03-01", "2027-03-02"), e("2027-03-01", "2027-02-20"), e("2027-03-01", "2027-02-01"), e("2027-03-01", ""), e("2026-12-01", ""), e("2027-03-01", "", { english: 1 })], ["late", "tight", "ok", "unset", "none", "done"]);
   const c = H.hubIcs("s1", { name: "Fonds, d'études; é".repeat(9), due: "2027-12-31", url: "https://a.org/" }, "20270101T000000Z"); assert.match(c, /DTSTART;VALUE=DATE:20271231\r\nDTEND;VALUE=DATE:20280101/); assert.ok(c.split("\r\n").every(l => Buffer.byteLength(l) <= 75)); assert.equal(c.split("BEGIN:VALARM").length, 3);
 });
+
+test("writing samples, slips and the self-marking questions are right", () => {
+  const read = n => readFileSync(new URL(`../docs/${n}.js`, import.meta.url), "utf8"), file = read("marking");
+  const R = new Function(["vocab", "lessons", "practice", "marking"].map(read).join("\n") + ";return {WRITING,SAMPLES,SLIPS,ASK,POINTS,sampleText,firstLook,selfMark}")(), text = new Function(read("i18n") + ";return UI_TEXT")();
+  assert.doesNotMatch(file, /\(\?<[=!]/, "older iPhones cannot read a look-behind");
+  for (const w of R.WRITING) {
+    assert.deepEqual(R.SAMPLES[w.id].map(s => s.lv), ["B1", "B2"]); assert.deepEqual(R.firstLook(w.model, { min: w.words, formal: true }).slips, [], w.id);
+    for (const s of R.SAMPLES[w.id]) { assert.ok(s.notes.length >= 4 && s.notes.every(n => /^[+-]./.test(n)) && s.notes.some(n => n[0] === "+") && s.notes.some(n => n[0] === "-")); for (const m of s.text.matchAll(/[{}]/g)) assert.ok(m); assert.equal(s.text.split("{").length, (s.text.match(/\{[^{}|]+\|[^{}|]+\}/g) || []).length + 1, w.id + s.lv); }
+    assert.ok(R.sampleText(R.SAMPLES[w.id][1].text).split(/\s+/).length >= w.words, w.id + " B2 is long enough");
+  }
+  const bad = "i think informations are important. He don't like it. it is more better. We discussed about it in the other hand. I am agree, despite of a error. She explain me the the book since five years. Much people listen music and did a mistake becouse it depends of peoples. According to me you must to go.";
+  const f = t => R.firstLook(t).slips.map(s => s.better), all = bad.split(/(?<=\.) /).flatMap(f);
+  for (const x of ["I", "information", "doesn't", "better", "discussed", "on the other hand", "agree", "despite", "an error", "explain to me", "the", "for five years", "many people", "listen to music", "made a mistake", "because", "depends on", "people", "in my opinion", "must"]) assert.ok(all.some(y => y.toLowerCase().includes(x.toLowerCase())), x + " in " + all);
+  for (const ok of ["We met at 9 a.m. in Room 2. A university is a European idea, and a one-year course is useful.", "Do what you can to help. On the other hand, it is what it is. I know that that is hard.", "I have lived here since two years ago."]) assert.deepEqual(f(ok), [], ok);
+  assert.deepEqual(R.firstLook("").slips, []); assert.equal(R.firstLook("a b").n, 2); assert.deepEqual(R.firstLook("It's fine and I don't mind.", { formal: true }).short, ["It's", "don't"]);
+  for (const k of ["writing", "speaking"]) for (const [n, list] of R.ASK[k]) { assert.equal(list.length, 4); for (const s of [n, ...list]) assert.ok(text.includes("\n" + s + "|"), s); }
+  for (const [, , why] of R.SLIPS) assert.ok(text.includes("\n" + why + "|"), why);
+  assert.equal(R.selfMark("writing", [1, 1, 1]), null); assert.equal(R.selfMark("writing", [1, null, 1, 1]), null); assert.equal(R.selfMark("speaking", [2, 2, 2]).score, 6); assert.equal(R.selfMark("writing", [2, 2, 2, 2], "ielts", true).score, 5.5);
+  for (const e in R.POINTS) { let last = 0; for (let i = 0; i <= 12; i++) { const a = [0, 1, 2, 3].map(j => Math.min(3, Math.floor((i + j) / 4))), r = R.selfMark("writing", a, e); assert.ok(r.score >= last, e + i); last = r.score; } }
+});

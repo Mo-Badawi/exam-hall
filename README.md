@@ -17,6 +17,7 @@ A free, friendly course for English proficiency exams, with a learning path of s
 - **Learning path:** 13 units and 78 steps, with one question at a time and an explanation after every answer
 - **Today's plan:** a short list for each day, made from your exam date, daily goal, weakest skill and what you have finished. Miss a day and the next one adjusts
 - **Shadowing:** eight short talks to say after the voice, with stress and pauses marked. The browser shows which words it understood, and you can record yourself and compare
+- **Check your own writing:** common slips, sample answers at B1, B2 and C1 with corrections, and four questions that give an estimated score. It works without Claude
 - **Scholarship hub:** each scholarship with its deadline, the English score it needs next to your last mock exam, a document checklist and a calendar reminder. Eight well-known programmes link to their official pages
 - **Mistakes notebook:** every wrong answer from lessons, practice sets and mock exams comes back until you get it right three times, on different days. It also shows where you lose the most points
 - **Vocabulary:** 500 exam words with pronunciation, examples and translations in Arabic, French, Spanish and Turkish, plus flashcards with spaced review
@@ -89,6 +90,7 @@ The app is plain HTML, CSS and JavaScript, with no build step.
 | `docs/det.js`, `det2.js`, `det3.js`, `detmini.js` | The Duolingo-style mock exams, mini mocks and their pictures |
 | `docs/lesson.js` | The path, and how each lesson is built |
 | `docs/shadow.js` | The shadowing talks, and how speech is compared with a sentence |
+| `docs/marking.js` | Sample answers, common slips and the questions for marking yourself |
 | `docs/hub.js` | The scholarship programmes, document list and deadline rules |
 | `docs/plan.js` | The daily plan and the mistakes notebook |
 | `docs/app.js`, `app.css`, `art.js` | The app, its design, and its original artwork |

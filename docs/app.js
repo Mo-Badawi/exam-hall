@@ -5,7 +5,7 @@ const KEY = "examhall1", DAY = 864e5;
 const today = (n = 0) => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 
 /* ---------- saved state: this browser at once, and the progress file kept by the local server ---------- */
-const fresh = { t: 0, lang: "", exam: "ielts", target: "C1", date: "", srs: {}, ans: {}, checked: {}, best: {}, done: {}, drafts: {}, level: "", mock: null, mini: null, x: {}, miss: {}, minis: {}, shadow: {}, hub: {}, plan: null, hist: [], ready: false, xp: {}, goal: 50, sound: true, day: null, perfect: 0, seen: {},
+const fresh = { t: 0, lang: "", exam: "ielts", target: "C1", date: "", srs: {}, ans: {}, checked: {}, best: {}, done: {}, drafts: {}, level: "", mock: null, mini: null, x: {}, miss: {}, minis: {}, shadow: {}, hub: {}, self: {}, plan: null, hist: [], ready: false, xp: {}, goal: 50, sound: true, day: null, perfect: 0, seen: {},
   ui: "", name: "", about: "", photo: "", avP: "hi", avC: "u1", joined: "", auto: true, hearq: true, motion: true, size: "m", accent: "GB", rate: "1" };
 let S = structuredClone(fresh);
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch (e) {}
@@ -36,7 +36,7 @@ function merge(c) {
       const [old, nu] = c.t > S.t ? [S, c] : [c, S];
       const srs = { ...old.srs }; for (const w in nu.srs) if (!srs[w] || nu.srs[w].t >= srs[w].t) srs[w] = nu.srs[w];
       const miss = { ...old.miss }; for (const k in nu.miss) if (!miss[k] || nu.miss[k].t >= miss[k].t) miss[k] = nu.miss[k];
-      S = { ...fresh, ...old, ...nu, srs, miss, minis: { ...old.minis, ...nu.minis }, shadow: { ...old.shadow, ...nu.shadow }, hub: hubMerge(old.hub, nu.hub), best: { ...old.best, ...nu.best }, drafts: { ...old.drafts, ...nu.drafts }, seen: { ...old.seen, ...nu.seen }, xp: { ...old.xp } };
+      S = { ...fresh, ...old, ...nu, srs, miss, minis: { ...old.minis, ...nu.minis }, shadow: { ...old.shadow, ...nu.shadow }, hub: hubMerge(old.hub, nu.hub), self: { ...old.self, ...nu.self }, best: { ...old.best, ...nu.best }, drafts: { ...old.drafts, ...nu.drafts }, seen: { ...old.seen, ...nu.seen }, xp: { ...old.xp } };
       for (const k of ["name", "about", "photo"]) S[k] = nu[k] || old[k] || ""; S.joined = [old.joined, nu.joined].filter(Boolean).sort()[0] || "";
       for (const d in nu.xp) S.xp[d] = Math.max(S.xp[d] || 0, nu.xp[d]);
 }
@@ -325,12 +325,12 @@ ${hubs}<div class="card"><h2>What score do you need?</h2><p>Tap the level your s
   },
   coach() {
     const T = (t, a, u, icon) => `<h2>${t}</h2><div class="tiles">${a.map(x => { const ok = S.seen["coach-" + x.id]; return `<a class="tile ${ok ? "u0" : u}" href="#coach-${x.id}"><span class="badge">${ic(ok ? "check" : icon, 30)}</span><div><h3>${x.exam}</h3><span class="small soft">${x.q.length > 84 ? x.q.slice(0, x.q.lastIndexOf(" ", 80)) + "…" : x.q}</span><span class="pill">${x.min ? x.min + " min" : x.talk + " seconds"}</span></div></a>`; }).join("")}</div>`;
-    return hero("u4", "Coach", "Answer real exam-style questions, then get marked by Claude or compare with a model answer.", "cheer") + band(T("Writing", WRITING, "u4", "pencil") + T("Speaking", SPEAKING, "u2", "mic") + `<a class="tile u1" href="#shadow"><span class="badge">${ic("sound", 32)}</span><div><h3>Shadowing</h3><span class="small soft">Speak after the voice and see which words were clear</span></div></a>`);
+    return hero("u4", "Coach", "Answer real exam-style questions, then check your answer and compare it with others.", "cheer") + band(T("Writing", WRITING, "u4", "pencil") + T("Speaking", SPEAKING, "u2", "mic") + `<a class="tile u1" href="#shadow"><span class="badge">${ic("sound", 32)}</span><div><h3>Shadowing</h3><span class="small soft">Speak after the voice and see which words were clear</span></div></a>`);
   },
   task(id) {
     const w = WRITING.find(x => x.id === id), s = SPEAKING.find(x => x.id === id) || SPEAKING[0], x = w || s, secs = w ? w.min * 60 : s.talk;
     return band(`${crumb("#coach", "All tasks")}<h1>${x.exam}</h1><div class="scene">${fenn(w ? "read" : "hi", 120)}<div class="bubble">${w ? "" : hear(x.q)}<span>${x.q}</span></div></div><div class="row"><span class="clock">${ic("clock", 26)}<span id="clock">${fmt(secs)}</span></span>${s === x && s.prep ? `<button type="button" data-timer="${s.prep}">Prepare for ${s.prep} s</button>` : ""}<button type="button" data-timer="${secs}">${w ? "Start timer" : "Start speaking time"}</button>${w ? `<span class="soft">Aim for at least ${w.words} words.</span>` : ""}</div>`) +
-      band(`<div class="wide"><div class="stackv"><label class="field" for="draft">${w ? "Your answer" : "Your spoken answer, as text"}</label><textarea id="draft" data-draft="${x.id}" rows="${w ? 16 : 8}" spellcheck="false" placeholder="${w ? "Write here. Your draft is saved as you type." : "Press “Speak now”, or type what you said."}">${esc(S.drafts[x.id])}</textarea><div class="row"><strong id="count" class="soft"></strong>${w ? "" : `<button type="button" data-mic hidden>${ic("mic", 22)}<span>Speak now</span></button>`}</div><div class="row"><button type="button" class="main" data-mark="${x.id}">Mark my answer</button><button type="button" data-learned="coach-${x.id}">I'm finished</button></div></div><div id="feedback" class="card" role="status"><h2>Feedback</h2><p class="soft">Finish your answer, then press “Mark my answer”. It needs Claude, which is optional. Without it, press “I'm finished”${w ? " and compare with the model answer" : ""}.</p></div></div>${w ? `<details><summary>Model answer</summary><div class="passage tpl">${words(w.model)}</div></details>` : ""}`);
+      band(`<div class="wide"><div class="stackv"><label class="field" for="draft">${w ? "Your answer" : "Your spoken answer, as text"}</label><textarea id="draft" data-draft="${x.id}" rows="${w ? 16 : 8}" spellcheck="false" placeholder="${w ? "Write here. Your draft is saved as you type." : "Press “Speak now”, or type what you said."}">${esc(S.drafts[x.id])}</textarea><div class="row"><strong id="count" class="soft"></strong>${w ? "" : `<button type="button" data-mic hidden>${ic("mic", 22)}<span>Speak now</span></button>`}</div><div class="row"><button type="button" class="main" data-checkmine="${x.id}">Check my answer</button>${LOCAL ? `<button type="button" data-mark="${x.id}">Mark with Claude</button>` : ""}</div></div><div id="feedback" class="card" role="status"><h2>Feedback</h2><p class="soft">${w ? "Finish your answer, then press “Check my answer”. You will see common slips, compare three sample answers and get an estimated score." : "Finish your answer, then press “Check my answer”. Three questions give you an estimated score."}</p></div></div>${w ? samplesHTML(w) : ""}`);
   }
 };
 const LVTEXT = { A2: "Start with unit 1 of the path and take your time with the words.", B1: "Follow the path and do two lessons a day.", B2: "You are close to most scholarship requirements. Add practice sets every week.", C1: "Focus on timed practice, accuracy and precise vocabulary." };
@@ -409,7 +409,7 @@ function clean(c) {
   c.hist = (Array.isArray(c.hist) ? c.hist : []).filter(h => map(h) && /^\d{4}-\d\d-\d\d/.test(h.d)).map(h => ({ ...(h.ex === "toefl" || h.ex === "det" ? { ex: h.ex } : {}), d: h.d.slice(0, 10), ...((h.ex ? xTests(h.ex, false).some(k => (FULL[k].test || 1) === h.v) : FULLS.includes(String(h.v))) ? { v: +h.v } : {}), ...Object.fromEntries([...SECS, "overall"].map(k => [k, Number.isFinite(h[k]) ? h[k] : null])) }));
   c.mock = mockOK(c.mock) && !MINIS[c.mock.v] ? c.mock : null; c.mini = mockOK(c.mini) && MINIS[c.mini.v] && c.mini.stage < 3 && !c.mini.part ? c.mini : null;
   c.minis = Object.fromEntries(Object.entries(c.minis).filter(([k, r]) => (Object.hasOwn(MINIS, k) || Object.hasOwn(FULL, k) && FULL[k].mini) && map(r) && whole(r.n, MINIS[k] ? 12 : xRaw0(k)) && /^\d{4}-\d\d-\d\d$/.test(r.d))); c.x = xClean(c.x); c.best = Object.fromEntries(Object.entries(c.best).filter(([, n]) => Number.isFinite(n))); if (!map(c.day) || !["lessons", "cards", "perfect"].every(k => Number.isFinite(c.day[k])) || !map(c.day.paid)) c.day = null;
-  c.hub = hubAll(c.hub);
+  c.hub = hubAll(c.hub); c.self = Object.fromEntries(Object.entries(c.self).filter(([k, a]) => [...WRITING, ...SPEAKING].some(x => x.id === k) && Array.isArray(a) && a.length <= 4 && a.every(v => v === null || whole(v, 3))));
   c.shadow = Object.fromEntries(Object.entries(c.shadow).filter(([k, r]) => SHADOW.some(t => t.id === k && map(r) && whole(r.n, t.lines.length)) && /^\d{4}-\d\d-\d\d$/.test(r.d)));
   c.ans = Object.fromEntries(Object.entries(c.ans).filter(([, v]) => v && typeof v === "object")); c.drafts = Object.fromEntries(Object.entries(c.drafts).filter(([, v]) => typeof v === "string"));
   c.xp = Object.fromEntries(Object.entries(c.xp).filter(([d, n]) => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(n) && n >= 0));
@@ -576,7 +576,7 @@ function show(move = true) {
   if (xrun) { if (move) { scrollTo(0, 0); main.focus({ preventScroll: true }); } return xAfter(); }
   if (move) { scrollTo(0, 0); main.focus({ preventScroll: true }); }
 }
-addEventListener("hashchange", () => { stopSay(); mplay = -1; xplay = xfail = ""; stopClock(); stopMic(); pop.hidden = true; $("#ask").open && $("#ask").close(); deck = null; flip = false; L = null; draftMe = null; ai?.abort(); shOff(); sh = null; show(); });
+addEventListener("hashchange", () => { stopSay(); mplay = -1; xplay = xfail = ""; stopClock(); stopMic(); pop.hidden = true; $("#ask").open && $("#ask").close(); deck = null; flip = false; L = null; draftMe = null; selfM = {}; ai?.abort(); shOff(); sh = null; show(); });
 
 /* ---------- timer ---------- */
 const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
@@ -621,6 +621,39 @@ Reply only with JSON: {"level":"CEFR level such as B2","ielts":"estimated IELTS 
   } catch (e) {
     if (box.isConnected && !ctl.signal.aborted) msg(esc(aiError(e, "The feedback did not load. Press the button to try again.")) + " Your draft is saved.");
   } finally { btn.disabled = false; }
+}
+
+/* ---------- marking your own answer, without Claude ---------- */
+// answers in a mock exam are kept only while its results are open
+let selfM = {};
+const selfA = key => key.includes(":") ? selfM[key] ||= [] : S.self[key] ||= [], selfKind = key => /speaking$/.test(key) || SPEAKING.some(x => x.id === key) ? "speaking" : "writing";
+const selfExam = key => key.startsWith("x:") ? X6() ? "toefl" : "det" : key.startsWith("m:") ? "ielts" : S.exam === "toefl" || S.exam === "det" ? S.exam : "ielts";
+const lookOf = id => { const w = WRITING.find(x => x.id === id); return w && firstLook(S.drafts[id] || "", { min: w.words, formal: FORMAL.includes(id), q: w.q }); };
+const fixed = t => words(t).replace(/\{(.*?)\|(.*?)\}/g, (m, a, b) => `<s class="wr">${a}</s> <b class="okT">${b}</b>`);
+function samplesHTML(w) {
+  const one = (lv, text, notes, len) => `<details class="review sample"><summary><span class="mt"><span>${{ B1: "A B1 answer", B2: "A B2 answer", C1: "A C1 answer" }[lv]}</span></span><span class="n">${plural(len, "word")}</span></summary><div class="passage raw" dir="ltr">${text.split("\n\n").map(p => `<p>${fixed(p).replace(/\n/g, "<br>")}</p>`).join("")}</div>${notes.length ? `<ul class="snotes raw" dir="ltr">${notes.map(n => `<li class="${n[0] === "+" ? "g" : "b"}">${ic(n[0] === "+" ? "check" : "aim", 22)}<span>${esc(n.slice(1))}</span></li>`).join("")}</ul>` : ""}</details>`;
+  return `<div id="samples" class="stackv"><div class="pagehead"><h2>Three answers to this question</h2><p class="soft">Write yours first. Then find the one that is most like it.</p></div><div>${SAMPLES[w.id].map(s => one(s.lv, s.text, s.notes, wc(sampleText(s.text)))).join("")}${one("C1", w.model, [], wc(w.model))}</div></div>`;
+}
+function lookHTML(f) {
+  const row = (ok, t) => `<li class="${ok ? "g" : "b"}">${ic(ok ? "check" : "aim", 22)}<span>${t}</span></li>`, q = a => a.map(w => `<span class="raw">${esc(w)}</span>`).join(", ");
+  return `<ul class="snotes">${f.min ? row(f.n >= f.min, f.n >= f.min ? `${f.n} words. That is long enough.` : `${f.n} words. Aim for at least ${f.min}.`) : ""}${f.min >= 150 ? row(f.paras >= 3, f.paras >= 3 ? `${f.paras} paragraphs.` : "Divide it into at least three paragraphs.") : ""}${f.long ? row(false, "One sentence or more is very long. Try to divide it.") : f.avg && f.avg < 9 && f.min >= 100 ? row(false, "Most sentences are short. Join some of them.") : ""}${f.often.length ? row(false, `<span>You repeat these words often:</span> ${q(f.often.map(o => o[0]))}`) : ""}${f.short.length ? row(false, `<span>In a formal text, write the full form:</span> ${q(f.short.slice(0, 5))}`) : ""}${f.slips.length ? "" : row(true, "No common slips found. Read it once more yourself, because this check finds only some mistakes.")}</ul>${f.slips.map(s => `<p class="pair slip"><s class="raw" dir="ltr">${esc(s.bad)}</s><strong class="raw" dir="ltr">${esc(s.better)}</strong><span class="small">${s.why}</span></p>`).join("")}`;
+}
+function selfRes(key) {
+  const kind = selfKind(key), a = selfA(key), f = kind === "writing" && !key.includes(":") ? lookOf(key) : null, ex = selfExam(key), short = !!f && f.n < f.min * .85, r = selfMark(kind, a, ex, short);
+  if (!r) return `<p class="soft">${`Answer all ${ASK[kind].length} questions to see your estimate.`}</p>`;
+  const go = { "Answering the question": ["#skill-writing", "Writing method"], Organisation: ["#skill-writing", "Writing method"], Fluency: ["#shadow", "Shadowing"], Vocabulary: ["#words", "Words"], Grammar: ["#grammar", "Grammar"] }, name = ASK[kind][r.weak][0];
+  return `<p><span class="big">${r.level}</span> <span>about ${{ ielts: "IELTS", toefl: "TOEFL", det: "Duolingo" }[ex]} ${r.score}</span></p>${short ? `<p class="small">It is too short, so the first part counts one level lower.</p>` : ""}${key.includes(":") ? `<button type="button" class="main" data-selfuse="${key}">Use this score</button>` : r.even ? "" : `<p><span>Work on this next:</span> <b>${name}</b></p><a class="btn" href="${go[name][0]}">${go[name][1]}</a>`}<p class="small soft">This is your own estimate, not an official score.</p>`;
+}
+function selfHTML(key) {
+  const kind = selfKind(key), a = selfA(key), id = key.replace(":", "-");
+  return `<div class="stackv self">${ASK[kind].map(([name, list], i) => `<fieldset class="q ask"><legend>${name}</legend><div>${list.map((t, v) => `<label class="opt"><input type="radio" id="sf-${id}-${i}-${v}" name="sf-${id}-${i}" data-self="${key}" data-i="${i}" value="${v}" ${a[i] === v ? "checked" : ""}><span>${t}</span></label>`).join("")}</div></fieldset>`).join("")}<div id="sfr-${id}" role="status" class="stackv" style="gap:10px">${selfRes(key)}</div></div>`;
+}
+const selfBox = key => `<details class="review"><summary>Not sure? Answer a few questions</summary>${selfKind(key) === "writing" ? `<p class="small soft"><span>Read your answers and the model answers first.</span> <a href="#coach">See sample answers at three levels in the Coach</a></p>` : `<p class="small soft">Read your answers first.</p>`}${selfHTML(key)}</details>`;
+function checkMine(id) {
+  const box = $("#feedback"), w = WRITING.find(x => x.id === id); if (wc($("#draft").value) < 15) { box.innerHTML = `<h2>Feedback</h2><p>Write at least 15 words first.</p>`; return; }
+  ai?.abort(); S.seen["coach-" + id] = 1; payOnce("coach-" + id, 20); didIt("#coach-" + id); save(); drawStats();
+  box.innerHTML = w ? `<h2>1. First look</h2>${lookHTML(lookOf(id))}<h2>2. Compare</h2><p>Read the three answers below. Which one is most like yours?</p><button type="button" data-tosamples>Go to the three answers</button><h2>3. Your estimate</h2><p class="soft">Choose the sentence that is true for your answer.</p>${selfHTML(id)}` : `<h2>Your estimate</h2><p class="soft">Choose the sentence that is true for your answer.</p>${selfHTML(id)}`;
+  box.setAttribute("tabindex", "-1"); box.focus({ preventScroll: true }); box.scrollIntoView({ block: "start", behavior: S.motion ? "smooth" : "auto" });
 }
 
 /* ---------- dictation ---------- */
@@ -905,14 +938,14 @@ function fbHTML(r) {
 }
 function markBox(s) {
   const m = S[mk]; if (m.skipped[s]) return `<p>You skipped this section.</p>`;
-  return `<div class="stackv"><div class="row"><button type="button" class="main" data-m="mark-${s}" ${marking ? "disabled" : ""}>${marking === s ? "Marking. This can take a minute." : m.fb[s] ? "Mark again" : "Mark my " + s}</button><label class="field" for="own-${s}">Or set the band yourself<select id="own-${s}" data-own="${s}"><option value="">Not set</option>${Array.from({ length: 19 }, (_, i) => 9 - i / 2).map(v => `<option ${m.bands[s] === v ? "selected" : ""}>${v}</option>`).join("")}</select></label></div><p id="msg-${s}" role="status"></p>${fbHTML(m.fb[s])}${m.fb[s] ? `<p class="small soft">This is an AI estimate, not an official score.${s === "speaking" ? " Pronunciation cannot be judged from text, so it is not included." : ""}</p>` : ""}</div>`;
+  return `<div class="stackv"><div class="row"><button type="button" class="main" data-m="mark-${s}" ${LOCAL ? "" : "hidden"} ${marking ? "disabled" : ""}>${marking === s ? "Marking. This can take a minute." : m.fb[s] ? "Mark again" : "Mark my " + s}</button><label class="field" for="own-${s}">${LOCAL ? "Or set the band yourself" : "Set the band yourself"}<select id="own-${s}" data-own="${s}"><option value="">Not set</option>${Array.from({ length: 19 }, (_, i) => 9 - i / 2).map(v => `<option ${m.bands[s] === v ? "selected" : ""}>${v}</option>`).join("")}</select></label></div>${selfBox("m:" + s)}<p id="msg-${s}" role="status"></p>${fbHTML(m.fb[s])}${m.fb[s] ? `<p class="small soft">This is an AI estimate, not an official score.${s === "speaking" ? " Pronunciation cannot be judged from text, so it is not included." : ""}</p>` : ""}</div>`;
 }
 function glossHTML(g) { return `<h3 style="margin:20px 0 8px">Words to learn</h3><table><tbody>${g.map(x => `<tr><th>${x.w}</th><td>${tr(x)}</td><td>${hear(x.w)}</td></tr>`).join("")}</tbody></table>`; }
 function mockResults() {
   const m = S[mk], b = allBands(), miss = SECS.filter(s => b[s] == null), row = s => { const r = s === "listening" || s === "reading"; return `<div><h3>${cap1(s)}</h3><span class="big">${b[s] ?? "–"}</span><p class="small">${m.skipped[s] ? "Skipped" : r ? rawBand(s).n + " of 40 correct" : b[s] == null ? "Not marked yet" : "Estimated band"}</p></div>`; };
   const need = { B1: 4, B2: 5.5, C1: 7, C2: 8.5 }[S.target], rev = s => m.skipped[s] ? "" : MT()[s].parts.map((p, i) => `<details class="review"><summary>${p.title}</summary><div class="wide" style="margin-top:14px"><div class="passage">${s === "reading" ? passage(p, true) : scriptHTML(p, true)}</div><div>${groupsHTML(s, i, true)}</div></div>${glossHTML(p.gloss)}</details>`).join("");
   return band(`<div class="wide"><div class="stackv">${crumb("#practice", "All practice")}<h1>Your mock exam results</h1>${b.overall != null ? `<p><span class="big" style="font-size:72px">${b.overall}</span> estimated overall band</p><p>${b.overall >= need ? `This reaches ${S.target}, the target level you chose.` : `Your target, ${S.target}, starts at about band ${need}. You need ${need - b.overall} more.`}</p>` : `<p>Your overall band appears when all four sections have a band. Still missing: ${miss.join(", ")}.</p>`}</div><div class="bands">${SECS.map(row).join("")}</div></div>`) +
-    band(`<div class="cols"><div class="card"><h2>Writing</h2>${markBox("writing")}${MT().writing.parts.map(w => `<details class="review"><summary>${w.title}: your answer and a model answer</summary><p>${w.q}</p>${w.chart ? chartHTML(w.chart) : ""}<h3>Your answer, ${wc(S.drafts[w.id])} words</h3><p class="tpl">${esc(S.drafts[w.id]) || "No answer."}</p><h3 style="margin-top:16px">Model answer</h3><div class="tpl passage">${words(w.model)}</div></details>`).join("")}</div>
+    band(`<div class="cols"><div class="card"><h2>Writing</h2>${markBox("writing")}${MT().writing.parts.map(w => `<details class="review"><summary>${w.title}: your answer and a model answer</summary><p>${w.q}</p>${w.chart ? chartHTML(w.chart) : ""}<h3>Your answer, ${wc(S.drafts[w.id])} words</h3><p class="tpl">${esc(S.drafts[w.id]) || "No answer."}</p>${wc(S.drafts[w.id]) > 14 ? lookHTML(firstLook(S.drafts[w.id], { min: w.words, formal: true, q: w.q })) : ""}<h3 style="margin-top:16px">Model answer</h3><div class="tpl passage">${words(w.model)}</div></details>`).join("")}</div>
 <div class="card"><h2>Speaking</h2>${markBox("speaking")}<details class="review"><summary>Your answers</summary>${MT().speaking.steps.map(([, q], i) => `<p style="margin-top:12px"><strong>${q}</strong></p><p>${esc(S.drafts["mock-s" + i]) || "No answer."}</p>`).join("")}</details><details class="review"><summary>Model answer for Part 2</summary><div class="tpl passage">${words(MT().speaking.model)}</div></details></div></div>`) +
     band(`<div class="stackv"><h2>Listening and Reading review</h2><p>Open each part to see every answer explained. Tap any word to translate it.</p><div>${rev("listening")}${rev("reading")}</div><p class="small soft">Bands are approximate, because each real test has its own conversion table. This is an original practice test, not an official IELTS paper.</p><div id="m-ask"><button type="button" data-m="askquit">Save results and close this exam</button></div></div>`);
 }
@@ -1138,7 +1171,7 @@ function xScores() {
 const xOwn = () => X6() ? Array.from({ length: 11 }, (_, i) => 6 - i / 2) : Array.from({ length: 31 }, (_, i) => 160 - i * 5);
 function xMarkBox(s) {
   const st = X(); if (st.skip[s]) return `<p>You skipped this section.</p>`;
-  return `<div class="stackv"><div class="row"><button type="button" class="main" data-x="mark" data-v="${s}" ${marking ? "disabled" : ""}>${marking === s ? "Marking. This can take a minute." : st.fb[s] ? "Mark again" : "Mark my " + s}</button><label class="field" for="x-own-${s}">Or set the score yourself<select id="x-own-${s}" data-xown="${s}"><option value="">Not set</option>${xOwn().map(v => `<option ${st.own[s] === v ? "selected" : ""}>${v}</option>`).join("")}</select></label></div>${X6() ? `<p class="small soft">Your ${s === "writing" ? "sentences were" : "repeated sentences were"} marked automatically and also count.</p>` : ""}<p id="msg-${s}" role="status"></p>${fbHTML(st.fb[s])}${st.fb[s] ? `<p class="small soft">This is an AI estimate, not an official score.${s === "speaking" ? " Pronunciation cannot be judged from text, so it is not included." : ""}</p>` : ""}</div>`;
+  return `<div class="stackv"><div class="row"><button type="button" class="main" data-x="mark" data-v="${s}" ${LOCAL ? "" : "hidden"} ${marking ? "disabled" : ""}>${marking === s ? "Marking. This can take a minute." : st.fb[s] ? "Mark again" : "Mark my " + s}</button><label class="field" for="x-own-${s}">${LOCAL ? "Or set the score yourself" : "Set the score yourself"}<select id="x-own-${s}" data-xown="${s}"><option value="">Not set</option>${xOwn().map(v => `<option ${st.own[s] === v ? "selected" : ""}>${v}</option>`).join("")}</select></label></div>${X6() ? `<p class="small soft">Your ${s === "writing" ? "sentences were" : "repeated sentences were"} marked automatically and also count.</p>` : ""}${selfBox("x:" + s)}<p id="msg-${s}" role="status"></p>${fbHTML(st.fb[s])}${st.fb[s] ? `<p class="small soft">This is an AI estimate, not an official score.${s === "speaking" ? " Pronunciation cannot be judged from text, so it is not included." : ""}</p>` : ""}</div>`;
 }
 function xReviewItem(it, n) {
   const a = xAns(it), r = scoreItem(it, a), script = it.lines ? `<div class="tpl passage">${it.lines.map(([, t]) => `<p>${words(t)}</p>`).join("")}</div>` : "";
@@ -1150,7 +1183,7 @@ function xReviewItem(it, n) {
   else if (it.k === "build") { const c = chipsOf(it), mine = (a || []).map(i => c[i]).join(" "), t = it.a[0].filter(w => !/^[.?!]$/.test(w)).join(" ") + xEnd(it); h = `<p><strong>${esc(it.ctx)}</strong></p>${mine && !r[0] ? `<p class="soft">${esc(mine)}</p>` : ""}${xWhy(r[0], mine, t[0].toUpperCase() + t.slice(1))}`; }
   else if (it.k === "real") h = `<div class="row"><b class="${r[0] ? "okT" : "badT"}">${it.w}</b><span class="soft">${it.real ? "A real word" : "Not a real word"}</span>${it.real ? hear(it.w) : ""}</div>`;
   else if (it.k === "type" || it.k === "repeat") h = `<p><strong>${words(it.lines[0][1])}</strong> ${hear(it.lines[0][1])}</p><p class="soft">${esc(a) || "No answer."}</p><span class="pill ${r[0] > .95 ? "g" : ""}">${Math.round(r[0] * 100)}%</span>`;
-  else h = `<p><strong>${esc(it.q)}</strong></p>${xPoints(it)}${it.scene ? sceneSVG(it.scene) : ""}<h3>Your answer, ${wc(a)} words</h3><p class="tpl">${esc(a) || "No answer."}</p>${it.model ? `<h3>Model answer</h3><div class="tpl passage">${words(it.model)}</div>` : ""}`;
+  else h = `<p><strong>${esc(it.q)}</strong></p>${xPoints(it)}${it.scene ? sceneSVG(it.scene) : ""}<h3>Your answer, ${wc(a)} words</h3><p class="tpl">${esc(a) || "No answer."}</p>${it.k === "write" && wc(a) > 14 ? lookHTML(firstLook(a, { min: it.words || 0, q: it.q })) : ""}${it.model ? `<h3>Model answer</h3><div class="tpl passage">${words(it.model)}</div>` : ""}`;
   return `<div class="xrev">${h}</div>`;
 }
 function xResults() {
@@ -1234,8 +1267,7 @@ document.addEventListener("click", e => {
   if (d.pickset) { S[d.pickset] = d.pickset === "goal" ? +d.v : d.v; save(); if (d.pickset === "ui") { applyPrefs(); shell(); show(false); return $(`[data-v="${d.v}"]`).focus(); } chime("tap"); document.querySelectorAll("[data-pickset]").forEach(x => x.setAttribute("aria-pressed", x === b)); return; }
   if ("backup" in d) return backup();
   if (d.learned) {
-    const w = d.learned.startsWith("coach-"); if (w && wc($("#draft").value) < 15) { $("#feedback").innerHTML = `<h2>Feedback</h2><p>Write at least 15 words first.</p>`; return; }
-    S.seen[d.learned] = 1; payOnce(d.learned, w ? 20 : 5); didIt("#" + d.learned); save(); drawStats(); const det = w && $("main details"); if (det) { det.open = true; return det.scrollIntoView({ block: "center" }); } location.hash = "home"; return;
+    S.seen[d.learned] = 1; payOnce(d.learned, 5); didIt("#" + d.learned); save(); drawStats(); location.hash = "home"; return;
   }
   if (d.say) return void say([["buttery", d.say]], d.slow ? .6 : 1);
   if ("close" in d) return void (pop.hidden = true);
@@ -1250,6 +1282,9 @@ document.addEventListener("click", e => {
   if ("flip" in d) { flip = true; show(false); return $("[data-grade='1']").focus(); }
   if (d.grade) { const v = deck.shift(), o = S.srs[v.w], ok = d.grade === "1", n = ok ? Math.min(5, (o?.b || 0) + 1) : 0; S.srs[v.w] = { b: n, d: today([0, 1, 3, 7, 16, 35][n]), t: Date.now() }; if (!ok) deck.push(v); const y = dayS(); y.cards++; addXP(1, true); if (!deck.length) { y.lessons++; if (!due().length) didIt("#lesson-due"); } save(); flip = false; show(false); return ($("[data-flip]") || $("[data-more]")).focus(); }
   if ("more" in d) { deck = null; return show(false); }
+  if (d.checkmine) return checkMine(d.checkmine);
+  if ("tosamples" in d) { const s = $("#samples details"); s.open = true; $("summary", s).focus({ preventScroll: true }); return $("#samples").scrollIntoView({ block: "start", behavior: S.motion ? "smooth" : "auto" }); }
+  if (d.selfuse) { const [k, s] = d.selfuse.split(":"), r = selfMark(s, selfA(d.selfuse), selfExam(d.selfuse)); if (!r) return; if (k === "m") S.mock.bands[s] = r.score; else X().own[s] = r.score; save(); chime("ok"); show(false); return $((k === "m" ? "#own-" : "#x-own-") + s)?.focus({ preventScroll: true }); }
   if (d.sh) return shAct(d.sh);
   if (d.hub) return hubAct(b);
   if (d.timer) return startClock(+d.timer);
@@ -1285,6 +1320,7 @@ document.addEventListener("change", e => {
   const t = e.target, d = t.dataset;
   if (t.id === "copy-in") { if (t.files[0]) restore(t.files[0]); return; }
   if (t.id === "av-file") { if (t.files[0]) readPhoto(t.files[0]); return; }
+  if (d.self) { const a = selfA(d.self); while (a.length < +d.i) a.push(null); a[d.i] = +t.value; if (!d.self.includes(":")) save(); $("#sfr-" + d.self.replace(":", "-")).innerHTML = selfRes(d.self); return; }
   if (d.paper) { const x = S.hub[d.id], p = { ...x.papers }; if (t.checked) p[d.paper] = 1; else delete p[d.paper]; S.hub[d.id] = { ...x, papers: p, t: Date.now() }; save(); chime("tap"); show(false); return $("#pp-" + d.paper)?.focus({ preventScroll: true }); }
   if (d.set) { S[d.set] = d.set === "goal" ? +t.value : t.value.trim(); save(); if (d.set === "ui") { applyPrefs(); shell(); } if (S.ready) { show(false); document.getElementById(t.id)?.focus(); } }
   else if (d.xown) { X().own[d.xown] = t.value === "" ? null : +t.value; save(); show(false); $("#x-own-" + d.xown)?.focus(); }

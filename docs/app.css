@@ -257,3 +257,8 @@ button.tile{font:inherit;font-weight:600;text-align:start;text-transform:none;le
 .note{border-radius:12px;padding:10px 14px;background:var(--blueB);font-size:16px}.note.bad{background:var(--redB);color:var(--redT)}.note.ok{background:var(--greenB);color:var(--greenT)}.notes{white-space:pre-wrap;overflow-wrap:anywhere}
 .hubform{max-width:680px}.hubform input,.hubform select{width:100%}.hubform .two{gap:14px}.seg.wfull{width:100%;max-width:680px}.seg.wfull button{flex:1;padding-inline:6px}@media(max-width:460px){.seg.wfull{flex-wrap:wrap}.seg.wfull button{flex:1 1 45%}}
 h1.raw,h3.raw{overflow-wrap:anywhere}
+
+/* marking your own answer */
+.snotes{list-style:none;padding:0;display:grid;gap:9px;max-width:none}.snotes li{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:16.5px;line-height:1.45}.snotes .ic{flex:none;margin-top:1px}.wr{color:var(--redT);text-decoration-thickness:2px}.passage .okT{font-size:inherit}.sample .snotes{margin-top:16px}.self .opt{font-size:16px}
+.snotes .g .ic{color:var(--greenT)}
+details>.self{margin-top:12px}

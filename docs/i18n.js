@@ -229,18 +229,13 @@ Perfect. Every answer is right.|ممتاز. كل الإجابات صحيحة.|Pa
 Good work. Read the explanations below.|عمل جيد. اقرأ الشرح أدناه.|Bon travail. Lis les explications ci-dessous.|Buen trabajo. Lee las explicaciones.|İyi iş. Aşağıdaki açıklamaları oku.
 Read the explanations, then try again.|اقرأ الشرح ثم حاول من جديد.|Lis les explications, puis réessaie.|Lee las explicaciones e inténtalo otra vez.|Açıklamaları oku, sonra tekrar dene.
 Try again|حاول من جديد|Réessayer|Intentar otra vez|Tekrar dene
-Answer real exam-style questions, then get marked by Claude or compare with a model answer.|أجب عن أسئلة بأسلوب الاختبار، ثم صحّحها مع Claude أو قارنها بإجابة نموذجية.|Réponds à des questions d'examen, puis fais-toi corriger par Claude ou compare avec un modèle.|Responde a preguntas tipo examen y corrígelas con Claude o compáralas con un modelo.|Sınav tarzı soruları yanıtla, sonra Claude'a değerlendirt ya da örnek yanıtla karşılaştır.
 {n} min|{n} د|{n} min|{n} min|{n} dk
 {n} seconds|{n} ثانية|{n} secondes|{n} segundos|{n} saniye
 minutes|دقيقة|minutes|minutos|dakika
 All tasks|كل المهام|Toutes les tâches|Todas las tareas|Tüm görevler
 Aim for at least {n} words.|اكتب {n} كلمة على الأقل.|Vise au moins {n} mots.|Escribe al menos {n} palabras.|En az {n} kelime yaz.
 Your answer|إجابتك|Ta réponse|Tu respuesta|Yanıtın
-Mark my answer|صحّح إجابتي|Corriger ma réponse|Corregir mi respuesta|Yanıtımı değerlendir
-I'm finished|انتهيت|J'ai terminé|He terminado|Bitirdim
 Feedback|الملاحظات|Commentaires|Comentarios|Geri bildirim
-Finish your answer, then press “Mark my answer”. It needs Claude, which is optional. Without it, press “I'm finished” and compare with the model answer.|أكمل إجابتك ثم اضغط «صحّح إجابتي». يحتاج ذلك إلى Claude وهو اختياري. من دونه اضغط «انتهيت» وقارن بالإجابة النموذجية.|Termine ta réponse, puis touche « Corriger ma réponse ». Cela demande Claude, qui est facultatif. Sinon, touche « J'ai terminé » et compare avec le modèle.|Termina tu respuesta y pulsa «Corregir mi respuesta». Necesita Claude, que es opcional. Sin él, pulsa «He terminado» y compara con el modelo.|Yanıtını bitir, sonra “Yanıtımı değerlendir”e bas. Bunun için isteğe bağlı olan Claude gerekir. Yoksa “Bitirdim”e bas ve örnek yanıtla karşılaştır.
-Finish your answer, then press “Mark my answer”. It needs Claude, which is optional. Without it, press “I'm finished”.|أكمل إجابتك ثم اضغط «صحّح إجابتي». يحتاج ذلك إلى Claude وهو اختياري. من دونه اضغط «انتهيت».|Termine ta réponse, puis touche « Corriger ma réponse ». Cela demande Claude, qui est facultatif. Sinon, touche « J'ai terminé ».|Termina tu respuesta y pulsa «Corregir mi respuesta». Necesita Claude, que es opcional. Sin él, pulsa «He terminado».|Yanıtını bitir, sonra “Yanıtımı değerlendir”e bas. Bunun için isteğe bağlı olan Claude gerekir. Yoksa “Bitirdim”e bas.
 Model answer|إجابة نموذجية|Réponse modèle|Respuesta modelo|Örnek yanıt
 Write here. Your draft is saved as you type.|اكتب هنا. تُحفظ مسودتك أثناء الكتابة.|Écris ici. Ton brouillon est enregistré au fur et à mesure.|Escribe aquí. Tu borrador se guarda mientras escribes.|Buraya yaz. Taslağın yazarken kaydedilir.
 Write at least 15 words first.|اكتب 15 كلمة على الأقل أولًا.|Écris d'abord au moins 15 mots.|Escribe primero al menos 15 palabras.|Önce en az 15 kelime yaz.
@@ -882,8 +877,94 @@ Choose a complete date.|اختر تاريخًا كاملًا.|Choisis une date c
 The highest score in this exam is {n}.|أعلى درجة في هذا الامتحان هي {n}.|Le score maximal de cet examen est {n}.|La puntuación máxima de este examen es {n}.|Bu sınavdaki en yüksek puan {n}.
 This link does not look right. Copy it from your browser.|يبدو هذا الرابط غير صحيح. انسخه من متصفحك.|Ce lien semble incorrect. Copie-le depuis ton navigateur.|Este enlace no parece correcto. Cópialo de tu navegador.|Bu bağlantı doğru görünmüyor. Tarayıcından kopyala.
 Congratulations! You did it!|مبارك! لقد نجحت!|Félicitations ! Tu as réussi !|¡Enhorabuena! ¡Lo has logrado!|Tebrikler! Başardın!
+Answer real exam-style questions, then check your answer and compare it with others.|أجب عن أسئلة بأسلوب الاختبار، ثم افحص إجابتك وقارنها بغيرها.|Réponds à des questions de type examen, puis vérifie ta réponse et compare-la à d'autres.|Responde a preguntas de tipo examen, comprueba tu respuesta y compárala con otras.|Gerçek sınav tarzı soruları yanıtla, sonra yanıtını kontrol et ve başkalarıyla karşılaştır.
+Check my answer|افحص إجابتي|Vérifier ma réponse|Comprobar mi respuesta|Yanıtımı kontrol et
+Mark with Claude|صحّح باستخدام Claude|Corriger avec Claude|Corregir con Claude|Claude ile değerlendir
+Finish your answer, then press “Check my answer”. You will see common slips, compare three sample answers and get an estimated score.|أكمل إجابتك ثم اضغط «افحص إجابتي». سترى الأخطاء الشائعة وتقارن ثلاث إجابات وتحصل على درجة تقديرية.|Termine ta réponse, puis appuie sur « Vérifier ma réponse ». Tu verras les erreurs courantes, compareras trois réponses et obtiendras un score estimé.|Termina tu respuesta y pulsa «Comprobar mi respuesta». Verás errores comunes, compararás tres respuestas y tendrás una puntuación estimada.|Yanıtını bitir, sonra “Yanıtımı kontrol et”e bas. Yaygın hataları görecek, üç yanıtı karşılaştıracak ve tahmini puan alacaksın.
+Finish your answer, then press “Check my answer”. Three questions give you an estimated score.|أكمل إجابتك ثم اضغط «افحص إجابتي». ثلاثة أسئلة تعطيك درجة تقديرية.|Termine ta réponse, puis appuie sur « Vérifier ma réponse ». Trois questions te donnent un score estimé.|Termina tu respuesta y pulsa «Comprobar mi respuesta». Tres preguntas te dan una puntuación estimada.|Yanıtını bitir, sonra “Yanıtımı kontrol et”e bas. Üç soru sana tahmini bir puan verir.
+Three answers to this question|ثلاث إجابات لهذا السؤال|Trois réponses à cette question|Tres respuestas a esta pregunta|Bu soruya üç yanıt
+Write yours first. Then find the one that is most like it.|اكتب إجابتك أولًا، ثم ابحث عن الأقرب إليها.|Écris d'abord la tienne. Trouve ensuite celle qui lui ressemble le plus.|Escribe primero la tuya. Luego busca la que más se parece.|Önce kendininkini yaz. Sonra ona en çok benzeyeni bul.
+A B1 answer|إجابة بمستوى B1|Une réponse de niveau B1|Una respuesta de nivel B1|B1 düzeyinde yanıt
+A B2 answer|إجابة بمستوى B2|Une réponse de niveau B2|Una respuesta de nivel B2|B2 düzeyinde yanıt
+A C1 answer|إجابة بمستوى C1|Une réponse de niveau C1|Una respuesta de nivel C1|C1 düzeyinde yanıt
+1. First look|1. نظرة أولى|1. Premier regard|1. Primer vistazo|1. İlk bakış
+2. Compare|2. قارن|2. Compare|2. Compara|2. Karşılaştır
+3. Your estimate|3. تقديرك|3. Ton estimation|3. Tu estimación|3. Tahminin
+Your estimate|تقديرك|Ton estimation|Tu estimación|Tahminin
+Read the three answers below. Which one is most like yours?|اقرأ الإجابات الثلاث أدناه. أيها أقرب إلى إجابتك؟|Lis les trois réponses ci-dessous. Laquelle ressemble le plus à la tienne ?|Lee las tres respuestas de abajo. ¿Cuál se parece más a la tuya?|Aşağıdaki üç yanıtı oku. Hangisi seninkine en çok benziyor?
+Go to the three answers|اذهب إلى الإجابات الثلاث|Aller aux trois réponses|Ir a las tres respuestas|Üç yanıta git
+Choose the sentence that is true for your answer.|اختر الجملة التي تنطبق على إجابتك.|Choisis la phrase qui correspond à ta réponse.|Elige la frase que describe tu respuesta.|Yanıtın için doğru olan cümleyi seç.
+{n} words. That is long enough.|{n} كلمة. هذا طول كافٍ.|{n} mots. C'est assez long.|{n} palabras. Es suficiente.|{n} kelime. Bu yeterince uzun.
+{n} words. Aim for at least {n}.|{n} كلمة. حاول الوصول إلى {n} على الأقل.|{n} mots. Vise au moins {n}.|{n} palabras. Intenta llegar al menos a {n}.|{n} kelime. En az {n} hedefle.
+{n} paragraphs.|{n} فقرات.|{n} paragraphes.|{n} párrafos.|{n} paragraf.
+Divide it into at least three paragraphs.|قسّمها إلى ثلاث فقرات على الأقل.|Divise-la en trois paragraphes au moins.|Divídela en tres párrafos como mínimo.|En az üç paragrafa böl.
+One sentence or more is very long. Try to divide it.|هناك جملة طويلة جدًا أو أكثر. حاول تقسيمها.|Une phrase ou plus est très longue. Essaie de la couper.|Hay una o más frases muy largas. Intenta dividirlas.|Bir veya daha fazla cümle çok uzun. Bölmeyi dene.
+Most sentences are short. Join some of them.|معظم الجمل قصيرة. اربط بعضها ببعض.|La plupart des phrases sont courtes. Relies-en certaines.|La mayoría de las frases son cortas. Une algunas.|Cümlelerin çoğu kısa. Bazılarını birleştir.
+You repeat these words often:|تكرر هذه الكلمات كثيرًا:|Tu répètes souvent ces mots :|Repites mucho estas palabras:|Bu kelimeleri sık tekrarlıyorsun:
+In a formal text, write the full form:|في النص الرسمي، اكتب الصيغة الكاملة:|Dans un texte formel, écris la forme complète :|En un texto formal, escribe la forma completa:|Resmî metinde uzun biçimi yaz:
+No common slips found. Read it once more yourself, because this check finds only some mistakes.|لم نجد أخطاء شائعة. اقرأها مرة أخرى بنفسك، فهذا الفحص يكتشف بعض الأخطاء فقط.|Aucune erreur courante trouvée. Relis-toi encore une fois, car cette vérification ne trouve que certaines erreurs.|No hay errores comunes. Léela otra vez, porque esta comprobación solo encuentra algunos errores.|Yaygın hata bulunamadı. Bir kez daha oku, çünkü bu kontrol yalnızca bazı hataları bulur.
+Answer all {n} questions to see your estimate.|أجب عن الأسئلة الـ{n} كلها لترى تقديرك.|Réponds aux {n} questions pour voir ton estimation.|Responde a las {n} preguntas para ver tu estimación.|Tahminini görmek için {n} sorunun hepsini yanıtla.
+about IELTS {n}|نحو {n} في IELTS|environ {n} à l'IELTS|alrededor de {n} en el IELTS|yaklaşık IELTS {n}
+about TOEFL {n}|نحو {n} في TOEFL|environ {n} au TOEFL|alrededor de {n} en el TOEFL|yaklaşık TOEFL {n}
+about Duolingo {n}|نحو {n} في Duolingo|environ {n} au Duolingo|alrededor de {n} en Duolingo|yaklaşık Duolingo {n}
+It is too short, so the first part counts one level lower.|إنها قصيرة جدًا، لذا يُحسب الجزء الأول أقل بمستوى واحد.|Elle est trop courte, donc la première partie compte un niveau de moins.|Es demasiado corta, así que la primera parte cuenta un nivel menos.|Çok kısa, bu yüzden ilk bölüm bir düzey düşük sayılır.
+Use this score|استخدم هذه الدرجة|Utiliser ce score|Usar esta puntuación|Bu puanı kullan
+Work on this next:|اعمل على هذا تاليًا:|À travailler ensuite :|Trabaja esto ahora:|Sırada bunun üzerinde çalış:
+Writing method|طريقة الكتابة|Méthode d'écriture|Método de escritura|Yazma yöntemi
+This is your own estimate, not an official score.|هذا تقديرك الشخصي وليس درجة رسمية.|C'est ta propre estimation, pas un score officiel.|Es tu propia estimación, no una puntuación oficial.|Bu senin kendi tahminin, resmî bir puan değil.
+Not sure? Answer a few questions|غير متأكد؟ أجب عن بضعة أسئلة|Pas sûr ? Réponds à quelques questions|¿No lo sabes? Responde a unas preguntas|Emin değil misin? Birkaç soru yanıtla
+Read your answers and the model answers first.|اقرأ إجاباتك والإجابات النموذجية أولًا.|Lis d'abord tes réponses et les réponses modèles.|Lee primero tus respuestas y las respuestas modelo.|Önce kendi yanıtlarını ve örnek yanıtları oku.
+Read your answers first.|اقرأ إجاباتك أولًا.|Lis d'abord tes réponses.|Lee primero tus respuestas.|Önce kendi yanıtlarını oku.
+See sample answers at three levels in the Coach|شاهد إجابات بثلاثة مستويات في المدرّب|Voir des réponses à trois niveaux dans le Coach|Ver respuestas de tres niveles en el Entrenador|Koç bölümünde üç düzeyde örnek yanıtları gör
+Set the band yourself|حدّد الدرجة بنفسك|Fixe le score toi-même|Pon la banda tú|Puanı kendin gir
+Set the score yourself|حدّد الدرجة بنفسك|Choisis toi-même le score|Pon tú la nota|Puanı kendin belirle
+Answering the question|الإجابة عن السؤال|Réponse à la question|Respuesta a la pregunta|Soruyu yanıtlama
+Fluency|الطلاقة|Aisance|Fluidez|Akıcılık
+I answered only a part of it, or it is too short.|أجبت عن جزء منه فقط، أو الإجابة قصيرة جدًا.|Je n'ai répondu qu'à une partie, ou c'est trop court.|Solo respondí a una parte, o es demasiado corta.|Yalnızca bir kısmını yanıtladım ya da çok kısa.
+I answered it, but some ideas are not explained.|أجبت عنه، لكن بعض الأفكار غير مشروحة.|J'ai répondu, mais certaines idées ne sont pas expliquées.|Respondí, pero algunas ideas no están explicadas.|Yanıtladım ama bazı fikirler açıklanmadı.
+I answered every part, with reasons, details or examples.|أجبت عن كل الأجزاء مع أسباب أو تفاصيل أو أمثلة.|J'ai répondu à chaque partie, avec des raisons, des détails ou des exemples.|Respondí a todas las partes, con razones, detalles o ejemplos.|Her bölümü nedenler, ayrıntılar veya örneklerle yanıtladım.
+Every part is fully developed, with exact details and nothing extra.|كل جزء مفصّل تمامًا بتفاصيل دقيقة ودون زيادة.|Chaque partie est bien développée, avec des détails précis et rien de superflu.|Cada parte está bien desarrollada, con detalles exactos y nada de más.|Her bölüm kesin ayrıntılarla tam işlenmiş, fazlalık yok.
+The ideas follow each other without a clear plan.|تتوالى الأفكار دون خطة واضحة.|Les idées se suivent sans plan clair.|Las ideas van seguidas sin un plan claro.|Fikirler net bir plan olmadan sıralanıyor.
+There is a plan, but my links are simple, such as 'and', 'but' and 'also'.|هناك خطة، لكن روابطي بسيطة مثل and وbut وalso.|Il y a un plan, mais mes liens sont simples, comme « and », « but » et « also ».|Hay un plan, pero mis enlaces son simples, como «and», «but» y «also».|Bir plan var ama bağlaçlarım basit: “and”, “but” ve “also” gibi.
+Each part has one main idea, and the links are clear.|لكل جزء فكرة رئيسية واحدة، والروابط واضحة.|Chaque partie a une idée principale et les liens sont clairs.|Cada parte tiene una idea principal y los enlaces son claros.|Her bölümün tek bir ana fikri var ve bağlantılar net.
+It is easy to follow from start to end, and no link feels forced or repeated.|يسهل تتبعها من البداية إلى النهاية، ولا يوجد رابط متكلف أو مكرر.|C'est facile à suivre du début à la fin, sans lien forcé ni répété.|Es fácil de seguir de principio a fin, sin enlaces forzados ni repetidos.|Baştan sona kolay izleniyor, hiçbir bağlantı zorlama ya da tekrar değil.
+I used simple words and repeated many of them.|استخدمت كلمات بسيطة وكررت كثيرًا منها.|J'ai utilisé des mots simples et j'en ai répété beaucoup.|Usé palabras simples y repetí muchas.|Basit kelimeler kullandım ve çoğunu tekrarladım.
+I had enough words, but few of them are exact.|كانت لدي كلمات كافية، لكن القليل منها دقيق.|J'avais assez de mots, mais peu sont précis.|Tenía palabras suficientes, pero pocas son exactas.|Yeterli kelimem vardı ama azı tam yerindeydi.
+I used words of the topic and natural phrases, with few mistakes.|استخدمت كلمات الموضوع وعبارات طبيعية بأخطاء قليلة.|J'ai utilisé des mots du sujet et des expressions naturelles, avec peu d'erreurs.|Usé palabras del tema y expresiones naturales, con pocos errores.|Konuya özgü kelimeler ve doğal ifadeler kullandım, az hata var.
+My words are exact and natural, with almost no mistakes.|كلماتي دقيقة وطبيعية، بلا أخطاء تقريبًا.|Mes mots sont précis et naturels, presque sans erreur.|Mis palabras son exactas y naturales, casi sin errores.|Kelimelerim kesin ve doğal, neredeyse hiç hata yok.
+My sentences are short, and many have mistakes.|جملي قصيرة، وكثير منها فيه أخطاء.|Mes phrases sont courtes et beaucoup ont des erreurs.|Mis frases son cortas y muchas tienen errores.|Cümlelerim kısa ve çoğunda hata var.
+I tried longer sentences, and about half have mistakes.|جربت جملًا أطول، ونحو نصفها فيه أخطاء.|J'ai essayé des phrases plus longues, et environ la moitié ont des erreurs.|Probé frases más largas, y cerca de la mitad tienen errores.|Daha uzun cümleler denedim, yaklaşık yarısında hata var.
+I used different kinds of sentences, and most have no mistakes.|استخدمت أنواعًا مختلفة من الجمل، ومعظمها بلا أخطاء.|J'ai utilisé différents types de phrases, et la plupart sont sans erreur.|Usé distintos tipos de frases, y la mayoría no tienen errores.|Farklı türde cümleler kullandım, çoğunda hata yok.
+I used many kinds of sentences, and mistakes are rare.|استخدمت أنواعًا كثيرة من الجمل، والأخطاء نادرة.|J'ai utilisé beaucoup de types de phrases, et les erreurs sont rares.|Usé muchos tipos de frases, y los errores son raros.|Birçok türde cümle kullandım, hatalar nadir.
+I gave short answers with long pauses.|أعطيت إجابات قصيرة مع توقفات طويلة.|J'ai donné des réponses courtes avec de longues pauses.|Di respuestas cortas con pausas largas.|Uzun duraklamalarla kısa yanıtlar verdim.
+I kept going, but with pauses and repeated words.|واصلت الكلام، لكن مع توقفات وكلمات مكررة.|J'ai continué à parler, mais avec des pauses et des mots répétés.|Seguí hablando, pero con pausas y palabras repetidas.|Konuşmayı sürdürdüm ama duraklamalar ve tekrarlarla.
+I spoke for long enough, with clear reasons and examples.|تكلمت مدة كافية مع أسباب وأمثلة واضحة.|J'ai parlé assez longtemps, avec des raisons et des exemples clairs.|Hablé el tiempo suficiente, con razones y ejemplos claros.|Net nedenler ve örneklerle yeterince uzun konuştum.
+I spoke easily, and my ideas were well connected.|تكلمت بسهولة، وكانت أفكاري مترابطة جيدًا.|J'ai parlé avec aisance, et mes idées étaient bien reliées.|Hablé con facilidad y mis ideas estaban bien conectadas.|Rahat konuştum ve fikirlerim birbirine iyi bağlıydı.
+Write 'I' with a capital letter.|اكتب «I» بحرف كبير.|Écris « I » avec une majuscule.|Escribe «I» con mayúscula.|“I” büyük harfle yazılır.
+This word has no plural in English.|لا جمع لهذه الكلمة في الإنجليزية.|Ce mot n'a pas de pluriel en anglais.|Esta palabra no tiene plural en inglés.|Bu kelimenin İngilizcede çoğulu yoktur.
+'People' is already plural.|كلمة «people» جمع أصلًا.|« People » est déjà un pluriel.|«People» ya es plural.|“People” zaten çoğuldur.
+Use 'more' or '-er', not both.|استخدم «more» أو «-er» وليس كليهما.|Utilise « more » ou « -er », pas les deux.|Usa «more» o «-er», no los dos.|“More” ya da “-er” kullan, ikisini birden değil.
+After he, she or it, use 'doesn't'.|بعد he أو she أو it استخدم «doesn't».|Après he, she ou it, utilise « doesn't ».|Después de he, she o it, usa «doesn't».|He, she veya it'ten sonra “doesn't” kullan.
+'Discuss' has no 'about' after it.|لا تأتي «about» بعد «discuss».|« Discuss » n'est pas suivi de « about ».|«Discuss» no lleva «about».|“Discuss”tan sonra “about” gelmez.
+Say 'depend on'.|قل «depend on».|On dit « depend on ».|Se dice «depend on».|“Depend on” denir.
+After this verb there is no 'to'.|لا تأتي «to» بعد هذا الفعل.|Pas de « to » après ce verbe.|Después de este verbo no va «to».|Bu fiilden sonra “to” gelmez.
+Use 'many' with things that you can count.|استخدم «many» مع ما يمكن عدّه.|Utilise « many » avec ce que l'on peut compter.|Usa «many» con cosas que se pueden contar.|Sayılabilen şeylerle “many” kullan.
+The phrase is 'on the other hand'.|العبارة الصحيحة هي «on the other hand».|L'expression est « on the other hand ».|La expresión es «on the other hand».|Doğru ifade “on the other hand”dir.
+Say 'despite' or 'in spite of'.|قل «despite» أو «in spite of».|On dit « despite » ou « in spite of ».|Se dice «despite» o «in spite of».|“Despite” ya da “in spite of” denir.
+Use 'according to' only for other people.|استخدم «according to» للآخرين فقط.|Utilise « according to » seulement pour les autres.|Usa «according to» solo para otras personas.|“According to”yu yalnızca başkaları için kullan.
+'Agree' is a verb, so it does not need 'am' or 'are'.|«agree» فعل، فلا يحتاج إلى am أو are.|« Agree » est un verbe : pas besoin de « am » ni de « are ».|«Agree» es un verbo, así que no necesita «am» ni «are».|“Agree” bir fiildir, “am” veya “are” gerekmez.
+Say 'married to'.|قل «married to».|On dit « married to ».|Se dice «married to».|“Married to” denir.
+Say 'interested in'.|قل «interested in».|On dit « interested in ».|Se dice «interested in».|“Interested in” denir.
+Say 'explain something to somebody'.|قل «explain something to somebody».|On dit « explain something to somebody ».|Se dice «explain something to somebody».|“Explain something to somebody” denir.
+Say 'listen to'.|قل «listen to».|On dit « listen to ».|Se dice «listen to».|“Listen to” denir.
+Say 'make a mistake'.|قل «make a mistake».|On dit « make a mistake ».|Se dice «make a mistake».|“Make a mistake” denir.
+Use 'for' with a length of time.|استخدم «for» مع المدة الزمنية.|Utilise « for » avec une durée.|Usa «for» con una duración.|Bir süreyle “for” kullan.
+Use 'an' before a vowel sound.|استخدم «an» قبل صوت متحرك.|Utilise « an » devant un son de voyelle.|Usa «an» antes de un sonido vocálico.|Ünlü sesten önce “an” kullan.
+The same word is there twice.|الكلمة نفسها مكررة مرتين.|Le même mot apparaît deux fois.|La misma palabra aparece dos veces.|Aynı kelime iki kez yazılmış.
+Check the spelling.|تحقق من التهجئة.|Vérifie l'orthographe.|Revisa la ortografía.|Yazımı kontrol et.
+Start each sentence with a capital letter.|ابدأ كل جملة بحرف كبير.|Commence chaque phrase par une majuscule.|Empieza cada frase con mayúscula.|Her cümleye büyük harfle başla.
 `;
-const UI_SKIP = "[data-choice],[data-pair],.sent,.passage,.newword .w,.ipa,.wlist,.tw,.tpl,.raw,.q legend,.q .opt,.nsteps,.pair,.why,.say p,.chart,script,style,svg,body[data-exam] main";
+const UI_SKIP = "[data-choice],[data-pair],.sent,.passage,.newword .w,.ipa,.wlist,.tw,.tpl,.raw,.q:not(.ask) legend,.q:not(.ask) .opt,.nsteps,.pair:not(.slip),.why,.say p,.chart,script,style,svg,body[data-exam] main";
 const UI_BACK = new WeakMap();
 let uiLang = "en", uiMap = new Map(), uiPatterns = [], uiWatch = null;
 function uiLoad(lang) {
